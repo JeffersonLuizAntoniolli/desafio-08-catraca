@@ -1,11 +1,11 @@
 # F01 — contrato verificável
 
-Estado: contrato planejado; nenhum item foi executado/aprovado nesta etapa.
+Estado: contrato implementado; avaliação independente registrada pelo caminho em [project-state.json](../../../project-state.json). Os critérios de aceite abaixo permanecem os mesmos do PRD.
 
 ## Pré-requisitos da avaliação futura
 Clone/worktree limpo no commit avaliado, Docker, Git e shell bash em Linux/macOS ou WSL. Após implementação, `bash scripts/up.sh` sobe produto, worker quando aplicável, migrations e seed. A/B/participante conforme README; navegador e HTTP para contratos públicos. Dependências: infraestrutura W0.
 
-Interface de teste a implementar: `bash scripts/acceptance.sh F01` (ainda não existe; não é comando disponível nesta fase). O avaliador também verifica os efeitos observáveis abaixo, sem aceitar somente a afirmação do implementador. Fixtures podem preparar estados ainda sem UI em waves anteriores, com essa limitação explícita no relatório; fluxo final exige integração real.
+Interface de teste disponível: `bash scripts/acceptance.sh F01`. Cria stack isolada com banco em tmpfs, testa HTTP/SQL, reinicia web, comprova persistência da sessão e seed e encerra a stack. O avaliador também verifica os efeitos observáveis abaixo, sem aceitar somente a afirmação do implementador. A área /organizer tem apenas entrada protegida; testes de eventos/posse pertencem a F02. A F01 comprova a guarda do prefixo por GET/POST/PATCH/DELETE.
 
 ## Itens e mapeamento completo do PRD
 Cada linha é um item de contrato com o mesmo ID do critério PRD, sem critérios implícitos.

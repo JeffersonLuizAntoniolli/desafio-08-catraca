@@ -10,17 +10,19 @@ const prd = read('docs/PRD.md');
 const ids = new Set(state.features.map(f => f.id));
 assert.equal(ids.size, state.features.length, 'IDs de features duplicados');
 assert.ok(ids.size >= 5, 'Mínimo de cinco features');
-assert.equal(state.phase, 'planning');
-assert.equal(state.implementationAuthorized, false);
+assert.ok(['planning', 'implementation'].includes(state.phase));
+const authorized = new Set(state.authorizedFeatures || []);
 assert.equal(state.publicationAuthorized, false);
-assert.equal(state.productGate, 'blocked_not_implemented');
+assert.ok(['blocked_not_implemented', 'blocked_remaining_features'].includes(state.productGate));
 const byId = new Map(state.features.map(f => [f.id, f]));
 const coveredRules = new Set();
 const criteria = new Set();
 let edges = 0;
 for (const f of state.features) {
-  assert.equal(f.status, 'specified', `${f.id}: implementação não autorizada`);
-  assert.equal(f.latestEvaluation, null, `${f.id}: não pode inventar avaliação`);
+  assert.ok(['specified', 'in_progress', 'awaiting_evaluation', 'completed'].includes(f.status));
+  if (f.status !== 'specified') assert.ok(authorized.has(f.id), `${f.id}: implementação não autorizada`);
+  if (f.status === 'completed') assert.ok(f.latestEvaluation && existsSync(f.latestEvaluation), `${f.id}: avaliação obrigatória`);
+  if (f.latestEvaluation) assert.ok(existsSync(f.latestEvaluation), `${f.id}: avaliação inexistente`);
   for (const file of [f.spec, f.plan, f.contract]) assert.ok(existsSync(file), file);
   const contract = read(f.contract);
   for (const criterion of f.criteria) {
@@ -83,7 +85,6 @@ for (const file of files.filter(f => f.endsWith('.mjs'))) {
   const checked = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
   assert.equal(checked.status, 0, checked.stderr);
 }
-assert.equal(existsSync('.env'), false, '.env não é necessário nesta fase; manter segredos fora da imagem');
-console.log(JSON.stringify({ scope: 'planning_only', features: ids.size, criteria: criteria.size,
+console.log(JSON.stringify({ scope: 'documentation_only', features: ids.size, criteria: criteria.size,
   rules: coveredRules.size, dependencies: edges, crossFeatureCriteria: crossIds.size,
   localLinksChecked: links, productApproved: false, result: 'PASS' }, null, 2));

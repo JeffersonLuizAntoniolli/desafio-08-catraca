@@ -2,14 +2,16 @@
 
 ## Escopo autorizado agora
 
-Somente etapas 1–3: infraestrutura local e planejamento. **Não implementar funcionalidades, publicar, criar remoto/PR nem enviar à plataforma nesta etapa.** Não commit/rastrear `.env`, credenciais reais ou números de cartão completos em logs. Valores públicos de demonstração podem constar na documentação.
+W1/F01 autorizada: implementar e avaliar identidade/acesso, migrations e seed. Parar antes da F02. **Não publicar, criar remoto/PR nem enviar à plataforma.** O usuário autorizou Jefferson Luiz Antoniolli <jefferson@localhost> somente nos commits locais desta W1/F01; usar `git -c`, sem configurar autoria global/local persistente. Não rastrear `.env`, credenciais reais ou números de cartão completos em logs. Valores públicos de demonstração podem constar na documentação.
 
 ## Comandos atuais (WSL/Linux/macOS, na raiz)
 
-- `bash scripts/up.sh`: sobe somente PostgreSQL e health server de infraestrutura.
+- `bash scripts/up.sh`: sobe PostgreSQL e web, aplica migrations e seed idempotentes da F01.
 - `bash scripts/down.sh`: encerra apenas este projeto Compose, preservando volume.
-- `bash scripts/gates.sh --planning`: confere documentos, grafo, contratos e sintaxe do scaffold.
-- `bash scripts/gates.sh`: bloqueado com exit 2 até implementação/testes de produto. Não trocar por sucesso artificial.
+- `bash scripts/gates.sh --planning`: confere documentos, grafo, contratos, estado e sintaxe.
+- `bash scripts/acceptance.sh F01`: testes HTTP/DB e reinício em stack descartável isolada.
+- `bash scripts/gates.sh --implemented`: documentação e testes das funcionalidades implementadas.
+- `bash scripts/gates.sh`: executa verificações atuais e bloqueia a entrega com exit 2 enquanto houver features/PRs pendentes. Não trocar por sucesso artificial.
 
 ## Regras para implementação futura, quando autorizada
 

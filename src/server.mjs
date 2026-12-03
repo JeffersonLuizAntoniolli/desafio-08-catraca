@@ -1,19 +1,9 @@
-// Infraestrutura apenas. Nenhuma funcionalidade de produto foi implementada.
-import express from 'express';
-import pg from 'pg';
+import { pool } from './db/pool.mjs';
+import { initializeDatabase } from './db/setup.mjs';
+import { createApp } from './http/app.mjs';
 
-const app = express();
-app.disable('x-powered-by');
-const pool = new pg.Pool({ connectionTimeoutMillis: 2000, query_timeout: 2000 });
-app.get('/health', async (_req, res) => {
-  try {
-    await pool.query('SELECT 1');
-    res.json({ status: 'ok', database: 'ready', phase: 'planning', productReady: false });
-  } catch {
-    res.status(503).json({ status: 'unavailable', database: 'unavailable', productReady: false });
-  }
-});
-app.use((_req, res) => res.status(404).json({ error: 'not_implemented', phase: 'planning' }));
+await initializeDatabase();
+const app = createApp(pool);
 const server = app.listen(Number(process.env.PORT || 3000), '0.0.0.0');
 let stopping = false;
 async function stop() {

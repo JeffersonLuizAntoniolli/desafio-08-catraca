@@ -1,6 +1,6 @@
-# F01 — plano de implementação futura
+# F01 — plano de implementação
 
-Não executar antes da autorização de implementação. Wave W1; dependências: W0.
+Autorização de implementação recebida para W1/F01; dependência W0 preparada. Base local 62bfec5; branch feature/f01. Parar antes da F02.
 
 1. Confirmar dependências aprovadas no arquivo de estado e ler spec/contrato; abrir branch `feature/f01` a partir da base integrada da wave.
 2. Criar testes para cada item de [contract.md](contract.md), incluindo entrada inválida e integração indicada; confirmar que falham pela ausência da feature.

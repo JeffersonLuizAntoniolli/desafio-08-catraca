@@ -1,6 +1,6 @@
 # Waves e integração
 
-Somente W0 está autorizada nesta etapa. As demais são um plano; nenhuma feature começou.
+W0 preparada e W1/F01 autorizada nesta etapa. F02–F07 seguem como plano, sem implementação autorizada. Publicação continua pendente de autorização.
 
 | Wave | Trabalho | Pré-condição | Critério de saída |
 |---|---|---|---|

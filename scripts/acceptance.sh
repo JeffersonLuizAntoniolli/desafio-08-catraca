@@ -8,3 +8,7 @@ dc=(docker compose -p "$project" -f compose.test.yaml)
 trap '"${dc[@]}" down --remove-orphans >/dev/null' EXIT
 "${dc[@]}" up --build --wait --wait-timeout 120
 "${dc[@]}" exec -T web node --test --test-reporter=tap tests/f01.test.mjs
+"${dc[@]}" exec -T web node tests/f01-restart.mjs prepare
+"${dc[@]}" restart web
+"${dc[@]}" up --wait --wait-timeout 60 --no-build
+"${dc[@]}" exec -T web node tests/f01-restart.mjs check

@@ -1,6 +1,7 @@
 {
-  "phase": "planning",
-  "implementationAuthorized": false,
+  "phase": "implementation",
+  "implementationAuthorized": true,
+  "authorizedFeatures": ["F01"],
   "publicationAuthorized": false,
   "rules": [
     "R01",
@@ -23,7 +24,7 @@
       "name": "Identidade e acesso",
       "wave": 1,
       "dependsOn": [],
-      "status": "specified",
+      "status": "awaiting_evaluation",
       "spec": "docs/features/F01/spec.md",
       "plan": "docs/features/F01/plan.md",
       "contract": "docs/features/F01/contract.md",
@@ -436,5 +437,5 @@
     "status": "validated_infrastructure_only",
     "evidence": "docs/environment-validation.md"
   },
-  "productGate": "blocked_not_implemented"
+  "productGate": "blocked_remaining_features"
 }

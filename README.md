@@ -1,6 +1,6 @@
 # Desafio 8 — Catraca
 
-**Etapas 1–3: ambiente e planejamento. O produto ainda não foi implementado e não está pronto para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa.
+**W1/F01 implementada: identidade e acesso. F02–F07 ainda pendentes; o produto completo não está pronto para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa. Veredito independente e status em [project-state.json](project-state.json).
 
 Enunciado: [Catraca: do brief ao produto em modo agente — Full Cycle](https://plataforma.fullcycle.com.br/courses/a091b0fe-a5c6-4287-a3d3-1ec61defcfd3/420/224/266/conteudos?projeto=70&fase=311). Projeto começa do zero, sem repositório-base.
 
@@ -12,25 +12,28 @@ Na raiz do projeto, pelo WSL:
 
 ```bash
 bash scripts/up.sh
-bash scripts/gates.sh --planning
+bash scripts/gates.sh --implemented
 bash scripts/down.sh
 ```
 
-O comando de subida atual inicia banco e health server; **não cria contas, não carrega seed de produto e não oferece telas ou vendas**. A seed idempotente será implementada em F01; o worker em F03. O volume do banco é preservado no down. Nenhum serviço dos demais desafios é alterado.
+O comando de subida inicia banco/web, aplica migrations e seed idempotentes antes de aceitar HTTP. A F01 oferece cadastro, login, logout e controle de acesso. **Não há eventos, vitrine, ingressos, vendas ou worker ainda**. O volume do banco é preservado no down. Nenhum serviço dos demais desafios é alterado.
 
-`bash scripts/gates.sh` é o futuro gate de entrega. Hoje retorna exit 2 intencionalmente: features e testes de aceite ainda não existem. O gate `--planning` somente valida rastreabilidade, arquivos e sintaxe, não aprova negócio.
+`bash scripts/gates.sh --implemented` valida documentos e roda a aceitação da F01. `bash scripts/acceptance.sh F01` executa somente os 11 testes HTTP/SQL e a prova adicional de reinício, em stack descartável sem portas publicadas e com banco separado em memória. O teste não modifica contas do ambiente local. O container/banco de teste é encerrado ao sair.
+
+`bash scripts/gates.sh` executa as verificações atuais e retorna exit 2 intencionalmente: F02–F07, fluxo final e PRs ainda faltam. `--planning` valida somente documentos e sintaxe. Nenhum desses resultados declara o desafio inteiro aprovado.
 
 ## Endereços
 
-- Atual: `http://localhost:3188/health` — saúde HTTP + consulta ao PostgreSQL, com `productReady: false`.
-- Futuros `$WEB` e `$API`: `http://localhost:3188`, mesma origem. Raiz e rotas de negócio retornam 404 `not_implemented` nesta fase.
+- Produto local: `http://localhost:3188` — entrada para autenticação. Cadastro em `/register`, login em `/login`, conta em `/account` e área protegida em `/organizer`.
+- `/health`: saúde HTTP + consulta ao PostgreSQL, com `phase: F01` e `productReady: false`.
+- Futuro `$API`: mesma origem. API de parceiros e operações de eventos continuam 404 `not_implemented` para usuários autorizados; a guarda de `/organizer` rejeita visitante (401) e participante (403) antes de qualquer rota futura.
 - Banco apenas na rede Docker, sem porta no host. Opcional: `CATRACA_PORT` em `.env` altera a porta local; `.env.example` documenta valores públicos de demonstração. `.env` permanece ignorado.
 
 ## Credenciais
 
-**Planejadas; nenhuma conta ou chave de parceiro está ativa ainda.** Estes são dados fictícios públicos do MVP local, não segredos reais.
+**Contas ativas após a subida.** Dados fictícios públicos do MVP local, não segredos reais. Seed repetida preserva IDs, papéis e senhas existentes; não sobrescreve contas.
 
-| Papel | Login futuro | Senha local futura |
+| Papel | Login | Senha local |
 |---|---|---|
 | Organizador A | organizador.a@example.test | Catraca-A-local-2026! |
 | Organizador B | organizador.b@example.test | Catraca-B-local-2026! |
@@ -57,7 +60,7 @@ Chave de parceiro futura: `catraca-partner-local-only` em `X-Api-Key`. Somente F
 | F06 Cancelamento | [Spec](docs/features/F06/spec.md) | [Plano](docs/features/F06/plan.md) | [Contrato](docs/features/F06/contract.md) | Pendente |
 | F07 Painel/integração | [Spec](docs/features/F07/spec.md) | [Plano](docs/features/F07/plan.md) | [Contrato](docs/features/F07/contract.md) | Pendente |
 
-PRs da wave paralela: **ainda não existem**. A entrega exige links de F04/F05 mergeados e commits temporalmente sobrepostos; serão criados somente após autorização para publicação. Não há relatórios de features, portanto `latestEvaluation` está null no estado.
+PRs da wave paralela: **ainda não existem**. A entrega exige links de F04/F05 mergeados e commits temporalmente sobrepostos; serão criados somente após autorização para publicação. Relatórios existentes e o mais recente de cada feature são apontados no arquivo de estado; null significa que a avaliação ainda não foi registrada.
 
 ## Decisões
 
@@ -65,4 +68,6 @@ Node 24 + Express e HTML renderizado no servidor para uma interface funcional si
 
 R07 será garantida pelo mesmo protocolo de lock em compra, edição de lotação, pagamento e cancelamento. Pagamento assíncrono será um job persistido junto ao ingresso, processado por worker com atrasos simulados do enunciado. Avaliação será feita por um agente novo sem contexto do implementador, com relatórios imutáveis e evidências por item. **São planos, não funcionalidades já validadas.**
 
-Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. O próximo passo, após autorização, é W1/F01.
+F01: senhas scrypt com salt, e-mail normalizado/único, cadastro público restrito a participante, sessão persistida com token aleatório (hash no banco), cookies HttpOnly/SameSite=Lax, rotação no login, revogação no logout, expiração e CSRF. Senha de cadastro: 8–128 caracteres. [Detalhes e limites](docs/features/F01/spec.md).
+
+Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. O próximo passo, após aprovação independente da F01 e autorização do usuário, é W2/F02.
