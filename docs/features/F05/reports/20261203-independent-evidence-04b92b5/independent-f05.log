@@ -1,0 +1,35 @@
+{"label":"Gestão HTML","status":200,"formAction":"/organizer/events/0e218dbd-7425-447c-af04-1322b22796f4/check-in","codeLabel":"Código do ingresso","csrfPresent":true}
+{"label":"Pending real","status":200,"bodyExcerpt":"<p role=\"status\">Ingresso não confirmado</p>"}
+{"label":"Bloqueio organizador B","status":404,"bodyExcerpt":"Evento não encontrado — Catraca"}
+{"label":"Bloqueio organizador B","status":404,"bodyExcerpt":"Evento não encontrado — Catraca"}
+{"label":"Bloqueio participante","status":403,"bodyExcerpt":"Acesso negado — Catraca"}
+{"label":"Bloqueio participante","status":403,"bodyExcerpt":"Acesso negado — Catraca"}
+{"label":"Bloqueio visitante","status":401,"bodyExcerpt":"Autenticação necessária — Catraca"}
+{"label":"Bloqueio visitante","status":401,"bodyExcerpt":"Autenticação necessária — Catraca"}
+{"label":"CSRF ausente","status":403,"bodyExcerpt":"Formulário inválido — Catraca"}
+{"label":"CSRF de outra sessão","status":403,"bodyExcerpt":"Formulário inválido — Catraca"}
+{"label":"Origin externo","status":403,"bodyExcerpt":"Formulário inválido — Catraca"}
+{"label":"Evento inexistente","status":404,"bodyExcerpt":"Evento não encontrado — Catraca"}
+{"label":"Evento malformado","status":404,"bodyExcerpt":"Evento não encontrado — Catraca"}
+{"label":"Vazio","status":200,"bodyExcerpt":"<p role=\"status\">Ingresso inválido para este evento</p>"}
+{"label":"Inexistente","status":200,"bodyExcerpt":"<p role=\"status\">Ingresso inválido para este evento</p>"}
+{"label":"Outro evento","status":200,"bodyExcerpt":"<p role=\"status\">Ingresso inválido para este evento</p>"}
+{"label":"SQL injection","status":200,"bodyExcerpt":"<p role=\"status\">Ingresso inválido para este evento</p>"}
+{"label":"XSS","status":200,"bodyExcerpt":"<p role=\"status\">Ingresso inválido para este evento</p>"}
+{"label":"Objeto JSON","status":200,"bodyExcerpt":"<p role=\"status\">Ingresso inválido para este evento</p>"}
+{"label":"Array JSON","status":200,"bodyExcerpt":"<p role=\"status\">Ingresso inválido para este evento</p>"}
+{"label":"Declined real","status":200,"bodyExcerpt":"<p role=\"status\">Ingresso não confirmado</p>"}
+{"label":"SQL antes da concorrência","total":3,"confirmed":1,"occupied":2,"checked":0,"prices":12963,"noMutationAfterDenied":true}
+{"label":"30 POST concorrentes","http200":30,"released":1,"alreadyUsed":29,"durationMs":95}
+{"label":"Repetição","status":200,"bodyExcerpt":"<p role=\"status\">Ingresso já utilizado</p>"}
+{"label":"SQL depois da concorrência","total":3,"confirmed":1,"occupied":2,"checked":1,"prices":12963,"status":"confirmed","checkedIn":true,"timestampStable":true,"priceCents":4321}
+{"label":"Meus ingressos após entrada","status":200,"bodyExcerpt":"Status: <strong>Confirmado</strong>","codePreserved":true}
+{"label":"Refuned usado: status precede uso","status":200,"bodyExcerpt":"<p role=\"status\">Ingresso não confirmado</p>"}
+{"label":"Cancelado + inexistente","status":200,"bodyExcerpt":"<p role=\"status\">Ingresso inválido para este evento</p>"}
+{"label":"Cancelado + outro evento","status":200,"bodyExcerpt":"<p role=\"status\">Ingresso inválido para este evento</p>"}
+{"label":"Cancelado + refunded + usado","status":200,"bodyExcerpt":"<p role=\"status\">Evento cancelado</p>"}
+{"label":"Cancelado + pending","status":200,"bodyExcerpt":"<p role=\"status\">Evento cancelado</p>"}
+{"label":"Cancelado + declined","status":200,"bodyExcerpt":"<p role=\"status\">Evento cancelado</p>"}
+{"label":"Gestão cancelada","status":200,"bodyExcerpt":"Evento cancelado","checkInFormAbsent":true}
+{"label":"Sessão após logout","status":401,"bodyExcerpt":"Autenticação necessária — Catraca"}
+{"label":"VERDICT","result":"PASS","durationMs":3645}
