@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: catraca_test
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca_test_only
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U catraca -d catraca_test']
+      interval: 1s
+      timeout: 3s
+      retries: 30
+  web:
+    build: .
+    init: true
+    environment:
+      PGHOST: db
+      PGDATABASE: catraca_test
+      PGUSER: catraca
+      PGPASSWORD: catraca_test_only
+      NODE_ENV: test
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 1s
+      timeout: 3s
+      retries: 30

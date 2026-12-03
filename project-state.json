@@ -1,0 +1,440 @@
+{
+  "phase": "planning",
+  "implementationAuthorized": false,
+  "publicationAuthorized": false,
+  "rules": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13"
+  ],
+  "features": [
+    {
+      "id": "F01",
+      "name": "Identidade e acesso",
+      "wave": 1,
+      "dependsOn": [],
+      "status": "specified",
+      "spec": "docs/features/F01/spec.md",
+      "plan": "docs/features/F01/plan.md",
+      "contract": "docs/features/F01/contract.md",
+      "latestEvaluation": null,
+      "criteria": [
+        {
+          "id": "AC01-01",
+          "rules": [
+            "R13"
+          ]
+        },
+        {
+          "id": "AC01-02",
+          "rules": [
+            "R13"
+          ]
+        },
+        {
+          "id": "AC01-03",
+          "rules": [
+            "R13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "name": "Eventos e vitrine",
+      "wave": 2,
+      "dependsOn": [
+        "F01"
+      ],
+      "status": "specified",
+      "spec": "docs/features/F02/spec.md",
+      "plan": "docs/features/F02/plan.md",
+      "contract": "docs/features/F02/contract.md",
+      "latestEvaluation": null,
+      "criteria": [
+        {
+          "id": "AC02-01",
+          "rules": [
+            "R01"
+          ]
+        },
+        {
+          "id": "AC02-02",
+          "rules": [
+            "R02"
+          ]
+        },
+        {
+          "id": "AC02-03",
+          "rules": [
+            "R04"
+          ]
+        },
+        {
+          "id": "AC02-04",
+          "rules": [
+            "R13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "name": "Compra e pagamento simulado",
+      "wave": 3,
+      "dependsOn": [
+        "F01",
+        "F02"
+      ],
+      "status": "specified",
+      "spec": "docs/features/F03/spec.md",
+      "plan": "docs/features/F03/plan.md",
+      "contract": "docs/features/F03/contract.md",
+      "latestEvaluation": null,
+      "criteria": [
+        {
+          "id": "AC03-01",
+          "rules": [
+            "R05",
+            "R06",
+            "R09"
+          ]
+        },
+        {
+          "id": "AC03-02",
+          "rules": [
+            "R08"
+          ]
+        },
+        {
+          "id": "AC03-03",
+          "rules": [
+            "R06",
+            "R07"
+          ]
+        },
+        {
+          "id": "AC03-04",
+          "rules": [
+            "R03",
+            "R05"
+          ]
+        },
+        {
+          "id": "AC03-05",
+          "rules": [
+            "R08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "name": "API de parceiros",
+      "wave": 4,
+      "dependsOn": [
+        "F02",
+        "F03"
+      ],
+      "status": "specified",
+      "spec": "docs/features/F04/spec.md",
+      "plan": "docs/features/F04/plan.md",
+      "contract": "docs/features/F04/contract.md",
+      "latestEvaluation": null,
+      "criteria": [
+        {
+          "id": "AC04-01",
+          "rules": [
+            "R02",
+            "R05"
+          ]
+        },
+        {
+          "id": "AC04-02",
+          "rules": [
+            "R06",
+            "R09"
+          ]
+        },
+        {
+          "id": "AC04-03",
+          "rules": [
+            "R02",
+            "R07"
+          ]
+        },
+        {
+          "id": "AC04-04",
+          "rules": [
+            "R05",
+            "R07",
+            "R08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "name": "Check-in",
+      "wave": 4,
+      "dependsOn": [
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "status": "specified",
+      "spec": "docs/features/F05/spec.md",
+      "plan": "docs/features/F05/plan.md",
+      "contract": "docs/features/F05/contract.md",
+      "latestEvaluation": null,
+      "criteria": [
+        {
+          "id": "AC05-01",
+          "rules": [
+            "R10"
+          ]
+        },
+        {
+          "id": "AC05-02",
+          "rules": [
+            "R09",
+            "R10"
+          ]
+        },
+        {
+          "id": "AC05-03",
+          "rules": [
+            "R13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "name": "Cancelamento integrado",
+      "wave": 5,
+      "dependsOn": [
+        "F02",
+        "F03",
+        "F04",
+        "F05"
+      ],
+      "status": "specified",
+      "spec": "docs/features/F06/spec.md",
+      "plan": "docs/features/F06/plan.md",
+      "contract": "docs/features/F06/contract.md",
+      "latestEvaluation": null,
+      "criteria": [
+        {
+          "id": "AC06-01",
+          "rules": [
+            "R02",
+            "R05",
+            "R11"
+          ]
+        },
+        {
+          "id": "AC06-02",
+          "rules": [
+            "R08",
+            "R11"
+          ]
+        },
+        {
+          "id": "AC06-03",
+          "rules": [
+            "R10",
+            "R11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "name": "Painel e fechamento integrado",
+      "wave": 6,
+      "dependsOn": [
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "status": "specified",
+      "spec": "docs/features/F07/spec.md",
+      "plan": "docs/features/F07/plan.md",
+      "contract": "docs/features/F07/contract.md",
+      "latestEvaluation": null,
+      "criteria": [
+        {
+          "id": "AC07-01",
+          "rules": [
+            "R03",
+            "R05",
+            "R12"
+          ]
+        },
+        {
+          "id": "AC07-02",
+          "rules": [
+            "R11",
+            "R12"
+          ]
+        },
+        {
+          "id": "AC07-03",
+          "rules": [
+            "R04",
+            "R13"
+          ]
+        },
+        {
+          "id": "AC07-04",
+          "rules": [
+            "R01",
+            "R02",
+            "R03",
+            "R04",
+            "R05",
+            "R06",
+            "R07",
+            "R08",
+            "R09",
+            "R10",
+            "R11",
+            "R12",
+            "R13"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossFeature": [
+    {
+      "id": "CF01",
+      "provider": "F01",
+      "consumer": "F02",
+      "criterion": "AC02-04"
+    },
+    {
+      "id": "CF02",
+      "provider": "F01",
+      "consumer": "F03",
+      "criterion": "AC03-01"
+    },
+    {
+      "id": "CF03",
+      "provider": "F02",
+      "consumer": "F03",
+      "criterion": "AC03-04"
+    },
+    {
+      "id": "CF04",
+      "provider": "F02",
+      "consumer": "F04",
+      "criterion": "AC04-01"
+    },
+    {
+      "id": "CF05",
+      "provider": "F03",
+      "consumer": "F04",
+      "criterion": "AC04-04"
+    },
+    {
+      "id": "CF06",
+      "provider": "F01",
+      "consumer": "F05",
+      "criterion": "AC05-03"
+    },
+    {
+      "id": "CF07",
+      "provider": "F02",
+      "consumer": "F05",
+      "criterion": "AC05-01"
+    },
+    {
+      "id": "CF08",
+      "provider": "F03",
+      "consumer": "F05",
+      "criterion": "AC05-02"
+    },
+    {
+      "id": "CF09",
+      "provider": "F02",
+      "consumer": "F06",
+      "criterion": "AC06-01"
+    },
+    {
+      "id": "CF10",
+      "provider": "F03",
+      "consumer": "F06",
+      "criterion": "AC06-02"
+    },
+    {
+      "id": "CF11",
+      "provider": "F04",
+      "consumer": "F06",
+      "criterion": "AC06-01"
+    },
+    {
+      "id": "CF12",
+      "provider": "F05",
+      "consumer": "F06",
+      "criterion": "AC06-03"
+    },
+    {
+      "id": "CF13",
+      "provider": "F02",
+      "consumer": "F07",
+      "criterion": "AC07-03"
+    },
+    {
+      "id": "CF14",
+      "provider": "F03",
+      "consumer": "F07",
+      "criterion": "AC07-01"
+    },
+    {
+      "id": "CF15",
+      "provider": "F04",
+      "consumer": "F07",
+      "criterion": "AC07-01"
+    },
+    {
+      "id": "CF16",
+      "provider": "F05",
+      "consumer": "F07",
+      "criterion": "AC07-01"
+    },
+    {
+      "id": "CF17",
+      "provider": "F06",
+      "consumer": "F07",
+      "criterion": "AC07-02"
+    }
+  ],
+  "parallelWave": {
+    "wave": 4,
+    "features": [
+      "F04",
+      "F05"
+    ],
+    "pullRequests": [],
+    "status": "planned"
+  },
+  "infrastructure": {
+    "status": "validated_infrastructure_only",
+    "evidence": "docs/environment-validation.md"
+  },
+  "productGate": "blocked_not_implemented"
+}
