@@ -10,6 +10,7 @@ docker compose config --quiet
 docker compose run --build --rm --no-deps web node scripts/check-planning.mjs
 if [[ "$mode" == --planning ]]; then exit 0; fi
 bash scripts/acceptance.sh all
+bash scripts/final-flow.sh
 if [[ "$mode" == --implemented ]]; then exit 0; fi
-echo 'GATE DE ENTREGA BLOQUEADO: F07, fluxo integrado final e PRs obrigatórios ainda pendentes.' >&2
+echo 'GATE DE ENTREGA BLOQUEADO: PRs reais mergeados e validação da main final ainda pendentes.' >&2
 exit 2

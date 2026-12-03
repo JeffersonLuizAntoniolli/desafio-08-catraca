@@ -2,15 +2,15 @@
 
 ## Escopo autorizado agora
 
-W5/F06 autorizada em 03/12/2026: implementar cancelamento integrado, testar regressões e obter avaliação independente. Parar antes de F07. **Não publicar, criar remoto/PR nem enviar à plataforma.** O usuário autorizou Jefferson Luiz Antoniolli <jefferson@localhost> nos commits locais desta F06; usar `git -c`, sem configurar autoria global/local persistente. Não rastrear `.env`, credenciais reais ou números de cartão completos em logs. Valores públicos de demonstração podem constar na documentação. F06 parte de `integration/w4`; preservar main na base W3 e o histórico das branches F04/F05 até a publicação autorizada dos PRs. A evidência da wave anterior permanece em [W4](docs/w4-coordination.md).
+W6/F07 autorizada em 03/12/2026: implementar painel, testar o fluxo completo e obter avaliação independente. **Não publicar, criar remoto/PR nem enviar à plataforma.** O usuário autorizou Jefferson Luiz Antoniolli <jefferson@localhost> nos commits locais desta F07; usar `git -c`, sem configurar autoria global/local persistente. Não rastrear `.env`, credenciais reais ou números de cartão completos em logs. Valores públicos de demonstração podem constar na documentação. F07 parte de `feature/f06`; preservar main na base W3 e o histórico das branches F04/F05 até a publicação autorizada dos PRs. A evidência da wave anterior permanece em [W4](docs/w4-coordination.md).
 
 ## Comandos atuais (WSL/Linux/macOS, na raiz)
 
 - `bash scripts/up.sh`: sobe PostgreSQL, web e worker de pagamento; aplica migrations F01/F02/F03 e seed idempotente de contas.
 - `bash scripts/down.sh`: encerra apenas este projeto Compose, preservando volume.
 - `bash scripts/gates.sh --planning`: confere documentos, grafo, contratos, estado e sintaxe.
-- `bash scripts/acceptance.sh F01|F02|F03|F04|F05|F06|W4|all`: testes HTTP/DB em stack descartável isolada; F01 inclui reinício, F03 inclui recuperação dos jobs, W4 integra API/check-in e F06 observa cancelamento até depois dos 45s da compra lenta.
-- `bash scripts/gates.sh --implemented`: documentação e testes das funcionalidades implementadas.
+- `bash scripts/acceptance.sh F01|F02|F03|F04|F05|F06|F07|W4|all`: testes HTTP/DB em stack descartável isolada; F01 inclui reinício, F03 inclui recuperação dos jobs, W4 integra API/check-in e F06 observa cancelamento até depois dos 45s da compra lenta.
+- `bash scripts/gates.sh --implemented`: documentação, testes das funcionalidades e fluxo integrado local com down/up. AC07-04 permanece bloqueado até PRs reais e main final.
 - `bash scripts/gates.sh`: executa verificações atuais e bloqueia a entrega com exit 2 enquanto houver features/PRs pendentes. Não trocar por sucesso artificial.
 
 ## Regras para implementação futura, quando autorizada

@@ -1,6 +1,6 @@
 # Desafio 8 — Catraca
 
-**F01–F06 implementadas e aprovadas por avaliação independente. F06 está na branch local `feature/f06`, sobre a integração W4. F07 e PRs reais ainda pendentes. O produto completo não está pronto para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa. Veredito independente e status em [project-state.json](project-state.json).
+**F01–F06 aprovadas por avaliação independente. F07 implementada localmente na branch `feature/f07`, aguardando avaliação. PRs reais e main final permanecem pendentes; o produto completo ainda não está aprovado para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa. Veredito independente e status em [project-state.json](project-state.json).
 
 Enunciado: [Catraca: do brief ao produto em modo agente — Full Cycle](https://plataforma.fullcycle.com.br/courses/a091b0fe-a5c6-4287-a3d3-1ec61defcfd3/420/224/266/conteudos?projeto=70&fase=311). Projeto começa do zero, sem repositório-base.
 
@@ -8,7 +8,7 @@ Enunciado: [Catraca: do brief ao produto em modo agente — Full Cycle](https://
 
 Pré-requisitos: Git, Docker com Compose e shell bash em Linux/macOS. No Windows, usar WSL Ubuntu com integração do Docker Desktop. Node 24 e PostgreSQL 17 executam em containers; não é preciso instalar dependências Node no host nem criar `.env`.
 
-Na raiz do projeto, pelo WSL, após selecionar a branch local `feature/f06` no Git do host:
+Na raiz do projeto, pelo WSL, após selecionar a branch local `feature/f07` no Git do host:
 
 ```bash
 bash scripts/up.sh
@@ -16,18 +16,18 @@ bash scripts/gates.sh --implemented
 bash scripts/down.sh
 ```
 
-O comando de subida inicia banco/web/worker, aplica migrations e seed idempotentes antes de aceitar HTTP. F01 oferece identidade/acesso; F02 cria/edita/publica eventos; F03 permite comprar e acompanhar pagamentos; F04 oferece a API de parceiros; F05 permite check-in; F06 cancela o evento e os pagamentos de forma integrada. **Painel e validação final continuam pendentes**. O volume do banco é preservado no down. Nenhum serviço dos demais desafios é alterado.
+O comando de subida inicia banco/web/worker, aplica migrations e seed idempotentes antes de aceitar HTTP. F01 oferece identidade/acesso; F02 cria/edita/publica eventos; F03 permite comprar e acompanhar pagamentos; F04 oferece a API de parceiros; F05 permite check-in; F06 cancela o evento e os pagamentos de forma integrada. F07 mostra confirmados, pendentes, check-ins, vagas, receita e estornados na gestão do evento; somente o dono acessa. O volume do banco é preservado no down. Nenhum serviço dos demais desafios é alterado.
 
-`bash scripts/gates.sh --implemented` valida documentos e roda a aceitação conjunta. `bash scripts/acceptance.sh all` executa 43 testes (11 F01 + 10 F02 + 8 F03 + 6 F04 + 3 F05 + 1 integração W4 + 4 F06), reinício de sessões/seed e recuperação dos pagamentos após parada do worker, em stack descartável sem portas publicadas e com banco separado em memória. É possível selecionar `F01` a `F06` ou `W4`. Os testes não modificam contas/eventos do ambiente local. A stack de teste é encerrada ao sair. F03 usa tempos reais de até 35s e F06 observa até depois de 45s da compra lenta, sem chave ou pagamento real.
+`bash scripts/gates.sh --implemented` valida documentos, roda a aceitação conjunta e o fluxo integrado com down/up em outra stack descartável, usando porta local dinâmica e volume exclusivo. Duração esperada: alguns minutos, incluindo esperas reais de pagamento. `bash scripts/acceptance.sh all` executa 46 testes (11 F01 + 10 F02 + 8 F03 + 6 F04 + 3 F05 + 1 integração W4 + 4 F06 + 3 F07), reinício de sessões/seed e recuperação dos pagamentos após parada do worker, em stack descartável sem portas publicadas e com banco separado em memória. É possível selecionar `F01` a `F07` ou `W4`. Os testes não modificam contas/eventos do ambiente local. A stack de teste é encerrada ao sair. F03 usa tempos reais de até 35s e F06 observa até depois de 45s da compra lenta, sem chave ou pagamento real.
 
-`bash scripts/gates.sh` executa as verificações atuais e retorna exit 2 intencionalmente: F07, fluxo final e PRs ainda faltam. `--planning` valida somente documentos e sintaxe. Nenhum desses resultados declara o desafio inteiro aprovado.
+`bash scripts/gates.sh` executa as verificações atuais e retorna exit 2 intencionalmente: PRs reais mergeados e validação da main final ainda faltam. O fluxo funcional usa `bash scripts/final-flow.sh` e registra essa limitação separadamente. `--planning` valida somente documentos e sintaxe. Nenhum desses resultados declara o desafio inteiro aprovado.
 
 ## Endereços
 
 - Produto local: `http://localhost:3188` — vitrine pública de eventos publicados. Cadastro em `/register`, login em `/login`, conta em `/account` e área protegida em `/organizer`.
 - Eventos próprios/criação em `/organizer/events`; gestão/edição em `/organizer/events/:id`; publicação por formulário nessa mesma página. Datas exibidas e digitadas em UTC; preço em reais, armazenado em centavos.
 - Compra por formulário na vitrine (`POST /events/:id/purchases`); retorno imediato 303 para `/my-tickets/:id`, sem esperar gateway. `/my-tickets` lista apenas os ingressos do participante autenticado. Atualizar a página consulta o resultado.
-- `/health`: saúde HTTP + consulta ao PostgreSQL, com `phase: F06` e `productReady: false`. Worker tem healthcheck interno próprio na porta 3001 (não publicada).
+- `/health`: saúde HTTP + consulta ao PostgreSQL, com `phase: F07` e `productReady: false`. Worker tem healthcheck interno próprio na porta 3001 (não publicada).
 - API na mesma origem: `GET /api/partner/events`, `POST /api/partner/events/:eventId/purchases`, `GET /api/partner/tickets/:ticketId`; todas exigem `X-Api-Key`. [Payloads e erros](docs/api-contract.md).
 - Check-in por formulário na gestão ou `POST /organizer/events/:id/check-in` com `_csrf` e `code`. Somente o dono do evento pode operar; sucesso marca uso, preservando confirmed e preço. Guarda de `/organizer` rejeita visitante (401) e participante (403); evento alheio retorna 404. Compra/leitura de ingressos pela UI exigem participante.
 - Cancelamento pelo botão na gestão do evento publicado: `POST /organizer/events/:id/cancel` com `_csrf`. Restrito ao dono e irreversível; repetição é inócua. Rascunho recebe 409. Confirmados passam a refunded, pendentes a cancelled, sem remover ingressos ou histórico de check-in. O evento sai da vitrine/API e deixa de vender, editar, republicar ou aceitar check-in.
@@ -104,4 +104,4 @@ F06: cancelamento em uma transação, na ordem evento -> ingressos -> jobs. Jobs
 
 Avaliação independente F06 do commit `f02c0c8dec5ddc12881962e8696e3dec0cdf929d`: todos os AC/CF PASS, **43/43 testes** e reinícios aprovados. Probes próprios confirmaram cancelamento em 5ms, estados terminais após 10s e 45s, histórico intacto e disputas com compras/worker sem reativação. Evidência funcional HTTP/HTML/SQL, sem alegar inspeção visual. [Relatório](docs/features/F06/reports/20261203T141504-0300-f02c0c8.md).
 
-Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. Parar antes da F07, sem publicar ou enviar. [Coordenação e evidências W4](docs/w4-coordination.md).
+Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. F07 se limita ao painel obrigatório e à validação integrada, sem publicar ou enviar. [Coordenação e evidências W4](docs/w4-coordination.md).

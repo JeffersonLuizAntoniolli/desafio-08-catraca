@@ -1,8 +1,8 @@
-# Fluxo obrigatório do avaliador — roteiro a implementar e executar
+# Fluxo obrigatório do avaliador
 
-Fonte: enunciado Full Cycle, fase 311. Estado: todos os passos pendentes; esta lista não é evidência de execução. Não reduzir os atrasos padrão durante este aceite. Cada passo terá log/assertions e, para os fluxos visuais, evidência da interface.
+Fonte: enunciado Full Cycle, fase 311. Execução local disponível em `bash scripts/final-flow.sh`; resultados devem constar do relatório com hash. Esta lista não é evidência de execução. Main final e PRs do passo 18 permanecem pendentes de publicação autorizada. Não reduzir os atrasos padrão durante este aceite. Cada passo terá log/assertions e, para os fluxos visuais, evidência da interface.
 
-Variáveis futuras: WEB e API `http://localhost:3188`; KEY conforme README; A/B/participante da seed. Datas no mês seguinte. IDs capturados das respostas, nunca fixos.
+Variáveis para execução manual: WEB e API `http://localhost:3188`; KEY conforme README; A/B/participante da seed. Datas no mês seguinte. IDs capturados das respostas, nunca fixos.
 
 | Passo | Ação | Resultado obrigatório |
 |---|---|---|
@@ -27,7 +27,7 @@ Variáveis futuras: WEB e API `http://localhost:3188`; KEY conforme README; A/B/
 
 ## Carga HTTP prescrita
 
-Este comando é para a implementação futura, com E4/KEY/API definidos; não deve ser executado no scaffold.
+Com E4/KEY/API definidos, o comando abaixo reproduz a carga. O runner automatizado dispara as mesmas 30 requisições concorrentes e verifica corpos/status.
 
 ```bash
 seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w '%{http_code}\n' \
