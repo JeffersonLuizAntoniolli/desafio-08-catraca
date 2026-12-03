@@ -41,4 +41,8 @@ Testar também precedência combinada de erros, proteção por HTTP direto, outr
 
 ## Resultado local W6/F07
 
-No commit `277fb2360e3d9c4e41cb6bca04f74c0a8cab833b`, os passos operacionais/funcionais 1–17 foram exercitados em clone limpo da feature, com 46 testes, compras pelos dois canais, prazos reais, duas rodadas de carga e down/up preservando dados/seed. O gate de entrega continua exit 2: auditoria formal do passo 18 e execução na main final ainda dependem dos PRs reais. [Reavaliação independente](features/F07/reports/20261203T143900-0300-277fb23.md). Isso não declara os 18 passos integralmente aprovados na main.
+No commit `277fb2360e3d9c4e41cb6bca04f74c0a8cab833b`, os passos operacionais/funcionais 1–17 foram exercitados em clone limpo da feature, com 46 testes, compras pelos dois canais, prazos reais, duas rodadas de carga e down/up preservando dados/seed. Naquela etapa local, o gate retornou exit 2: auditoria formal do passo 18 e execução na main ainda dependiam dos PRs reais. [Reavaliação independente](features/F07/reports/20261203T143900-0300-277fb23.md). Isso não declara os 18 passos integralmente aprovados na main.
+
+## Resultado final na main publicada
+
+Nova avaliação independente no commit `0f07aae0a0f3074dbd3791c2669ebad17cac0059`: **18/18 passos PASS, 46/46 testes PASS e gate completo exit 0**. Clone novo do GitHub, árvore limpa, tempos reais de pagamento, down/up preservando dados e seed, PRs #1–#5 mergeados e sobreposição original de 117 segundos. [Relatório final](features/F07/reports/20261203T150602-0300-0f07aae.md). Os relatórios locais anteriores permanecem como histórico, inclusive falha e bloqueio já resolvidos. Envio à Full Cycle não realizado.

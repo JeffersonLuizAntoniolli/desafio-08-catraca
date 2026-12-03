@@ -1,0 +1,5 @@
+{
+  "scannedAt": "2026-12-03T15:04:20.3094398-03:00",
+  "issues": [],
+  "method": "Heurísticas para PAN decimal isolado de 16 dígitos, CSRF preenchido em HTML e cookie de sessão; inspeção dos logs e seleção de campos complementam o scan. Senhas públicas de demonstração aparecem somente no script, sem credenciais reais."
+}

@@ -1,0 +1,851 @@
+[
+  {
+    "path": "docs/features/F01/reports/20261202T222107-5368403-evidence/acceptance.log",
+    "commitCount": 1,
+    "commits": [
+      "82559e150a260198afcad15fb44c37edffbd2d6a"
+    ]
+  },
+  {
+    "path": "docs/features/F01/reports/20261202T222107-5368403-evidence/http-sql.jsonl",
+    "commitCount": 1,
+    "commits": [
+      "82559e150a260198afcad15fb44c37edffbd2d6a"
+    ]
+  },
+  {
+    "path": "docs/features/F01/reports/20261202T222107-5368403-evidence/independent-evidence.mjs",
+    "commitCount": 1,
+    "commits": [
+      "82559e150a260198afcad15fb44c37edffbd2d6a"
+    ]
+  },
+  {
+    "path": "docs/features/F01/reports/20261202T222107-5368403-evidence/ui-effects.md",
+    "commitCount": 1,
+    "commits": [
+      "82559e150a260198afcad15fb44c37edffbd2d6a"
+    ]
+  },
+  {
+    "path": "docs/features/F01/reports/20261202T222107-5368403.md",
+    "commitCount": 1,
+    "commits": [
+      "82559e150a260198afcad15fb44c37edffbd2d6a"
+    ]
+  },
+  {
+    "path": "docs/features/F02/reports/20261202T223500-7206809-evidence/acceptance.log",
+    "commitCount": 1,
+    "commits": [
+      "534655a98317057aa406b67c709116d728975cdb"
+    ]
+  },
+  {
+    "path": "docs/features/F02/reports/20261202T223500-7206809-evidence/cleanup.txt",
+    "commitCount": 1,
+    "commits": [
+      "534655a98317057aa406b67c709116d728975cdb"
+    ]
+  },
+  {
+    "path": "docs/features/F02/reports/20261202T223500-7206809-evidence/http-sql.txt",
+    "commitCount": 1,
+    "commits": [
+      "534655a98317057aa406b67c709116d728975cdb"
+    ]
+  },
+  {
+    "path": "docs/features/F02/reports/20261202T223500-7206809-evidence/reviewer.mjs",
+    "commitCount": 1,
+    "commits": [
+      "534655a98317057aa406b67c709116d728975cdb"
+    ]
+  },
+  {
+    "path": "docs/features/F02/reports/20261202T223500-7206809.md",
+    "commitCount": 1,
+    "commits": [
+      "534655a98317057aa406b67c709116d728975cdb"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/SHA256SUMS.txt",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/acceptance-all-recheck.log",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/acceptance-all.log",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/acceptance-containers-after-down.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/acceptance-exit.txt",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/acceptance-recheck-exit.txt",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/acceptance-run.sh",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/commit.txt",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/compose-version.txt",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/docker-version.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/ended-local.txt",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/final-worktree-commit.txt",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/final-worktree-status.txt",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-containers-after-down.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-down.log",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-exit.txt",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/ac01-availability.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/ac01-detail.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/ac01-list.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/ac01-outsider.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/ac01-purchase.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/capacity-price-increase.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/capacity-reduction.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/facts.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/gateway-0001-final.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/gateway-0001-purchase.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/gateway-0002-final.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/gateway-0002-purchase.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/gateway-0003-final.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/gateway-0003-purchase.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/gateway-0004-final.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/gateway-0004-purchase.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/gateway-8276-final.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/gateway-8276-purchase.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/invalid-empty.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/invalid-letters.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/invalid-long.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/invalid-short.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/invalid-spaced.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/schema.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/sold-out-vitrine.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/sold-out.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/unavailable-cancelled.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/unavailable-draft.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-output/unavailable-missing.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent-stack.log",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent.log",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent.mjs",
+    "commitCount": 2,
+    "commits": [
+      "08145fa720091b279159dcfee21bd9dcff0e6bfa",
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/node-version.txt",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/planning.log",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/postgres-version.txt",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/recheck-containers-after-down.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/runtime.log",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/sanitization-check.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/sanitization-scan.py",
+    "commitCount": 2,
+    "commits": [
+      "08145fa720091b279159dcfee21bd9dcff0e6bfa",
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/stack.json",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/started-local.txt",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/started-utc.txt",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/worktrees-after.txt",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509.md",
+    "commitCount": 1,
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c"
+    ]
+  },
+  {
+    "path": "docs/features/F04/reports/20261203T135413-0300-d90bbcb-http-sql.jsonl",
+    "commitCount": 1,
+    "commits": [
+      "43ca7f73c672eebcb776506cfb9d4960ff99d033"
+    ]
+  },
+  {
+    "path": "docs/features/F04/reports/20261203T135413-0300-d90bbcb.md",
+    "commitCount": 1,
+    "commits": [
+      "43ca7f73c672eebcb776506cfb9d4960ff99d033"
+    ]
+  },
+  {
+    "path": "docs/features/F05/reports/20261203-independent-evidence-04b92b5/acceptance-all.exit.txt",
+    "commitCount": 1,
+    "commits": [
+      "27785a436d51139fade2d37dcd24bd60587308d0"
+    ]
+  },
+  {
+    "path": "docs/features/F05/reports/20261203-independent-evidence-04b92b5/acceptance-all.log",
+    "commitCount": 1,
+    "commits": [
+      "27785a436d51139fade2d37dcd24bd60587308d0"
+    ]
+  },
+  {
+    "path": "docs/features/F05/reports/20261203-independent-evidence-04b92b5/cleanup.log",
+    "commitCount": 1,
+    "commits": [
+      "27785a436d51139fade2d37dcd24bd60587308d0"
+    ]
+  },
+  {
+    "path": "docs/features/F05/reports/20261203-independent-evidence-04b92b5/independent-f05.exit.txt",
+    "commitCount": 1,
+    "commits": [
+      "27785a436d51139fade2d37dcd24bd60587308d0"
+    ]
+  },
+  {
+    "path": "docs/features/F05/reports/20261203-independent-evidence-04b92b5/independent-f05.log",
+    "commitCount": 1,
+    "commits": [
+      "27785a436d51139fade2d37dcd24bd60587308d0"
+    ]
+  },
+  {
+    "path": "docs/features/F05/reports/20261203-independent-evidence-04b92b5/independent-f05.mjs",
+    "commitCount": 1,
+    "commits": [
+      "27785a436d51139fade2d37dcd24bd60587308d0"
+    ]
+  },
+  {
+    "path": "docs/features/F05/reports/20261203-independent-evidence-04b92b5/independent-stack.log",
+    "commitCount": 1,
+    "commits": [
+      "27785a436d51139fade2d37dcd24bd60587308d0"
+    ]
+  },
+  {
+    "path": "docs/features/F05/reports/20261203-independent-evidence-04b92b5/remaining-containers.txt",
+    "commitCount": 1,
+    "commits": [
+      "27785a436d51139fade2d37dcd24bd60587308d0"
+    ]
+  },
+  {
+    "path": "docs/features/F05/reports/20261203-independent-evidence-04b92b5/run-acceptance.sh",
+    "commitCount": 1,
+    "commits": [
+      "27785a436d51139fade2d37dcd24bd60587308d0"
+    ]
+  },
+  {
+    "path": "docs/features/F05/reports/20261203-independent-evidence-04b92b5/run-independent.sh",
+    "commitCount": 1,
+    "commits": [
+      "27785a436d51139fade2d37dcd24bd60587308d0"
+    ]
+  },
+  {
+    "path": "docs/features/F05/reports/20261203-independent-evidence-04b92b5/runtime.txt",
+    "commitCount": 1,
+    "commits": [
+      "27785a436d51139fade2d37dcd24bd60587308d0"
+    ]
+  },
+  {
+    "path": "docs/features/F05/reports/20261203T135037-0300-04b92b5.md",
+    "commitCount": 1,
+    "commits": [
+      "27785a436d51139fade2d37dcd24bd60587308d0"
+    ]
+  },
+  {
+    "path": "docs/features/F06/reports/20261203T141504-0300-f02c0c8.md",
+    "commitCount": 1,
+    "commits": [
+      "34c5415b0b56990386b89e2841289b598abff12a"
+    ]
+  },
+  {
+    "path": "docs/features/F06/reports/evidence-20261203T141149-f02c0c8/environment-cleanup.txt",
+    "commitCount": 1,
+    "commits": [
+      "34c5415b0b56990386b89e2841289b598abff12a"
+    ]
+  },
+  {
+    "path": "docs/features/F06/reports/evidence-20261203T141149-f02c0c8/git-identity.txt",
+    "commitCount": 1,
+    "commits": [
+      "34c5415b0b56990386b89e2841289b598abff12a"
+    ]
+  },
+  {
+    "path": "docs/features/F06/reports/evidence-20261203T141149-f02c0c8/independent-probes.jsonl",
+    "commitCount": 1,
+    "commits": [
+      "34c5415b0b56990386b89e2841289b598abff12a"
+    ]
+  },
+  {
+    "path": "docs/features/F06/reports/evidence-20261203T141149-f02c0c8/independent-probes.mjs",
+    "commitCount": 1,
+    "commits": [
+      "34c5415b0b56990386b89e2841289b598abff12a"
+    ]
+  },
+  {
+    "path": "docs/features/F06/reports/evidence-20261203T141149-f02c0c8/planning-exit.txt",
+    "commitCount": 1,
+    "commits": [
+      "34c5415b0b56990386b89e2841289b598abff12a"
+    ]
+  },
+  {
+    "path": "docs/features/F06/reports/evidence-20261203T141149-f02c0c8/planning.log",
+    "commitCount": 1,
+    "commits": [
+      "34c5415b0b56990386b89e2841289b598abff12a"
+    ]
+  },
+  {
+    "path": "docs/features/F06/reports/evidence-20261203T141149-f02c0c8/probes-build.log",
+    "commitCount": 1,
+    "commits": [
+      "34c5415b0b56990386b89e2841289b598abff12a"
+    ]
+  },
+  {
+    "path": "docs/features/F06/reports/evidence-20261203T141149-f02c0c8/probes-exit.txt",
+    "commitCount": 1,
+    "commits": [
+      "34c5415b0b56990386b89e2841289b598abff12a"
+    ]
+  },
+  {
+    "path": "docs/features/F06/reports/evidence-20261203T141149-f02c0c8/regression-exit.txt",
+    "commitCount": 1,
+    "commits": [
+      "34c5415b0b56990386b89e2841289b598abff12a"
+    ]
+  },
+  {
+    "path": "docs/features/F06/reports/evidence-20261203T141149-f02c0c8/regression.log",
+    "commitCount": 1,
+    "commits": [
+      "34c5415b0b56990386b89e2841289b598abff12a"
+    ]
+  },
+  {
+    "path": "docs/features/F06/reports/evidence-20261203T141149-f02c0c8/run-probes.sh",
+    "commitCount": 1,
+    "commits": [
+      "34c5415b0b56990386b89e2841289b598abff12a"
+    ]
+  },
+  {
+    "path": "docs/features/F06/reports/evidence-20261203T141149-f02c0c8/run-regression.sh",
+    "commitCount": 1,
+    "commits": [
+      "34c5415b0b56990386b89e2841289b598abff12a"
+    ]
+  },
+  {
+    "path": "docs/features/F06/reports/evidence-20261203T141149-f02c0c8/verify-cleanup.sh",
+    "commitCount": 1,
+    "commits": [
+      "34c5415b0b56990386b89e2841289b598abff12a"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143600-0300-8225e27-evidence/SHA256SUMS",
+    "commitCount": 1,
+    "commits": [
+      "0a582d1349be17d3a6810e3ad530a2a7a34dc047"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143600-0300-8225e27-evidence/acceptance.log",
+    "commitCount": 1,
+    "commits": [
+      "0a582d1349be17d3a6810e3ad530a2a7a34dc047"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143600-0300-8225e27-evidence/audit.txt",
+    "commitCount": 1,
+    "commits": [
+      "0a582d1349be17d3a6810e3ad530a2a7a34dc047"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143600-0300-8225e27-evidence/final-flow.log",
+    "commitCount": 1,
+    "commits": [
+      "0a582d1349be17d3a6810e3ad530a2a7a34dc047"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143600-0300-8225e27-evidence/gates.log",
+    "commitCount": 1,
+    "commits": [
+      "0a582d1349be17d3a6810e3ad530a2a7a34dc047"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143600-0300-8225e27-evidence/independent-probe.mjs",
+    "commitCount": 1,
+    "commits": [
+      "0a582d1349be17d3a6810e3ad530a2a7a34dc047"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143600-0300-8225e27-evidence/independent-probe.ndjson",
+    "commitCount": 1,
+    "commits": [
+      "0a582d1349be17d3a6810e3ad530a2a7a34dc047"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143600-0300-8225e27-evidence/independent-summary.json",
+    "commitCount": 1,
+    "commits": [
+      "0a582d1349be17d3a6810e3ad530a2a7a34dc047"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143600-0300-8225e27-evidence/permission-probe.log",
+    "commitCount": 1,
+    "commits": [
+      "0a582d1349be17d3a6810e3ad530a2a7a34dc047"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143600-0300-8225e27-evidence/permission-probe.sh",
+    "commitCount": 1,
+    "commits": [
+      "0a582d1349be17d3a6810e3ad530a2a7a34dc047"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143600-0300-8225e27-evidence/probe-cleanup.log",
+    "commitCount": 1,
+    "commits": [
+      "0a582d1349be17d3a6810e3ad530a2a7a34dc047"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143600-0300-8225e27-evidence/probe-stack.log",
+    "commitCount": 1,
+    "commits": [
+      "0a582d1349be17d3a6810e3ad530a2a7a34dc047"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143600-0300-8225e27.md",
+    "commitCount": 1,
+    "commits": [
+      "0a582d1349be17d3a6810e3ad530a2a7a34dc047"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143900-0300-277fb23-evidence/SHA256SUMS",
+    "commitCount": 1,
+    "commits": [
+      "286e36b1e95f456f4753c10589d1707cc3e53105"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143900-0300-277fb23-evidence/candidate.diff",
+    "commitCount": 1,
+    "commits": [
+      "286e36b1e95f456f4753c10589d1707cc3e53105"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143900-0300-277fb23-evidence/cleanup.log",
+    "commitCount": 1,
+    "commits": [
+      "286e36b1e95f456f4753c10589d1707cc3e53105"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143900-0300-277fb23-evidence/cleanup.sh",
+    "commitCount": 1,
+    "commits": [
+      "286e36b1e95f456f4753c10589d1707cc3e53105"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143900-0300-277fb23-evidence/clone-audit.txt",
+    "commitCount": 1,
+    "commits": [
+      "286e36b1e95f456f4753c10589d1707cc3e53105"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143900-0300-277fb23-evidence/gates.log",
+    "commitCount": 1,
+    "commits": [
+      "286e36b1e95f456f4753c10589d1707cc3e53105"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143900-0300-277fb23-evidence/run-gate.sh",
+    "commitCount": 1,
+    "commits": [
+      "286e36b1e95f456f4753c10589d1707cc3e53105"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143900-0300-277fb23-evidence/status.txt",
+    "commitCount": 1,
+    "commits": [
+      "286e36b1e95f456f4753c10589d1707cc3e53105"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143900-0300-277fb23-evidence/summary.txt",
+    "commitCount": 1,
+    "commits": [
+      "286e36b1e95f456f4753c10589d1707cc3e53105"
+    ]
+  },
+  {
+    "path": "docs/features/F07/reports/20261203T143900-0300-277fb23.md",
+    "commitCount": 1,
+    "commits": [
+      "286e36b1e95f456f4753c10589d1707cc3e53105"
+    ]
+  }
+]

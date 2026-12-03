@@ -1,0 +1,26 @@
+[
+  {
+    "project": "catraca08-independent-20261203t145846",
+    "containers": [],
+    "volumes": [],
+    "networks": []
+  },
+  {
+    "project": "catraca08-acceptance-f07-19124",
+    "containers": [],
+    "volumes": [],
+    "networks": []
+  },
+  {
+    "project": "catraca08-final-f07-20067",
+    "containers": [],
+    "volumes": [],
+    "networks": []
+  },
+  {
+    "project": "catraca08-probe-20261203t145846",
+    "containers": [],
+    "volumes": [],
+    "networks": []
+  }
+]

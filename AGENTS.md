@@ -10,10 +10,10 @@ Publicação autorizada em 03/12/2026: criar repositório público, publicar bra
 - `bash scripts/down.sh`: encerra apenas este projeto Compose, preservando volume.
 - `bash scripts/gates.sh --planning`: confere documentos, grafo, contratos, estado e sintaxe.
 - `bash scripts/acceptance.sh F01|F02|F03|F04|F05|F06|F07|W4|all`: testes HTTP/DB em stack descartável isolada; F01 inclui reinício, F03 inclui recuperação dos jobs, W4 integra API/check-in e F06 observa cancelamento até depois dos 45s da compra lenta.
-- `bash scripts/gates.sh --implemented`: documentação, testes das funcionalidades e fluxo integrado local com down/up. AC07-04 requer nova avaliação independente da main publicada; PRs W4 reais já estão integrados.
+- `bash scripts/gates.sh --implemented`: documentação, testes das funcionalidades e fluxo integrado local com down/up. AC07-04 aprovado na main publicada; consultar latestEvaluation e finalValidation no estado. Nova mudança funcional exige reavaliação afetada.
 - `bash scripts/gates.sh`: executa regressão/fluxo e verifica clone limpo da main publicada, PRs mergeados e sobreposição original consultando o GitHub. Falhas/bloqueios não podem ser convertidos artificialmente em sucesso.
 
-## Regras para implementação futura, quando autorizada
+## Regras de avaliação e manutenção
 
 Ler [PRD](docs/PRD.md), [waves](docs/waves.md), [arquitetura](docs/architecture.md), [API fixa](docs/api-contract.md) e [estado](project-state.json). Cada feature tem `docs/features/Fxx/{spec,plan,contract}.md`. Não alterar requisito fixo para acomodar resultado de teste.
 

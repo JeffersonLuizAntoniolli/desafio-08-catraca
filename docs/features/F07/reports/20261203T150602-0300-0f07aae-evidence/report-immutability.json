@@ -1,0 +1,92 @@
+[
+  {
+    "file": "docs/features/F01/reports/20261202T222107-5368403-evidence/ui-effects.md",
+    "commits": [
+      "82559e150a260198afcad15fb44c37edffbd2d6a|2026-12-02T22:24:57-03:00|2026-12-02T22:24:57-03:00"
+    ],
+    "changes": [
+      "A\tdocs/features/F01/reports/20261202T222107-5368403-evidence/ui-effects.md"
+    ],
+    "immutable": true
+  },
+  {
+    "file": "docs/features/F01/reports/20261202T222107-5368403.md",
+    "commits": [
+      "82559e150a260198afcad15fb44c37edffbd2d6a|2026-12-02T22:24:57-03:00|2026-12-02T22:24:57-03:00"
+    ],
+    "changes": [
+      "A\tdocs/features/F01/reports/20261202T222107-5368403.md"
+    ],
+    "immutable": true
+  },
+  {
+    "file": "docs/features/F02/reports/20261202T223500-7206809.md",
+    "commits": [
+      "534655a98317057aa406b67c709116d728975cdb|2026-12-02T22:45:26-03:00|2026-12-02T22:45:26-03:00"
+    ],
+    "changes": [
+      "A\tdocs/features/F02/reports/20261202T223500-7206809.md"
+    ],
+    "immutable": true
+  },
+  {
+    "file": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509.md",
+    "commits": [
+      "1000dbcd3baef9c91e0db7f3517ec5d109e51e8c|2026-12-02T23:05:21-03:00|2026-12-02T23:05:21-03:00"
+    ],
+    "changes": [
+      "A\tdocs/features/F03/reports/2026-12-02T225722-0300-97ae509.md"
+    ],
+    "immutable": true
+  },
+  {
+    "file": "docs/features/F04/reports/20261203T135413-0300-d90bbcb.md",
+    "commits": [
+      "43ca7f73c672eebcb776506cfb9d4960ff99d033|2026-12-03T13:54:58-03:00|2026-12-03T13:54:58-03:00"
+    ],
+    "changes": [
+      "A\tdocs/features/F04/reports/20261203T135413-0300-d90bbcb.md"
+    ],
+    "immutable": true
+  },
+  {
+    "file": "docs/features/F05/reports/20261203T135037-0300-04b92b5.md",
+    "commits": [
+      "27785a436d51139fade2d37dcd24bd60587308d0|2026-12-03T13:52:22-03:00|2026-12-03T13:52:22-03:00"
+    ],
+    "changes": [
+      "A\tdocs/features/F05/reports/20261203T135037-0300-04b92b5.md"
+    ],
+    "immutable": true
+  },
+  {
+    "file": "docs/features/F06/reports/20261203T141504-0300-f02c0c8.md",
+    "commits": [
+      "34c5415b0b56990386b89e2841289b598abff12a|2026-12-03T14:17:59-03:00|2026-12-03T14:17:59-03:00"
+    ],
+    "changes": [
+      "A\tdocs/features/F06/reports/20261203T141504-0300-f02c0c8.md"
+    ],
+    "immutable": true
+  },
+  {
+    "file": "docs/features/F07/reports/20261203T143600-0300-8225e27.md",
+    "commits": [
+      "0a582d1349be17d3a6810e3ad530a2a7a34dc047|2026-12-03T14:40:54-03:00|2026-12-03T14:40:54-03:00"
+    ],
+    "changes": [
+      "A\tdocs/features/F07/reports/20261203T143600-0300-8225e27.md"
+    ],
+    "immutable": true
+  },
+  {
+    "file": "docs/features/F07/reports/20261203T143900-0300-277fb23.md",
+    "commits": [
+      "286e36b1e95f456f4753c10589d1707cc3e53105|2026-12-03T14:45:12-03:00|2026-12-03T14:45:12-03:00"
+    ],
+    "changes": [
+      "A\tdocs/features/F07/reports/20261203T143900-0300-277fb23.md"
+    ],
+    "immutable": true
+  }
+]

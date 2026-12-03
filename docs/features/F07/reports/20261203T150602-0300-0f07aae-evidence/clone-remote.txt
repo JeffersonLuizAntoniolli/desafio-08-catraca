@@ -1,0 +1,2 @@
+origin	https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca.git (fetch)
+origin	https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca.git (push)
