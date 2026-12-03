@@ -12,4 +12,4 @@ Os testes usam PostgreSQL descartável em tmpfs e stack própria sem portas púb
 
 Limites: sem ingressos não há verificação de ocupação R03, reservada a F03. Não há operação de cancelamento, check-in, painel nem API de parceiros. Modelo inclui cancelled somente para a política de disponibilidade e evolução prevista. Datas da UI são UTC e preço é armazenado em centavos.
 
-O próximo passo desta wave é avaliação independente dos quatro AC e CF01 no commit identificado, seguida de registro do relatório e integração apenas local. F03 não está autorizada.
+A avaliação independente do commit 720680967427b900d6e124d5d19df28168efb92a aprovou os quatro AC e CF01 no [relatório](reports/20261202T223500-7206809.md), com regressão de 21 testes, reinício e evidências HTTP/HTML/SQL. O fluxo browser integral ficou limitado pela ferramenta de preenchimento de data; a aprovação não afirma execução visual completa. O gate completo também executou os testes e retornou 2 pelo escopo restante, como esperado. Estado e relatório integrados somente localmente. F03 não está autorizada.

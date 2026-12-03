@@ -1,6 +1,6 @@
 # Desafio 8 — Catraca
 
-**F01 aprovada; W2/F02 implementada: eventos e vitrine, aguardando avaliação independente. F03–F07 ainda pendentes; o produto completo não está pronto para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa. Veredito independente e status em [project-state.json](project-state.json).
+**F01 e W2/F02 implementadas e aprovadas por avaliação independente: identidade, eventos e vitrine. F03–F07 ainda pendentes; o produto completo não está pronto para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa. Veredito independente e status em [project-state.json](project-state.json).
 
 Enunciado: [Catraca: do brief ao produto em modo agente — Full Cycle](https://plataforma.fullcycle.com.br/courses/a091b0fe-a5c6-4287-a3d3-1ec61defcfd3/420/224/266/conteudos?projeto=70&fase=311). Projeto começa do zero, sem repositório-base.
 
@@ -54,7 +54,7 @@ Chave de parceiro futura: `catraca-partner-local-only` em `X-Api-Key`. Somente F
 | Feature | Spec | Plano | Contrato | Avaliação |
 |---|---|---|---|---|
 | F01 Identidade | [Spec](docs/features/F01/spec.md) | [Plano](docs/features/F01/plan.md) | [Contrato](docs/features/F01/contract.md) | [Aprovada — 3/3 itens](docs/features/F01/reports/20261202T222107-5368403.md) |
-| F02 Eventos | [Spec](docs/features/F02/spec.md) | [Plano](docs/features/F02/plan.md) | [Contrato](docs/features/F02/contract.md) | Aguardando avaliação independente |
+| F02 Eventos | [Spec](docs/features/F02/spec.md) | [Plano](docs/features/F02/plan.md) | [Contrato](docs/features/F02/contract.md) | [Aprovada — 4 AC + CF01](docs/features/F02/reports/20261202T223500-7206809.md) |
 | F03 Compra/pagamento | [Spec](docs/features/F03/spec.md) | [Plano](docs/features/F03/plan.md) | [Contrato](docs/features/F03/contract.md) | Pendente |
 | F04 API de parceiros | [Spec](docs/features/F04/spec.md) | [Plano](docs/features/F04/plan.md) | [Contrato](docs/features/F04/contract.md) | Pendente |
 | F05 Check-in | [Spec](docs/features/F05/spec.md) | [Plano](docs/features/F05/plan.md) | [Contrato](docs/features/F05/contract.md) | Pendente |
@@ -74,5 +74,7 @@ F01: senhas scrypt com salt, e-mail normalizado/único, cadastro público restri
 Avaliação independente do código `5368403802178d04b8cc44718a6df30670d00a1b`: 11 testes e prova de reinício aprovados em worktree limpo, mais cadastro/login/logout pela UI e verificação HTTP/SQL independente. Os três itens AC01-01/02/03 receberam PASS. Relatório identifica agente Codex/GPT-6, família declarada pelo ambiente; a variante exata não foi exposta. O relatório é preservado sem edição após seu commit.
 
 F02: todo evento nasce rascunho e pertence à sessão do organizador; só publicado aparece na vitrine. Validações de campos e datas funcionam em criação e edição. Edição/publicação usam lock transacional da linha; o teste observa a espera real no PostgreSQL. A redução de lotação abaixo das vagas ocupadas **continua pendente de F03**, junto dos ingressos. O teste de estado cancelado usa fixture SQL explícita, sem implementar cancelamento.
+
+Avaliação independente F02 do commit `720680967427b900d6e124d5d19df28168efb92a`: 21 testes e reinício PASS, mais evidência independente de 44 respostas HTTP/HTML e 26 registros SQL. Os quatro AC e CF01 foram aprovados. A checagem visual confirmou login/formulário; criação/edição/publicação completas no navegador não foram concluídas por limitação CUA no campo de data. O relatório registra essa limitação e fundamenta a aprovação nos efeitos HTTP/HTML/SQL verificáveis, não em um fluxo visual integral.
 
 Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. O próximo passo, após aprovação independente da F02 e autorização do usuário, é W3/F03.
