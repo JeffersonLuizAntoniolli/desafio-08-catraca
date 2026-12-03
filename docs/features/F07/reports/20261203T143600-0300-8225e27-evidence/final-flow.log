@@ -1,0 +1,327 @@
+ Image catraca08-final-f07-10946-worker Building 
+ Image catraca08-final-f07-10946-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.19kB done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile
+#2 transferring dockerfile: 213B 0.0s done
+#2 DONE 0.0s
+
+#3 [web internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [web internal] load .dockerignore
+#4 transferring context: 116B 0.0s done
+#4 DONE 0.0s
+
+#5 [worker internal] load build context
+#5 ...
+
+#6 [worker 1/5] FROM docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+#6 resolve docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c 0.0s done
+#6 DONE 0.0s
+
+#5 [worker internal] load build context
+#5 transferring context: 16.15kB 1.0s done
+#5 DONE 1.0s
+
+#7 [worker 3/5] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [worker 4/5] RUN npm ci --omit=dev
+#8 CACHED
+
+#9 [worker 2/5] WORKDIR /app
+#9 CACHED
+
+#10 [web 5/5] COPY --chown=node:node . .
+#10 CACHED
+
+#11 [web] exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:bb52cdadab9a77410252884190210194680d38a6db8efb0d810df6612101a2db 0.0s done
+#11 exporting config sha256:9351ada15f6caa8edbc4b852b7fed3d03a4721e3ebe5db0a4179e8ab4f2ed2fc
+#11 exporting config sha256:9351ada15f6caa8edbc4b852b7fed3d03a4721e3ebe5db0a4179e8ab4f2ed2fc 0.0s done
+#11 exporting attestation manifest sha256:0cd45a6adfd579f1931cf5f4461d5986bf6d97e9eb8adbffdefa0345bebd3a1e 0.0s done
+#11 exporting manifest list sha256:8d2cb35f0ed29d802790c53d75c5a48a2a38f1d3bdc7b50d0006c9e3fbb45404 0.0s done
+#11 naming to docker.io/library/catraca08-final-f07-10946-web:latest done
+#11 unpacking to docker.io/library/catraca08-final-f07-10946-web:latest done
+#11 DONE 0.1s
+
+#12 [worker] exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:538bbbef613543b302cae97ea5d5d41ae1a1e75047ffad5edde8a3df21c40537 0.0s done
+#12 exporting config sha256:3980c12e04a01978d8af5a435fda7022bf158718c491d97b31f79b70188b4b8e 0.0s done
+#12 exporting attestation manifest sha256:44126ed902d8462d0b40cf1230c54099fe77066a53c4d7ce6288106ad0ae36bf 0.0s done
+#12 exporting manifest list sha256:e2c6ae4a798e847c059b556b3609ab28b7b552bd6898bd27db1403b27fa62102 0.0s done
+#12 naming to docker.io/library/catraca08-final-f07-10946-worker:latest done
+#12 unpacking to docker.io/library/catraca08-final-f07-10946-worker:latest done
+#12 DONE 0.2s
+
+#13 [web] resolving provenance for metadata file
+#13 DONE 0.0s
+
+#14 [worker] resolving provenance for metadata file
+#14 DONE 0.0s
+ Image catraca08-final-f07-10946-web Built 
+ Image catraca08-final-f07-10946-worker Built 
+ Network catraca08-final-f07-10946_default Creating 
+ Volume catraca08-final-f07-10946_postgres_data Creating 
+ Volume catraca08-final-f07-10946_postgres_data Created 
+ Network catraca08-final-f07-10946_default Created 
+ Container catraca08-final-f07-10946-db-1 Creating 
+ Container catraca08-final-f07-10946-db-1 Created 
+ Container catraca08-final-f07-10946-web-1 Creating 
+ Container catraca08-final-f07-10946-web-1 Created 
+ Container catraca08-final-f07-10946-worker-1 Creating 
+ Container catraca08-final-f07-10946-worker-1 Created 
+Attaching to db-1, web-1, worker-1
+ Container catraca08-final-f07-10946-db-1 Starting 
+ Container catraca08-final-f07-10946-db-1 Started 
+ Container catraca08-final-f07-10946-db-1 Waiting 
+db-1  | The files belonging to this database system will be owned by user "postgres".
+db-1  | This user must also own the server process.
+db-1  | 
+db-1  | The database cluster will be initialized with locale "en_US.utf8".
+db-1  | The default database encoding has accordingly been set to "UTF8".
+db-1  | The default text search configuration will be set to "english".
+db-1  | 
+db-1  | Data page checksums are disabled.
+db-1  | 
+db-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+db-1  | creating subdirectories ... ok
+db-1  | selecting dynamic shared memory implementation ... posix
+db-1  | selecting default "max_connections" ... 100
+db-1  | selecting default "shared_buffers" ... 128MB
+db-1  | selecting default time zone ... UTC
+db-1  | creating configuration files ... ok
+db-1  | running bootstrap script ... ok
+db-1  | sh: locale: not found
+db-1  | 2026-12-03 17:33:34.545 UTC [35] WARNING:  no usable system locales were found
+db-1  | performing post-bootstrap initialization ... ok
+db-1  | syncing data to disk ... ok
+db-1  | 
+db-1  | 
+db-1  | Success. You can now start the database server using:
+db-1  | 
+db-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+db-1  | 
+db-1  | initdb: warning: enabling "trust" authentication for local connections
+db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+db-1  | waiting for server to start....2026-12-03 17:33:35.163 UTC [41] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1  | 2026-12-03 17:33:35.165 UTC [41] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-03 17:33:35.171 UTC [44] LOG:  database system was shut down at 2026-12-03 17:33:34 UTC
+db-1  | 2026-12-03 17:33:35.176 UTC [41] LOG:  database system is ready to accept connections
+db-1  |  done
+db-1  | server started
+db-1  | CREATE DATABASE
+db-1  | 
+db-1  | 
+db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+db-1  | 
+db-1  | waiting for server to shut down....2026-12-03 17:33:35.325 UTC [41] LOG:  received fast shutdown request
+db-1  | 2026-12-03 17:33:35.327 UTC [41] LOG:  aborting any active transactions
+db-1  | 2026-12-03 17:33:35.330 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+db-1  | 2026-12-03 17:33:35.330 UTC [42] LOG:  shutting down
+db-1  | 2026-12-03 17:33:35.331 UTC [42] LOG:  checkpoint starting: shutdown immediate
+db-1  | 2026-12-03 17:33:35.395 UTC [42] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.023 s, sync=0.036 s, total=0.066 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942C08, redo lsn=0/1942C08
+db-1  | 2026-12-03 17:33:35.403 UTC [41] LOG:  database system is shut down
+db-1  |  done
+db-1  | server stopped
+db-1  | 
+db-1  | PostgreSQL init process complete; ready for start up.
+db-1  | 
+db-1  | 2026-12-03 17:33:35.446 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1  | 2026-12-03 17:33:35.447 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-03 17:33:35.447 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-03 17:33:35.450 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-03 17:33:35.455 UTC [57] LOG:  database system was shut down at 2026-12-03 17:33:35 UTC
+db-1  | 2026-12-03 17:33:35.460 UTC [1] LOG:  database system is ready to accept connections
+ Container catraca08-final-f07-10946-db-1 Healthy 
+ Container catraca08-final-f07-10946-web-1 Starting 
+ Container catraca08-final-f07-10946-web-1 Started 
+ Container catraca08-final-f07-10946-web-1 Waiting 
+ Container catraca08-final-f07-10946-web-1 Healthy 
+ Container catraca08-final-f07-10946-worker-1 Starting 
+ Container catraca08-final-f07-10946-worker-1 Started 
+ Container catraca08-final-f07-10946-db-1 Waiting 
+ Container catraca08-final-f07-10946-web-1 Waiting 
+ Container catraca08-final-f07-10946-worker-1 Waiting 
+ Container catraca08-final-f07-10946-web-1 Healthy 
+ Container catraca08-final-f07-10946-db-1 Healthy 
+ Container catraca08-final-f07-10946-worker-1 Healthy 
+F01–F07 disponíveis localmente, incluindo painel. Entrega depende da avaliação, PRs e main final; consulte README.md.
+127.0.0.1:32768
+PASS passo 1 operacional: subida pelo README, seed e healthchecks; verificar clone/hash no relatório.
+{"step":2,"result":"PASS","at":"2026-12-03T17:33:43.620Z","evidence":"E1 rascunho ausente de vitrine e API"}
+{"step":3,"result":"PASS","at":"2026-12-03T17:33:43.625Z","evidence":"Data de ontem rejeitada com 422"}
+{"step":4,"result":"PASS","at":"2026-12-03T17:33:43.652Z","evidence":{"eventId":"a081a1e2-632f-4b62-86b0-e1d3792848a3","availableSeats":2,"priceCents":10000}}
+{"step":5,"result":"PASS","at":"2026-12-03T17:33:46.895Z","evidence":{"ticketId":"cb979955-6171-47f9-a21b-144f29d505ee","confirmedMs":3081,"ownPage":true}}
+{"step":6,"result":"PASS","at":"2026-12-03T17:33:46.901Z","evidence":{"ticketId":"f553094d-c328-43df-acfb-604927a55921","status":"pending","availableSeats":0}}
+{"step":7,"result":"PASS","at":"2026-12-03T17:33:46.907Z","evidence":"API 409 sold_out e UI Ingressos esgotados antes de 30s"}
+{"step":8,"result":"PASS","at":"2026-12-03T17:34:35.010Z","evidence":{"slowObservedMs":48115,"declined":"f553094d-c328-43df-acfb-604927a55921","newConfirmedMs":3070}}
+{"step":9,"result":"PASS","at":"2026-12-03T17:34:38.138Z","evidence":{"rejectedCapacity":1,"dashboard":{"confirmed":3,"pending":0,"check-ins":0,"available":0,"revenue-cents":35000,"refunded":0}}}
+{"step":10,"result":"PASS","at":"2026-12-03T17:34:38.156Z","evidence":{"managementPath":"/organizer/events/a081a1e2-632f-4b62-86b0-e1d3792848a3","messages":"quatro mensagens R10 exatas","checkIns":1}}
+{"step":11,"result":"PASS","at":"2026-12-03T17:34:41.232Z","evidence":"Isolamento A/B/participante/visitante e código de outro evento verificados"}
+{"step":12,"result":"PASS","at":"2026-12-03T17:34:44.377Z","evidence":{"slowTicket":"fabc3b66-db8b-498b-b3c4-b308ba79b943","confirmedTicket":"db09034f-9f12-4d23-a191-f6b7f4a547ba","cancelledBeforeMs":3140}}
+{"step":13,"result":"PASS","at":"2026-12-03T17:34:44.399Z","evidence":{"cancelled":true,"terminalMs":28,"unavailableInBothChannels":true}}
+{"step":14,"result":"PASS","at":"2026-12-03T17:35:26.285Z","evidence":{"observedMs":45048,"dashboard":{"confirmed":0,"pending":0,"check-ins":0,"available":0,"revenue-cents":0,"refunded":1}}}
+{"step":15,"result":"PASS","at":"2026-12-03T17:35:29.432Z","evidence":{"event":"E4 fluxo final","accepted":5,"rejected":25,"confirmedMs":3140}}
+{"step":15,"result":"PASS","at":"2026-12-03T17:35:32.568Z","evidence":{"event":"E5 fluxo final","accepted":5,"rejected":25,"confirmedMs":3130}}
+{"step":16,"result":"PASS","at":"2026-12-03T17:35:32.573Z","evidence":"401 nas três rotas, 422 cartão numérico e 404 ingresso ausente"}
+{"step":18,"result":"BLOCKED","evidence":"Auditoria local executada; PRs mergeados e validação da main final não autorizados nesta etapa","pullRequests":0}
+PASS LOCAL: passos funcionais 2–16; ciclo operacional 1/17 no runner; fechamento formal 18 pendente
+PASS snapshot: fingerprints de seed/dados preparados sem expor credenciais
+ catraca08-final-f07-10946-web-1 Copying catraca08-final-f07-10946-web-1:/tmp/catraca-final-proof.json to /tmp/tmp.NNMR9Jiedp/proof.json
+ catraca08-final-f07-10946-web-1 Copied catraca08-final-f07-10946-web-1:/tmp/catraca-final-proof.json to /tmp/tmp.NNMR9Jiedp/proof.json
+Porta antes do down: 127.0.0.1:32768
+ Container catraca08-final-f07-10946-worker-1 Stopping 
+ Container catraca08-final-f07-10946-worker-1 Stopped 
+ Container catraca08-final-f07-10946-worker-1 Removing 
+ Container catraca08-final-f07-10946-worker-1 Removed 
+ Container catraca08-final-f07-10946-web-1 Stopping 
+ Container catraca08-final-f07-10946-web-1 Stopped 
+ Container catraca08-final-f07-10946-web-1 Removing 
+ Container catraca08-final-f07-10946-web-1 Removed 
+ Container catraca08-final-f07-10946-db-1 Stopping 
+ Container catraca08-final-f07-10946-db-1 Stopped 
+ Container catraca08-final-f07-10946-db-1 Removing 
+ Container catraca08-final-f07-10946-db-1 Removed 
+ Network catraca08-final-f07-10946_default Removing 
+ Network catraca08-final-f07-10946_default Removed 
+PASS passo 17: nenhum container ou mapeamento de porta do projeto após down.
+ Image catraca08-final-f07-10946-web Building 
+ Image catraca08-final-f07-10946-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.19kB done
+#1 DONE 0.0s
+
+#2 [web internal] load build definition from Dockerfile
+#2 transferring dockerfile: 213B 0.0s done
+#2 DONE 0.0s
+
+#3 [web internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [web internal] load .dockerignore
+#4 transferring context: 116B 0.0s done
+#4 DONE 0.0s
+
+#5 [worker 1/5] FROM docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+#5 resolve docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c 0.0s done
+#5 DONE 0.0s
+
+#6 [worker internal] load build context
+#6 transferring context: 16.15kB 1.1s done
+#6 DONE 1.1s
+
+#7 [web 2/5] WORKDIR /app
+#7 CACHED
+
+#8 [web 3/5] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [web 4/5] RUN npm ci --omit=dev
+#9 CACHED
+
+#10 [worker 5/5] COPY --chown=node:node . .
+#10 CACHED
+
+#11 [worker] exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:538bbbef613543b302cae97ea5d5d41ae1a1e75047ffad5edde8a3df21c40537 done
+#11 exporting config sha256:3980c12e04a01978d8af5a435fda7022bf158718c491d97b31f79b70188b4b8e done
+#11 exporting attestation manifest sha256:37487fd5d0c08d019877a530bd2f73658e6f422bbd93a9ca2fd92ed54acce540
+#11 exporting attestation manifest sha256:37487fd5d0c08d019877a530bd2f73658e6f422bbd93a9ca2fd92ed54acce540 0.0s done
+#11 exporting manifest list sha256:bf282ba7882b865f3addfb97861734fcf76046bddaf145e78398fba606bddcbb 0.0s done
+#11 naming to docker.io/library/catraca08-final-f07-10946-worker:latest done
+#11 unpacking to docker.io/library/catraca08-final-f07-10946-worker:latest done
+#11 DONE 0.1s
+
+#12 [web] exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:bb52cdadab9a77410252884190210194680d38a6db8efb0d810df6612101a2db done
+#12 exporting config sha256:9351ada15f6caa8edbc4b852b7fed3d03a4721e3ebe5db0a4179e8ab4f2ed2fc done
+#12 exporting attestation manifest sha256:a2fc7fb7834d3efee133df8227e62841d9cdb5e3d30e0afcedd3dea253efe80a 0.0s done
+#12 exporting manifest list sha256:4fd6fc17a48deada279f73f85bac2c1c8d204075a05a4bdd99bb66b544202def 0.0s done
+#12 naming to docker.io/library/catraca08-final-f07-10946-web:latest done
+#12 unpacking to docker.io/library/catraca08-final-f07-10946-web:latest done
+#12 DONE 0.1s
+
+#13 [worker] resolving provenance for metadata file
+#13 DONE 0.0s
+
+#14 [web] resolving provenance for metadata file
+#14 DONE 0.0s
+ Image catraca08-final-f07-10946-web Built 
+ Image catraca08-final-f07-10946-worker Built 
+ Network catraca08-final-f07-10946_default Creating 
+ Network catraca08-final-f07-10946_default Created 
+ Container catraca08-final-f07-10946-db-1 Creating 
+ Container catraca08-final-f07-10946-db-1 Created 
+ Container catraca08-final-f07-10946-web-1 Creating 
+ Container catraca08-final-f07-10946-web-1 Created 
+ Container catraca08-final-f07-10946-worker-1 Creating 
+ Container catraca08-final-f07-10946-worker-1 Created 
+Attaching to db-1, web-1, worker-1
+ Container catraca08-final-f07-10946-db-1 Starting 
+ Container catraca08-final-f07-10946-db-1 Started 
+ Container catraca08-final-f07-10946-db-1 Waiting 
+db-1  | 
+db-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1  | 
+db-1  | 2026-12-03 17:35:38.607 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1  | 2026-12-03 17:35:38.608 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-03 17:35:38.608 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-03 17:35:38.612 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-03 17:35:38.617 UTC [29] LOG:  database system was shut down at 2026-12-03 17:35:33 UTC
+db-1  | 2026-12-03 17:35:38.622 UTC [1] LOG:  database system is ready to accept connections
+ Container catraca08-final-f07-10946-db-1 Healthy 
+ Container catraca08-final-f07-10946-web-1 Starting 
+ Container catraca08-final-f07-10946-web-1 Started 
+ Container catraca08-final-f07-10946-web-1 Waiting 
+ Container catraca08-final-f07-10946-web-1 Healthy 
+ Container catraca08-final-f07-10946-worker-1 Starting 
+ Container catraca08-final-f07-10946-worker-1 Started 
+ Container catraca08-final-f07-10946-web-1 Waiting 
+ Container catraca08-final-f07-10946-worker-1 Waiting 
+ Container catraca08-final-f07-10946-db-1 Waiting 
+ Container catraca08-final-f07-10946-db-1 Healthy 
+ Container catraca08-final-f07-10946-web-1 Healthy 
+ Container catraca08-final-f07-10946-worker-1 Healthy 
+F01–F07 disponíveis localmente, incluindo painel. Entrega depende da avaliação, PRs e main final; consulte README.md.
+127.0.0.1:32770
+ catraca08-final-f07-10946-web-1 Copying /tmp/tmp.NNMR9Jiedp/proof.json to catraca08-final-f07-10946-web-1:/tmp/catraca-final-proof.json
+ catraca08-final-f07-10946-web-1 Copied /tmp/tmp.NNMR9Jiedp/proof.json to catraca08-final-f07-10946-web-1:/tmp/catraca-final-proof.json
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: EACCES: permission denied, open '/tmp/catraca-final-proof.json'
+    at async open (node:internal/fs/promises:1345:25)
+    at async readFile (node:internal/fs/promises:2003:14)
+    at async file:///app/tests/final-restart.mjs:22:43 {
+  errno: -13,
+  code: 'EACCES',
+  syscall: 'open',
+  path: '/tmp/catraca-final-proof.json'
+}
+
+Node.js v24.23.0
+ Container catraca08-final-f07-10946-worker-1 Stopping 
+ Container catraca08-final-f07-10946-worker-1 Stopped 
+ Container catraca08-final-f07-10946-worker-1 Removing 
+ Container catraca08-final-f07-10946-worker-1 Removed 
+ Container catraca08-final-f07-10946-web-1 Stopping 
+ Container catraca08-final-f07-10946-web-1 Stopped 
+ Container catraca08-final-f07-10946-web-1 Removing 
+ Container catraca08-final-f07-10946-web-1 Removed 
+ Container catraca08-final-f07-10946-db-1 Stopping 
+ Container catraca08-final-f07-10946-db-1 Stopped 
+ Container catraca08-final-f07-10946-db-1 Removing 
+ Container catraca08-final-f07-10946-db-1 Removed 
+ Volume catraca08-final-f07-10946_postgres_data Removing 
+ Network catraca08-final-f07-10946_default Removing 
+ Volume catraca08-final-f07-10946_postgres_data Removed 
+ Network catraca08-final-f07-10946_default Removed 
