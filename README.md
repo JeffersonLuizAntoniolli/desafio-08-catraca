@@ -97,4 +97,6 @@ Avaliação independente F03 do commit `97ae5093d2179105cbd955dcf28da05a5b9f0996
 
 F04/F05 foram implementadas em paralelo e avaliadas por dois novos contextos independentes. A API preserva precedência 401/422/404/409, reserva única compartilhada com a UI e consulta de ambos os canais. Check-in valida dono, sessão/CSRF e R10; 30 chamadas simultâneas liberam uma única entrada. As avaliações usam efeitos HTTP/HTML/SQL, sem alegar inspeção visual de layout. Fixtures de cancelamento foram declaradas, sem implementar F06.
 
+Integração local W4: **39/39 testes PASS**, incluindo ingressos de API/UI, pagamentos reais simulados, check-in efetivo e leitura checkedIn=true na API com status/preço/ocupação preservados. Gate completo manteve exit 2 por F06/F07 e PRs pendentes. [Evidências, hashes e horários](docs/w4-coordination.md).
+
 Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. Trabalho parado antes da F06, sem publicar ou enviar. [Coordenação e evidências W4](docs/w4-coordination.md).

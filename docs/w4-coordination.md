@@ -37,3 +37,24 @@ Sobreposição demonstrável: **13:45:05–13:47:02−03:00**, 1 minuto e 57 seg
 Cada branch executa testes da feature e regressão F01–F03 em stack descartável exclusiva. F04 inclui duas rodadas de 30 compras para cinco vagas, confirmação em até dez segundos, ambos os canais e erros combinados. F05 inclui códigos inválidos/de outro evento, estados, concorrência, autorização e CSRF. Após avaliações PASS, a integração local executa o conjunto e prova que API observa `checkedIn` após check-in de ingresso de parceiro. Cancelamento continua somente fixture explícita, pois F06 não está autorizada.
 
 PRs e links permanecem ausentes por decisão do usuário. A entrega integral continuará bloqueada por F06/F07, fluxo completo e PRs reais, mesmo que esta wave seja aprovada localmente.
+
+## Avaliações e integração concluídas localmente
+
+- [F04 independente](features/F04/reports/20261203T135413-0300-d90bbcb.md): quatro AC e CF04/CF05 PASS sobre `d90bbcbee0fb635d7693a7276f8ee7ba434a42b6`; relatório incorporado em `43ca7f7`.
+- [F05 independente](features/F05/reports/20261203T135037-0300-04b92b5.md): três AC e CF06/CF07/CF08 PASS sobre `04b92b5aad3e7d524ba740c398b731789c6a91c7`; relatório incorporado em `27785a4`.
+- As avaliações ocorreram em contextos novos, distintos dos dois implementadores. Evidências HTTP/HTML/SQL; sem alegar validação visual de layout. Fixtures de cancelamento foram declaradas e não substituem F06.
+- Ambas as branches foram reunidas por merges reais em `integration/w4`. Único conflito: `scripts/acceptance.sh`, resolvido incluindo F04 e F05, sem descartar testes. O coordenador adicionou o teste integrado W4 e atualizou o metadado phase do HTTP para W4; os serviços e rotas de negócio aprovados foram preservados.
+
+Execução integrada em **03/12/2026, 13:56:43–13:58:12−03:00**: fontes de aplicação/testes/scripts correspondentes a `ef59766488c5dd94f77bce9f7208d43535298dcf`, sem mudança funcional durante ou após a execução. O estado documental da wave foi atualizado durante a execução; validação documental final foi repetida após o fechamento, sem repetir testes funcionais desnecessariamente.
+
+Comando `bash docs/w4-evidence/run-gates.sh`, que executa o gate padrão e captura seu código real. **39/39 testes PASS**, zero falhas: F01 11, F02 10, F03 8, F04 6, F05 3 e integração W4 1. Provas de reinício F01 e recuperação de pagamento F03 também passaram. O teste W4 completou em 3,426s e verificou:
+
+1. Duas compras, uma API e uma UI, ocupam conjuntamente as duas vagas do mesmo evento.
+2. O mesmo e-mail de participante na compra API não vincula o ingresso à conta.
+3. Após confirmação real do worker, o dono faz check-in de ambos os códigos.
+4. GET da API mostra checkedIn=true, status confirmed e eventId correto para os dois canais; repetição não libera outra entrada.
+5. SQL e API preservam preço histórico, status e ocupação, com um único timestamp de uso por ingresso.
+
+[Log integral](w4-evidence/gates.log), [código de saída](w4-evidence/gates-exit.txt), [início UTC](w4-evidence/gates-started-utc.txt), [fim UTC](w4-evidence/gates-ended-utc.txt) e [wrapper reproduzível](w4-evidence/run-gates.sh). O gate retorna **2**, intencionalmente, após os testes: F06/F07, fluxo final e PRs reais continuam pendentes. O wrapper retorna 0 apenas quando observa esse bloqueio esperado. A stack descartável `catraca08-acceptance-w4-4800` foi encerrada pelo trap, sem dados de teste no produto.
+
+Main preservada em `08145fa720091b279159dcfee21bd9dcff0e6bfa`, branches de features preservadas e nenhuma publicação/submissão. O próximo escopo é F06, somente após nova instrução do usuário. A futura publicação precisa abrir PRs reais das duas branches contra a main base e preservar o histórico de sobreposição acima.

@@ -440,6 +440,13 @@
     "baseCommit": "08145fa720091b279159dcfee21bd9dcff0e6bfa",
     "integrationBranch": "integration/w4",
     "evidence": "docs/w4-coordination.md",
+    "integrationValidation": {
+      "result": "PASS",
+      "tests": 39,
+      "sourceCommit": "ef59766488c5dd94f77bce9f7208d43535298dcf",
+      "evidence": "docs/w4-evidence/gates.log",
+      "productGateExitCode": 2
+    },
     "implementations": [
       {
         "feature": "F04",
