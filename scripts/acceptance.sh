@@ -2,9 +2,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 feature="${1:-}"
-case "$feature" in F01|F02|F03|F04|F05|F06|W4|all) ;; *) echo 'Uso: bash scripts/acceptance.sh F01|F02|F03|F04|F05|F06|W4|all' >&2; exit 2 ;; esac
+case "$feature" in F01|F02|F03|F04|F05|F06|F07|W4|all) ;; *) echo 'Uso: bash scripts/acceptance.sh F01|F02|F03|F04|F05|F06|F07|W4|all' >&2; exit 2 ;; esac
 # Stack exclusiva, sem portas publicadas ou volume persistente. Não toca no banco local.
-project="catraca08-acceptance-f06-$$"
+project="catraca08-acceptance-f07-$$"
 dc=(docker compose -p "$project" -f compose.test.yaml)
 trap '"${dc[@]}" down --remove-orphans >/dev/null' EXIT
 "${dc[@]}" up --build --wait --wait-timeout 120
@@ -37,4 +37,7 @@ if [[ "$feature" == W4 || "$feature" == all ]]; then
 fi
 if [[ "$feature" == F06 || "$feature" == all ]]; then
   "${dc[@]}" exec -T web node --test --test-reporter=tap tests/f06.test.mjs
+fi
+if [[ "$feature" == F07 || "$feature" == all ]]; then
+  "${dc[@]}" exec -T web node --test --test-reporter=tap tests/f07.test.mjs
 fi

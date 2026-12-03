@@ -50,7 +50,7 @@ export function eventsRouter(db, csrf) {
     const event = await getOwnedEvent(db, req.session.user_id, req.params.id);
     if (!event) return unavailable(req, res, 404);
     const path = `/organizer/events/${event.id}`;
-    const editing = event.state === 'cancelled' ? '<p>Evento cancelado.</p><p>Vagas disponíveis: 0</p>' :
+    const editing = event.state === 'cancelled' ? '<p>Evento cancelado.</p>' :
       `<form method="post" action="${path}">${csrfField(req.session)}${fields(event)}<button type="submit">Salvar alterações</button></form>
        ${event.state === 'draft' ? `<form method="post" action="${path}/publish">${csrfField(req.session)}<button type="submit">Publicar evento</button></form>` : ''}`;
     const checkIn = `<section aria-labelledby="check-in-title"><h2 id="check-in-title">Check-in</h2>
@@ -61,10 +61,22 @@ export function eventsRouter(db, csrf) {
     const cancellation = event.state === 'published' ? `<section aria-labelledby="cancel-title"><h2 id="cancel-title">Cancelamento</h2>
       <p>Esta ação é irreversível. Ingressos confirmados serão estornados e pendentes serão cancelados.</p>
       <form method="post" action="${path}/cancel">${csrfField(req.session)}<button type="submit">Cancelar evento</button></form></section>` : '';
-    // O painel F07 será integrado nesta mesma URL.
+    const revenue = BigInt(event.revenue_cents);
+    const revenueText = `R$ ${new Intl.NumberFormat('pt-BR').format(revenue / 100n)},${String(revenue % 100n).padStart(2, '0')}`;
+    const metrics = [
+      ['confirmed','Confirmados',event.confirmed,event.confirmed],
+      ['pending','Pendentes',event.pending,event.pending],
+      ['check-ins','Check-ins',event.check_ins,event.check_ins],
+      ['available','Vagas disponíveis',event.available,event.available],
+      ['revenue-cents','Receita',event.revenue_cents,revenueText],
+      ['refunded','Estornados',event.refunded,event.refunded],
+    ];
+    const dashboard = `<section aria-labelledby="dashboard-title"><h2 id="dashboard-title">Painel do evento</h2>
+      ${metrics.map(([key,label,value,text]) => `<p data-metric="${key}" data-value="${escape(value)}">${label}: ${escape(text)}</p>`).join('')}
+      <p><a href="${path}">Atualizar painel</a></p></section>`;
     res.status(status).send(page('Gerenciar evento', `<p><a href="/organizer/events">Meus eventos</a></p>
       <h2>${escape(event.name)}</h2><p>Estado: ${stateLabel(event.state)}</p>
-      ${error ? `<p role="alert">${escape(error)}</p>` : ''}${editing}${checkIn}${cancellation}`, req.session));
+      ${dashboard}${error ? `<p role="alert">${escape(error)}</p>` : ''}${editing}${checkIn}${cancellation}`, req.session));
   }
   router.get('/', (req, res) => index(req, res));
   router.post('/', csrf, async (req, res) => {

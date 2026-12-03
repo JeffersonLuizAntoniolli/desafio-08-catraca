@@ -35,7 +35,17 @@ export async function listOwnedEvents(db, ownerId) {
 }
 export async function getOwnedEvent(db, ownerId, id) {
   if (!uuid.test(id)) return null;
-  return (await db.query('SELECT * FROM events WHERE id=$1 AND owner_id=$2', [id, ownerId])).rows[0] || null;
+  // Evento e agregados no mesmo snapshot SQL, inclusive durante cancelamento.
+  return (await db.query(`SELECT e.*,m.confirmed,m.pending,m.check_ins,m.refunded,m.revenue_cents,
+    CASE WHEN e.state='cancelled' THEN 0 ELSE e.capacity-m.confirmed-m.pending END AS available
+    FROM events e CROSS JOIN LATERAL (
+      SELECT count(*) FILTER (WHERE status='confirmed') AS confirmed,
+        count(*) FILTER (WHERE status='pending') AS pending,
+        count(*) FILTER (WHERE status='confirmed' AND checked_in_at IS NOT NULL) AS check_ins,
+        count(*) FILTER (WHERE status='refunded') AS refunded,
+        COALESCE(sum(price_cents) FILTER (WHERE status='confirmed'),0) AS revenue_cents
+      FROM tickets WHERE event_id=e.id
+    ) m WHERE e.id=$1 AND e.owner_id=$2`, [id, ownerId])).rows[0] || null;
 }
 export async function listPublishedEvents(db) {
   return (await db.query(`SELECT e.id,e.name,e.starts_at,e.location,e.capacity,e.price_cents,

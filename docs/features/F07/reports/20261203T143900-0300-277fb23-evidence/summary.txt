@@ -1,0 +1,52 @@
+# tests 11
+# pass 11
+# fail 0
+PASS AC01-02: reinício preservou contas, senhas e sessão persistida.
+# tests 10
+# pass 10
+# fail 0
+# tests 8
+# pass 8
+# fail 0
+PASS recuperação: compra retorna e job vencido permanece persistido com worker parado
+PASS recuperação: após reinício web/worker, mesmo ingresso confirmado uma única vez
+# tests 6
+# pass 6
+# fail 0
+# tests 3
+# pass 3
+# fail 0
+# PASS W4: dois canais, duas vagas, dois check-ins únicos, API checkedIn=true e preço/status preservados
+# tests 1
+# pass 1
+# fail 0
+# tests 4
+# pass 4
+# fail 0
+# tests 3
+# pass 3
+# fail 0
+PASS passo 1 operacional: subida pelo README, seed e healthchecks; verificar clone/hash no relatório.
+{"step":2,"result":"PASS","at":"2026-12-03T17:40:25.690Z","evidence":"E1 rascunho ausente de vitrine e API"}
+{"step":3,"result":"PASS","at":"2026-12-03T17:40:25.694Z","evidence":"Data de ontem rejeitada com 422"}
+{"step":4,"result":"PASS","at":"2026-12-03T17:40:25.721Z","evidence":{"eventId":"bffddf66-2672-44ab-9f4a-a00b29567577","availableSeats":2,"priceCents":10000}}
+{"step":5,"result":"PASS","at":"2026-12-03T17:40:29.023Z","evidence":{"ticketId":"c4407400-e609-4c3f-8329-c2f93c266851","confirmedMs":3140,"ownPage":true}}
+{"step":6,"result":"PASS","at":"2026-12-03T17:40:29.028Z","evidence":{"ticketId":"27be2bb1-02ac-4488-8ec3-96b70c4aa857","status":"pending","availableSeats":0}}
+{"step":7,"result":"PASS","at":"2026-12-03T17:40:29.035Z","evidence":"API 409 sold_out e UI Ingressos esgotados antes de 30s"}
+{"step":8,"result":"PASS","at":"2026-12-03T17:41:17.081Z","evidence":{"slowObservedMs":48058,"declined":"27be2bb1-02ac-4488-8ec3-96b70c4aa857","newConfirmedMs":3043}}
+{"step":9,"result":"PASS","at":"2026-12-03T17:41:20.240Z","evidence":{"rejectedCapacity":1,"dashboard":{"confirmed":3,"pending":0,"check-ins":0,"available":0,"revenue-cents":35000,"refunded":0}}}
+{"step":10,"result":"PASS","at":"2026-12-03T17:41:20.271Z","evidence":{"managementPath":"/organizer/events/bffddf66-2672-44ab-9f4a-a00b29567577","messages":"quatro mensagens R10 exatas","checkIns":1}}
+{"step":11,"result":"PASS","at":"2026-12-03T17:41:23.358Z","evidence":"Isolamento A/B/participante/visitante e código de outro evento verificados"}
+{"step":12,"result":"PASS","at":"2026-12-03T17:41:26.488Z","evidence":{"slowTicket":"1baafe5a-daa1-4fbe-9516-fa5860bbc542","confirmedTicket":"f27edcc7-5bae-4d09-a5cd-3215583b5252","cancelledBeforeMs":3124}}
+{"step":13,"result":"PASS","at":"2026-12-03T17:41:26.508Z","evidence":{"cancelled":true,"terminalMs":26,"unavailableInBothChannels":true}}
+{"step":14,"result":"PASS","at":"2026-12-03T17:42:08.415Z","evidence":{"observedMs":45051,"dashboard":{"confirmed":0,"pending":0,"check-ins":0,"available":0,"revenue-cents":0,"refunded":1}}}
+{"step":15,"result":"PASS","at":"2026-12-03T17:42:11.531Z","evidence":{"event":"E4 fluxo final","accepted":5,"rejected":25,"confirmedMs":3110}}
+{"step":15,"result":"PASS","at":"2026-12-03T17:42:14.654Z","evidence":{"event":"E5 fluxo final","accepted":5,"rejected":25,"confirmedMs":3117}}
+{"step":16,"result":"PASS","at":"2026-12-03T17:42:14.658Z","evidence":"401 nas três rotas, 422 cartão numérico e 404 ingresso ausente"}
+{"step":18,"result":"BLOCKED","evidence":"Auditoria local executada; PRs mergeados e validação da main final não autorizados nesta etapa","pullRequests":0}
+PASS LOCAL: passos funcionais 2–16; ciclo operacional 1/17 no runner; fechamento formal 18 pendente
+PASS snapshot: fingerprints de seed/dados preparados sem expor credenciais
+PASS passo 17: nenhum container ou mapeamento de porta do projeto após down.
+PASS passo 17: down/up preservou IDs, senhas, eventos, ingressos e migrations; três credenciais seed funcionam
+PASS fluxo funcional local completo; aprovação formal da main e PRs é verificação separada.
+GATE DE ENTREGA BLOQUEADO: PRs reais mergeados e validação da main final ainda pendentes.

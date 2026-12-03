@@ -1,6 +1,6 @@
 # Waves e integração
 
-W0 preparada; F01–F06 aprovadas por avaliação independente. W4 implementada por agentes em paralelo, reunida em `integration/w4`; [coordenação e evidências](w4-coordination.md). W5/F06 concluída localmente em `feature/f06` sobre a integração W4, com [avaliação independente](features/F06/reports/20261203T141504-0300-f02c0c8.md) e regressão; F07 não iniciada. Main preservada na base W3; publicação e PRs continuam pendentes de autorização.
+W0 preparada; F01–F06 aprovadas por avaliação independente. W4 implementada por agentes em paralelo, reunida em `integration/w4`; [coordenação e evidências](w4-coordination.md). W5/F06 concluída localmente em `feature/f06` sobre a integração W4, com [avaliação independente](features/F06/reports/20261203T141504-0300-f02c0c8.md) e regressão; W6/F07 implementada na feature/f07, painel e fluxo local validados independentemente; fechamento formal AC07-04 bloqueado por main/PRs. Main preservada na base W3; publicação e PRs continuam pendentes de autorização.
 
 | Wave | Trabalho | Pré-condição | Critério de saída |
 |---|---|---|---|

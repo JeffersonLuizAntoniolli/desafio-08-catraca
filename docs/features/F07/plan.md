@@ -1,6 +1,6 @@
-# F07 — plano de implementação futura
+# F07 — plano de implementação
 
-Não executar antes da autorização de implementação. Wave W6; dependências: F02, F03, F04, F05, F06.
+Implementação autorizada em 03/12/2026, somente local. Aprovação integral permanece condicionada ao fechamento formal AC07-04. Wave W6; dependências: F02, F03, F04, F05, F06.
 
 1. Confirmar dependências aprovadas no arquivo de estado e ler spec/contrato; abrir branch `feature/f07` a partir da base integrada da wave.
 2. Criar testes para cada item de [contract.md](contract.md), incluindo entrada inválida e integração indicada; confirmar que falham pela ausência da feature.

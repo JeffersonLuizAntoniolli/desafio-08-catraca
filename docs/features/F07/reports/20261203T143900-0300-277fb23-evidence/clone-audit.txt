@@ -1,0 +1,8 @@
+Clone: C:\Users\Jefferson\Documents\ChatGPT\Finalizar Graduacao\eval-f07-8225e27
+HEAD: 8225e278f702b7dadb1e9ceef5f7db2e88aad1ea
+status porcelain: EMPTY
+remotes: NONE
+Clone: C:\Users\Jefferson\Documents\ChatGPT\Finalizar Graduacao\eval-f07-277fb23
+HEAD: 277fb2360e3d9c4e41cb6bca04f74c0a8cab833b
+status porcelain: EMPTY
+remotes: NONE

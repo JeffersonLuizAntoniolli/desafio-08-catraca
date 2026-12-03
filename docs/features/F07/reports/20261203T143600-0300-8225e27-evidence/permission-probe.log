@@ -1,0 +1,6 @@
+64931554ae68e804eb8761b10c1036eed8ac3b4c7e6502390e36b75e95e94d32
+catraca-eval-f07-permission
+uid=1000(node) gid=1000(node) groups=1000(node)
+root root 600
+READ_EXIT=1
+catraca-eval-f07-permission

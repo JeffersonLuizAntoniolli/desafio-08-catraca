@@ -13,7 +13,7 @@ assert.ok(ids.size >= 5, 'Mínimo de cinco features');
 assert.ok(['planning', 'implementation'].includes(state.phase));
 const authorized = new Set(state.authorizedFeatures || []);
 assert.equal(state.publicationAuthorized, false);
-assert.ok(['blocked_not_implemented', 'blocked_remaining_features'].includes(state.productGate));
+assert.ok(['blocked_not_implemented', 'blocked_remaining_features', 'blocked_delivery'].includes(state.productGate));
 const byId = new Map(state.features.map(f => [f.id, f]));
 const coveredRules = new Set();
 const criteria = new Set();

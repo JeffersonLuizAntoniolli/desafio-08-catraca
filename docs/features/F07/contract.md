@@ -1,11 +1,11 @@
 # F07 — contrato verificável
 
-Estado: contrato planejado; nenhum item foi executado/aprovado nesta etapa.
+Estado: contrato preservado; implementação local disponível para avaliação. AC07-04 exige main final e PRs reais, ainda não autorizados.
 
 ## Pré-requisitos da avaliação futura
 Clone/worktree limpo no commit avaliado, Docker, Git e shell bash em Linux/macOS ou WSL. Após implementação, `bash scripts/up.sh` sobe produto, worker quando aplicável, migrations e seed. A/B/participante conforme README; navegador e HTTP para contratos públicos. Dependências: F02, F03, F04, F05, F06.
 
-Interface de teste a implementar: `bash scripts/acceptance.sh F07` (ainda não existe; não é comando disponível nesta fase). O avaliador também verifica os efeitos observáveis abaixo, sem aceitar somente a afirmação do implementador. Fixtures podem preparar estados ainda sem UI em waves anteriores, com essa limitação explícita no relatório; fluxo final exige integração real.
+Interfaces disponíveis: `bash scripts/acceptance.sh F07` e `bash scripts/final-flow.sh`. O segundo verifica o fluxo funcional em ambiente isolado, mas não substitui a auditoria dos PRs e da main exigida em AC07-04. O avaliador também verifica os efeitos observáveis abaixo, sem aceitar somente a afirmação do implementador. Fixtures podem preparar estados ainda sem UI em waves anteriores, com essa limitação explícita no relatório; fluxo final exige integração real.
 
 ## Itens e mapeamento completo do PRD
 Cada linha é um item de contrato com o mesmo ID do critério PRD, sem critérios implícitos.

@@ -1,0 +1,20 @@
+Candidate: 8225e278f702b7dadb1e9ceef5f7db2e88aad1ea
+Agent: /root/avaliar_f07_catraca; Codex baseado em GPT-6; variante nao informada
+Clone: C:/Users/Jefferson/Documents/ChatGPT/Finalizar Graduacao/eval-f07-8225e27
+Branch feature/f07; origin removido; git status --porcelain vazio
+Main: 
+08145fa720091b279159dcfee21bd9dcff0e6bfa
+PRs registrados: 
+0
+F01: docs/features/F01/reports/20261202T222107-5368403.md
+82559e1 2026-12-02T22:24:57-03:00 docs: registra aprovacao independente e conclui F01
+F02: docs/features/F02/reports/20261202T223500-7206809.md
+534655a 2026-12-02T22:45:26-03:00 docs: registra aprovacao independente e conclui F02
+F03: docs/features/F03/reports/2026-12-02T225722-0300-97ae509.md
+1000dbc 2026-12-02T23:05:21-03:00 docs(F03): record independent approval and close local wave
+F04: docs/features/F04/reports/20261203T135413-0300-d90bbcb.md
+43ca7f7 2026-12-03T13:54:58-03:00 docs(F04): record independent partner API approval
+F05: docs/features/F05/reports/20261203T135037-0300-04b92b5.md
+27785a4 2026-12-03T13:52:22-03:00 docs(F05): record independent check-in approval
+F06: docs/features/F06/reports/20261203T141504-0300-f02c0c8.md
+34c5415 2026-12-03T14:17:59-03:00 docs(F06): record independent approval and close local cancellation stage

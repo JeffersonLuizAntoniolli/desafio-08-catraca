@@ -18,7 +18,7 @@ export function createApp(pool) {
   app.get('/health', async (_req, res) => {
     try {
       await pool.query('SELECT 1');
-      res.json({ status: 'ok', database: 'ready', phase: 'F06', productReady: false });
+      res.json({ status: 'ok', database: 'ready', phase: 'F07', productReady: false });
     } catch { res.status(503).json({ status: 'unavailable', database: 'unavailable', productReady: false }); }
   });
   app.get('/style.css', (_req, res) => res.sendFile(fileURLToPath(new URL('./style.css', import.meta.url))));
@@ -82,7 +82,7 @@ export function createApp(pool) {
     `<p>Bem-vindo, ${escape(req.session.name)}.</p><p><a href="/organizer/events">Meus eventos</a></p>`, req.session)));
   app.use('/organizer/events', eventsRouter(pool, csrf));
   registerTicketRoutes(app, pool, requireUser, csrf);
-  app.use((_req, res) => res.status(404).json({ error: 'not_implemented', phase: 'F06' }));
+  app.use((_req, res) => res.status(404).json({ error: 'not_implemented', phase: 'F07' }));
   app.use((error, _req, res, _next) => {
     if (error.type === 'entity.parse.failed') return res.status(400).json({ error: 'invalid_request' });
     if (error.type === 'entity.too.large' || error.type === 'parameters.too.many') return res.status(413).json({ error: 'invalid_request' });

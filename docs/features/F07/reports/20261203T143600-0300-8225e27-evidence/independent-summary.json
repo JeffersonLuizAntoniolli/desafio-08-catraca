@@ -1,0 +1,250 @@
+{
+  "httpResponses": 35,
+  "apiResponses": 167,
+  "milestones": [
+    {
+      "kind": "PANEL_PASS",
+      "at": "2026-12-03T17:34:48.223Z",
+      "elapsedMs": 382,
+      "eventId": "c118c45b-e6ed-4be4-b867-43bfc98d4996",
+      "expected": [
+        "0",
+        "2",
+        "0",
+        "0",
+        "R$ 0,00",
+        "0"
+      ]
+    },
+    {
+      "kind": "TRANSITION",
+      "at": "2026-12-03T17:34:51.304Z",
+      "elapsedMs": 3463,
+      "ticketId": "c8369500-795e-4ec8-a38c-f4db67c4afde",
+      "status": "confirmed",
+      "durationMs": 3081
+    },
+    {
+      "kind": "TRANSITION",
+      "at": "2026-12-03T17:34:51.304Z",
+      "elapsedMs": 3463,
+      "ticketId": "e9acfc0c-552a-4d15-9cf2-489f017960ce",
+      "status": "confirmed",
+      "durationMs": 3081
+    },
+    {
+      "kind": "TRANSITION",
+      "at": "2026-12-03T17:34:54.49Z",
+      "elapsedMs": 6649,
+      "ticketId": "71672266-2336-4629-b16a-9f9d18b4042e",
+      "status": "confirmed",
+      "durationMs": 3169
+    },
+    {
+      "kind": "PANEL_PASS",
+      "at": "2026-12-03T17:34:54.494Z",
+      "elapsedMs": 6653,
+      "eventId": "c118c45b-e6ed-4be4-b867-43bfc98d4996",
+      "expected": [
+        "3",
+        "0",
+        "0",
+        "0",
+        "R$ 350,00",
+        "0"
+      ]
+    },
+    {
+      "kind": "PANEL_PASS",
+      "at": "2026-12-03T17:34:54.502Z",
+      "elapsedMs": 6661,
+      "eventId": "c118c45b-e6ed-4be4-b867-43bfc98d4996",
+      "expected": [
+        "3",
+        "0",
+        "1",
+        "0",
+        "R$ 350,00",
+        "0"
+      ]
+    },
+    {
+      "kind": "PANEL_PASS",
+      "at": "2026-12-03T17:34:54.508Z",
+      "elapsedMs": 6667,
+      "eventId": "c118c45b-e6ed-4be4-b867-43bfc98d4996",
+      "expected": [
+        "3",
+        "0",
+        "1",
+        "0",
+        "R$ 350,00",
+        "0"
+      ]
+    },
+    {
+      "kind": "PANEL_PASS",
+      "at": "2026-12-03T17:34:54.522Z",
+      "elapsedMs": 6681,
+      "eventId": "7f0566eb-0928-4ff1-b4db-aa9823f2dc7c",
+      "expected": [
+        "0",
+        "0",
+        "0",
+        "4",
+        "R$ 0,00",
+        "0"
+      ]
+    },
+    {
+      "kind": "TRANSITION",
+      "at": "2026-12-03T17:34:57.719Z",
+      "elapsedMs": 9878,
+      "ticketId": "860068e5-d3c1-4e28-a4ff-94e22a8ac6b6",
+      "status": "declined",
+      "durationMs": 3188
+    },
+    {
+      "kind": "TRANSITION",
+      "at": "2026-12-03T17:34:57.719Z",
+      "elapsedMs": 9878,
+      "ticketId": "0a15a507-04a4-4ab7-9cfe-1f1350482a13",
+      "status": "confirmed",
+      "durationMs": 3188
+    },
+    {
+      "kind": "PANEL_PASS",
+      "at": "2026-12-03T17:34:57.726Z",
+      "elapsedMs": 9885,
+      "eventId": "7f0566eb-0928-4ff1-b4db-aa9823f2dc7c",
+      "expected": [
+        "1",
+        "1",
+        "1",
+        "2",
+        "R$ 0,29",
+        "0"
+      ]
+    },
+    {
+      "kind": "PANEL_PASS",
+      "at": "2026-12-03T17:34:57.729Z",
+      "elapsedMs": 9888,
+      "eventId": "c118c45b-e6ed-4be4-b867-43bfc98d4996",
+      "expected": [
+        "3",
+        "0",
+        "1",
+        "0",
+        "R$ 350,00",
+        "0"
+      ]
+    },
+    {
+      "kind": "TRANSITION",
+      "at": "2026-12-03T17:34:57.735Z",
+      "elapsedMs": 9894,
+      "ticketId": "4248c52e-f127-4a61-8028-ddf45bfa000a",
+      "status": "cancelled",
+      "durationMs": 2
+    },
+    {
+      "kind": "TRANSITION",
+      "at": "2026-12-03T17:34:57.736Z",
+      "elapsedMs": 9895,
+      "ticketId": "0a15a507-04a4-4ab7-9cfe-1f1350482a13",
+      "status": "refunded",
+      "durationMs": 2
+    },
+    {
+      "kind": "PANEL_PASS",
+      "at": "2026-12-03T17:34:57.738Z",
+      "elapsedMs": 9897,
+      "eventId": "7f0566eb-0928-4ff1-b4db-aa9823f2dc7c",
+      "expected": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "R$ 0,00",
+        "1"
+      ]
+    },
+    {
+      "kind": "CANCEL_PASS",
+      "at": "2026-12-03T17:34:57.738Z",
+      "elapsedMs": 9897,
+      "cancelledAfterPurchaseMs": 3207,
+      "propagationMs": 9
+    },
+    {
+      "kind": "SQL_READ_ONLY",
+      "at": "2026-12-03T17:34:57.767Z",
+      "elapsedMs": 9926,
+      "rows": [
+        {
+          "event_id": "7f0566eb-0928-4ff1-b4db-aa9823f2dc7c",
+          "status": "cancelled",
+          "price_cents": 29,
+          "channel": "partner",
+          "checked_in": false
+        },
+        {
+          "event_id": "7f0566eb-0928-4ff1-b4db-aa9823f2dc7c",
+          "status": "declined",
+          "price_cents": 29,
+          "channel": "partner",
+          "checked_in": false
+        },
+        {
+          "event_id": "7f0566eb-0928-4ff1-b4db-aa9823f2dc7c",
+          "status": "refunded",
+          "price_cents": 29,
+          "channel": "web",
+          "checked_in": true
+        },
+        {
+          "event_id": "c118c45b-e6ed-4be4-b867-43bfc98d4996",
+          "status": "confirmed",
+          "price_cents": 10000,
+          "channel": "partner",
+          "checked_in": false
+        },
+        {
+          "event_id": "c118c45b-e6ed-4be4-b867-43bfc98d4996",
+          "status": "confirmed",
+          "price_cents": 10000,
+          "channel": "web",
+          "checked_in": true
+        },
+        {
+          "event_id": "c118c45b-e6ed-4be4-b867-43bfc98d4996",
+          "status": "confirmed",
+          "price_cents": 15000,
+          "channel": "partner",
+          "checked_in": false
+        }
+      ]
+    },
+    {
+      "kind": "PANEL_PASS",
+      "at": "2026-12-03T17:35:39.669Z",
+      "elapsedMs": 51828,
+      "eventId": "7f0566eb-0928-4ff1-b4db-aa9823f2dc7c",
+      "expected": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "R$ 0,00",
+        "1"
+      ]
+    },
+    {
+      "kind": "ALL_PROBES_PASS",
+      "at": "2026-12-03T17:35:39.674Z",
+      "elapsedMs": 51833,
+      "lateObservedMs": 45152
+    }
+  ]
+}
