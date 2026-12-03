@@ -1,6 +1,6 @@
 # Desafio 8 — Catraca
 
-**F01–F05 aprovadas; F06 implementada em validação local na branch `feature/f06`, sobre a integração W4. F07 e PRs reais ainda pendentes. O produto completo não está pronto para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa. Veredito independente e status em [project-state.json](project-state.json).
+**F01–F06 implementadas e aprovadas por avaliação independente. F06 está na branch local `feature/f06`, sobre a integração W4. F07 e PRs reais ainda pendentes. O produto completo não está pronto para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa. Veredito independente e status em [project-state.json](project-state.json).
 
 Enunciado: [Catraca: do brief ao produto em modo agente — Full Cycle](https://plataforma.fullcycle.com.br/courses/a091b0fe-a5c6-4287-a3d3-1ec61defcfd3/420/224/266/conteudos?projeto=70&fase=311). Projeto começa do zero, sem repositório-base.
 
@@ -61,7 +61,7 @@ Chave pública de parceiro ativa no MVP local: `catraca-partner-local-only` em `
 | F03 Compra/pagamento | [Spec](docs/features/F03/spec.md) | [Plano](docs/features/F03/plan.md) | [Contrato](docs/features/F03/contract.md) | [Aprovada — 5 AC + CF02/CF03](docs/features/F03/reports/2026-12-02T225722-0300-97ae509.md) |
 | F04 API de parceiros | [Spec](docs/features/F04/spec.md) | [Plano](docs/features/F04/plan.md) | [Contrato](docs/features/F04/contract.md) | [Aprovada — 4 AC + CF04/CF05](docs/features/F04/reports/20261203T135413-0300-d90bbcb.md) |
 | F05 Check-in | [Spec](docs/features/F05/spec.md) | [Plano](docs/features/F05/plan.md) | [Contrato](docs/features/F05/contract.md) | [Aprovada — 3 AC + CF06/CF07/CF08](docs/features/F05/reports/20261203T135037-0300-04b92b5.md) |
-| F06 Cancelamento | [Spec](docs/features/F06/spec.md) | [Plano](docs/features/F06/plan.md) | [Contrato](docs/features/F06/contract.md) | Em validação; avaliação independente pendente |
+| F06 Cancelamento | [Spec](docs/features/F06/spec.md) | [Plano](docs/features/F06/plan.md) | [Contrato](docs/features/F06/contract.md) | [Aprovada — 3 AC + CF09/CF10/CF11/CF12](docs/features/F06/reports/20261203T141504-0300-f02c0c8.md) |
 | F07 Painel/integração | [Spec](docs/features/F07/spec.md) | [Plano](docs/features/F07/plan.md) | [Contrato](docs/features/F07/contract.md) | Pendente |
 
 PRs da wave paralela: **ainda não existem**. Implementação por dois agentes e commits sobrepostos já registrados em [coordenação W4](docs/w4-coordination.md). A entrega ainda exige links de PRs F04/F05 mergeados, a criar somente após autorização para publicação. A main permanece em `08145fa`, com branches `feature/f04` e `feature/f05` preservadas e união local em `integration/w4`. Relatórios mais recentes constam no estado; null significa avaliação ainda não registrada.
@@ -101,5 +101,7 @@ F04/F05 foram implementadas em paralelo e avaliadas por dois novos contextos ind
 Integração local W4: **39/39 testes PASS**, incluindo ingressos de API/UI, pagamentos reais simulados, check-in efetivo e leitura checkedIn=true na API com status/preço/ocupação preservados. Gate completo manteve exit 2 por F06/F07 e PRs pendentes. [Evidências, hashes e horários](docs/w4-coordination.md).
 
 F06: cancelamento em uma transação, na ordem evento -> ingressos -> jobs. Jobs pendentes são encerrados junto dos ingressos; o worker revalida o estado sob o mesmo lock, inclusive se já estava em execução. Preço, código, vínculo e checked_in_at permanecem como histórico. Estorno é apenas o estado da simulação; não há gateway ou chamada financeira real. [Validação local F06](docs/features/F06/implementation-validation.md).
+
+Avaliação independente F06 do commit `f02c0c8dec5ddc12881962e8696e3dec0cdf929d`: todos os AC/CF PASS, **43/43 testes** e reinícios aprovados. Probes próprios confirmaram cancelamento em 5ms, estados terminais após 10s e 45s, histórico intacto e disputas com compras/worker sem reativação. Evidência funcional HTTP/HTML/SQL, sem alegar inspeção visual. [Relatório](docs/features/F06/reports/20261203T141504-0300-f02c0c8.md).
 
 Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. Parar antes da F07, sem publicar ou enviar. [Coordenação e evidências W4](docs/w4-coordination.md).

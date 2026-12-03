@@ -24,4 +24,8 @@ Somente o teste de disputa de locks antecipa o vencimento do job em fixture SQL,
 
 [Log completo](evidence/gates.log), [exit capturado](evidence/gates-exit.txt), [início UTC](evidence/gates-started-utc.txt), [fim UTC](evidence/gates-ended-utc.txt) e [wrapper](evidence/run-gates.sh). O gate retornou **2**, bloqueio intencional após os testes por F07, fluxo final e PRs pendentes. O wrapper retornou 0 porque observou exatamente esse bloqueio esperado; não equivale a aprovação de entrega.
 
-A avaliação independente permanece pendente; esta nota não a substitui. A main permanece na base W3 e as branches F04/F05 e integration/w4 são preservadas para os PRs reais futuros.
+## Avaliação independente e fechamento
+
+[Relatório independente](reports/20261203T141504-0300-f02c0c8.md) do commit `f02c0c8dec5ddc12881962e8696e3dec0cdf929d`: três AC06 e CF09/CF10/CF11/CF12 PASS. Regressão 43/43 e reinícios PASS. Harness próprio registrou 87 respostas HTTP/HTML/JSON e 12 snapshots SQL: cancelamento em 5ms, observações após 10s e 45s, histórico e estados preservados, concorrência e repetição sem reativação. Esta nota não substitui o relatório, que será preservado após seu commit.
+
+Ambiente local atualizado com web, PostgreSQL e worker saudáveis; `/health` indica F06 e productReady false. Migrations continuam as três existentes e o banco do produto permaneceu com três contas seed, zero eventos, ingressos e jobs de teste. Somente documentação/relatório/estado mudam após o commit avaliado. Nenhuma publicação ou submissão. A main permanece na base W3 e as branches F04/F05 e integration/w4 são preservadas para os PRs reais futuros; F07 não iniciada.

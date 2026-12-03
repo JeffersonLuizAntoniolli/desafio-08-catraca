@@ -1,6 +1,6 @@
 # F06 — Cancelamento integrado: especificação
 
-Status: implementação e regressão locais concluídas; aguardando avaliação independente. [PRD](../../PRD.md) · [Plano](plan.md) · [Contrato](contract.md) · [Validação local](implementation-validation.md).
+Status: implementada e [aprovada por avaliação independente](reports/20261203T141504-0300-f02c0c8.md). [PRD](../../PRD.md) · [Plano](plan.md) · [Contrato](contract.md) · [Validação local](implementation-validation.md).
 
 ## Interfaces e dependências
 Consome: F02, F03, F04, F05.

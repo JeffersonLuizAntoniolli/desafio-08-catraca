@@ -1,6 +1,6 @@
 # F06 — plano de implementação
 
-Implementação W5/F06 autorizada em 03/12/2026, partindo da integração W4 `24ced0b9f6e264de48983865cbfd988d3a9b4380`, com F02/F03/F04/F05 aprovadas. Branch `feature/f06`; preservar main e branches/PRs futuros da W4. Testes e avaliação independente antes do fechamento. Parar antes de F07, sem publicar ou enviar.
+Implementação W5/F06 autorizada em 03/12/2026, partindo da integração W4 `24ced0b9f6e264de48983865cbfd988d3a9b4380`, com F02/F03/F04/F05 aprovadas. Branch `feature/f06`; preservar main e branches/PRs futuros da W4. [Avaliação independente aprovada](reports/20261203T141504-0300-f02c0c8.md) sobre `f02c0c8dec5ddc12881962e8696e3dec0cdf929d`, com regressão completa. Trabalho parado antes de F07, sem publicar ou enviar.
 
 1. Confirmar dependências aprovadas no arquivo de estado e ler spec/contrato; abrir branch `feature/f06` a partir da base integrada da wave.
 2. Criar testes para cada item de [contract.md](contract.md), incluindo entrada inválida e integração indicada; confirmar que falham pela ausência da feature.

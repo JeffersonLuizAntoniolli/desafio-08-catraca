@@ -1,0 +1,11 @@
+{
+  "scope": "documentation_only",
+  "features": 7,
+  "criteria": 26,
+  "rules": 13,
+  "dependencies": 17,
+  "crossFeatureCriteria": 17,
+  "localLinksChecked": 239,
+  "productApproved": false,
+  "result": "PASS"
+}
