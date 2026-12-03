@@ -196,11 +196,12 @@
         "F02",
         "F03"
       ],
-      "status": "awaiting_evaluation",
+      "status": "completed",
       "spec": "docs/features/F05/spec.md",
       "plan": "docs/features/F05/plan.md",
       "contract": "docs/features/F05/contract.md",
-      "latestEvaluation": null,
+      "latestEvaluation": "docs/features/F05/reports/20261203T135037-0300-04b92b5.md",
+      "evaluatedCommit": "04b92b5aad3e7d524ba740c398b731789c6a91c7",
       "criteria": [
         {
           "id": "AC05-01",

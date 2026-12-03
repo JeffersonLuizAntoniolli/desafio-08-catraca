@@ -1,6 +1,6 @@
 # F05 — Check-in: especificação
 
-Status: implementação local W4, aguardando avaliação independente. [PRD](../../PRD.md) · [Plano](plan.md) · [Contrato](contract.md).
+Status: implementada e [aprovada por avaliação independente](reports/20261203T135037-0300-04b92b5.md). [PRD](../../PRD.md) · [Plano](plan.md) · [Contrato](contract.md).
 
 ## Interfaces e dependências
 Consome: F01, F02, F03.

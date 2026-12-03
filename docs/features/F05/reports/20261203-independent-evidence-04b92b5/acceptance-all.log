@@ -1,0 +1,444 @@
+ Image catraca08-acceptance-2450-worker Building 
+ Image catraca08-acceptance-2450-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.22kB done
+#1 DONE 0.0s
+
+#2 [web internal] load build definition from Dockerfile
+#2 transferring dockerfile: 213B 0.0s done
+#2 DONE 0.0s
+
+#3 [worker internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [worker internal] load .dockerignore
+#4 transferring context: 116B 0.0s done
+#4 DONE 0.0s
+
+#5 [web internal] load build context
+#5 ...
+
+#6 [worker 1/5] FROM docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+#6 resolve docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c 0.0s done
+#6 DONE 0.0s
+
+#5 [web internal] load build context
+#5 transferring context: 32.23kB 0.5s done
+#5 DONE 0.5s
+
+#7 [worker 3/5] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [worker 2/5] WORKDIR /app
+#8 CACHED
+
+#9 [worker 4/5] RUN npm ci --omit=dev
+#9 CACHED
+
+#10 [worker 5/5] COPY --chown=node:node . .
+#10 DONE 0.1s
+
+#11 [worker] exporting to image
+#11 exporting layers 0.1s done
+#11 exporting manifest sha256:85018ff934bab6cd492739111bea8842d309edf96d5a9192446f41855e125c8a 0.0s done
+#11 exporting config sha256:14bbe7a79c64a567c161bc8867a2706efa05f156a83f080e20aff5360f5c4f84 0.0s done
+#11 exporting attestation manifest sha256:45bbf36d196263d353f6e320d8d06bbb34a6b11f955381142eed980c2ae9dbef 0.0s done
+#11 exporting manifest list sha256:3b5100f2df9e3d3bc14f33f196707798f156aecafce93cf57459ac64caaf0523
+#11 exporting manifest list sha256:3b5100f2df9e3d3bc14f33f196707798f156aecafce93cf57459ac64caaf0523 0.0s done
+#11 naming to docker.io/library/catraca08-acceptance-2450-worker:latest done
+#11 unpacking to docker.io/library/catraca08-acceptance-2450-worker:latest 0.1s done
+#11 DONE 0.3s
+
+#12 [web] exporting to image
+#12 exporting layers 0.1s done
+#12 exporting manifest sha256:ed2504cbed8de0dfb2de56e1c68d26e888731436d33be1ec8852ff79d7747eef 0.0s done
+#12 exporting config sha256:796986e66e43df73ee829d9a7bd16fe5116f56b40bcedd05db74b5be347f3d96 0.0s done
+#12 exporting attestation manifest sha256:b0f8724939311ee2ece6b56020d5c1d568509e97f8fc057dafddb6c1732f0879 0.0s done
+#12 exporting manifest list sha256:03bf5a30648513fa6e74b0064582ab677dca3c4c96c92126160bac80ec1d69d3 0.0s done
+#12 naming to docker.io/library/catraca08-acceptance-2450-web:latest done
+#12 unpacking to docker.io/library/catraca08-acceptance-2450-web:latest 0.1s done
+#12 DONE 0.3s
+
+#13 [web] resolving provenance for metadata file
+#13 DONE 0.0s
+
+#14 [worker] resolving provenance for metadata file
+#14 DONE 0.0s
+ Image catraca08-acceptance-2450-web Built 
+ Image catraca08-acceptance-2450-worker Built 
+ Network catraca08-acceptance-2450_default Creating 
+ Network catraca08-acceptance-2450_default Created 
+ Container catraca08-acceptance-2450-db-1 Creating 
+ Container catraca08-acceptance-2450-db-1 Created 
+ Container catraca08-acceptance-2450-web-1 Creating 
+ Container catraca08-acceptance-2450-web-1 Created 
+ Container catraca08-acceptance-2450-worker-1 Creating 
+ Container catraca08-acceptance-2450-worker-1 Created 
+Attaching to db-1, web-1, worker-1
+ Container catraca08-acceptance-2450-db-1 Starting 
+ Container catraca08-acceptance-2450-db-1 Started 
+ Container catraca08-acceptance-2450-db-1 Waiting 
+db-1  | The files belonging to this database system will be owned by user "postgres".
+db-1  | This user must also own the server process.
+db-1  | 
+db-1  | The database cluster will be initialized with locale "en_US.utf8".
+db-1  | The default database encoding has accordingly been set to "UTF8".
+db-1  | The default text search configuration will be set to "english".
+db-1  | 
+db-1  | Data page checksums are disabled.
+db-1  | 
+db-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+db-1  | creating subdirectories ... ok
+db-1  | selecting dynamic shared memory implementation ... posix
+db-1  | selecting default "max_connections" ... 100
+db-1  | selecting default "shared_buffers" ... 128MB
+db-1  | selecting default time zone ... UTC
+db-1  | creating configuration files ... ok
+db-1  | running bootstrap script ... ok
+db-1  | sh: locale: not found
+db-1  | 2026-12-03 16:48:11.048 UTC [36] WARNING:  no usable system locales were found
+db-1  | performing post-bootstrap initialization ... ok
+db-1  | initdb: warning: enabling "trust" authentication for local connections
+db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+db-1  | syncing data to disk ... ok
+db-1  | 
+db-1  | 
+db-1  | Success. You can now start the database server using:
+db-1  | 
+db-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+db-1  | 
+db-1  | waiting for server to start....2026-12-03 16:48:11.440 UTC [42] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1  | 2026-12-03 16:48:11.442 UTC [42] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-03 16:48:11.443 UTC [45] LOG:  database system was shut down at 2026-12-03 16:48:11 UTC
+db-1  | 2026-12-03 16:48:11.446 UTC [42] LOG:  database system is ready to accept connections
+db-1  |  done
+db-1  | server started
+db-1  | CREATE DATABASE
+db-1  | 
+db-1  | 
+db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+db-1  | 
+db-1  | waiting for server to shut down....2026-12-03 16:48:11.568 UTC [42] LOG:  received fast shutdown request
+db-1  | 2026-12-03 16:48:11.568 UTC [42] LOG:  aborting any active transactions
+db-1  | 2026-12-03 16:48:11.570 UTC [42] LOG:  background worker "logical replication launcher" (PID 48) exited with exit code 1
+db-1  | 2026-12-03 16:48:11.570 UTC [43] LOG:  shutting down
+db-1  | 2026-12-03 16:48:11.570 UTC [43] LOG:  checkpoint starting: shutdown immediate
+db-1  | 2026-12-03 16:48:11.577 UTC [43] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.001 s, total=0.007 s; sync files=301, longest=0.001 s, average=0.000 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942C08, redo lsn=0/1942C08
+db-1  | 2026-12-03 16:48:11.583 UTC [42] LOG:  database system is shut down
+db-1  |  done
+db-1  | server stopped
+db-1  | 
+db-1  | PostgreSQL init process complete; ready for start up.
+db-1  | 
+db-1  | 2026-12-03 16:48:11.685 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1  | 2026-12-03 16:48:11.685 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-03 16:48:11.685 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-03 16:48:11.687 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-03 16:48:11.689 UTC [58] LOG:  database system was shut down at 2026-12-03 16:48:11 UTC
+db-1  | 2026-12-03 16:48:11.692 UTC [1] LOG:  database system is ready to accept connections
+ Container catraca08-acceptance-2450-db-1 Healthy 
+ Container catraca08-acceptance-2450-web-1 Starting 
+ Container catraca08-acceptance-2450-web-1 Started 
+ Container catraca08-acceptance-2450-web-1 Waiting 
+ Container catraca08-acceptance-2450-web-1 Healthy 
+ Container catraca08-acceptance-2450-worker-1 Starting 
+ Container catraca08-acceptance-2450-worker-1 Started 
+ Container catraca08-acceptance-2450-web-1 Waiting 
+ Container catraca08-acceptance-2450-db-1 Waiting 
+ Container catraca08-acceptance-2450-worker-1 Waiting 
+ Container catraca08-acceptance-2450-web-1 Healthy 
+ Container catraca08-acceptance-2450-db-1 Healthy 
+ Container catraca08-acceptance-2450-worker-1 Healthy 
+TAP version 13
+# Subtest: AC01-01: cadastro por formulário, login, logout e revogação da sessão
+ok 1 - AC01-01: cadastro por formulário, login, logout e revogação da sessão
+  ---
+  duration_ms: 238.734404
+  type: 'test'
+  ...
+# Subtest: AC01-01: entradas inválidas e duplicadas não criam contas
+ok 2 - AC01-01: entradas inválidas e duplicadas não criam contas
+  ---
+  duration_ms: 319.324502
+  type: 'test'
+  ...
+# Subtest: AC01-01: credenciais incorretas, formulário adulterado e CSRF rejeitados
+ok 3 - AC01-01: credenciais incorretas, formulário adulterado e CSRF rejeitados
+  ---
+  duration_ms: 156.122028
+  type: 'test'
+  ...
+# Subtest: AC01-02: três contas da seed autenticam com os papéis esperados
+ok 4 - AC01-02: três contas da seed autenticam com os papéis esperados
+  ---
+  duration_ms: 240.763244
+  type: 'test'
+  ...
+# Subtest: AC01-02: cadastro público não permite escolher papel ou se tornar organizador
+ok 5 - AC01-02: cadastro público não permite escolher papel ou se tornar organizador
+  ---
+  duration_ms: 82.813358
+  type: 'test'
+  ...
+# Subtest: AC01-03: área e operações de organizador bloqueadas na borda HTTP
+ok 6 - AC01-03: área e operações de organizador bloqueadas na borda HTTP
+  ---
+  duration_ms: 117.436405
+  type: 'test'
+  ...
+# Subtest: AC01-01: sessão rotacionada, cookies protegidos e logout exige CSRF
+ok 7 - AC01-01: sessão rotacionada, cookies protegidos e logout exige CSRF
+  ---
+  duration_ms: 86.942239
+  type: 'test'
+  ...
+# Subtest: AC01-01: cadastro simultâneo com mesmo e-mail cria uma única conta
+ok 8 - AC01-01: cadastro simultâneo com mesmo e-mail cria uma única conta
+  ---
+  duration_ms: 85.580584
+  type: 'test'
+  ...
+# Subtest: AC01-01: nome exibido como texto, sem executar marcação HTML
+ok 9 - AC01-01: nome exibido como texto, sem executar marcação HTML
+  ---
+  duration_ms: 151.699942
+  type: 'test'
+  ...
+# Subtest: AC01-02: migrations/seed repetíveis preservam IDs, senhas e contas existentes
+ok 10 - AC01-02: migrations/seed repetíveis preservam IDs, senhas e contas existentes
+  ---
+  duration_ms: 204.430432
+  type: 'test'
+  ...
+# Subtest: AC01-01: senhas derivadas com salt e sessão expirada rejeitada
+ok 11 - AC01-01: senhas derivadas com salt e sessão expirada rejeitada
+  ---
+  duration_ms: 355.261234
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2108.242075
+AC01-02: prova de sessão e seed preparada sem expor credenciais.
+ Container catraca08-acceptance-2450-web-1 Restarting 
+ Container catraca08-acceptance-2450-web-1 Started 
+ Container catraca08-acceptance-2450-worker-1 Running 
+ Container catraca08-acceptance-2450-web-1 Running 
+ Container catraca08-acceptance-2450-db-1 Running 
+Attaching to db-1, web-1, worker-1
+ Container catraca08-acceptance-2450-db-1 Waiting 
+ Container catraca08-acceptance-2450-db-1 Healthy 
+ Container catraca08-acceptance-2450-web-1 Waiting 
+ Container catraca08-acceptance-2450-web-1 Healthy 
+ Container catraca08-acceptance-2450-db-1 Waiting 
+ Container catraca08-acceptance-2450-worker-1 Waiting 
+ Container catraca08-acceptance-2450-web-1 Waiting 
+ Container catraca08-acceptance-2450-db-1 Healthy 
+ Container catraca08-acceptance-2450-worker-1 Healthy 
+ Container catraca08-acceptance-2450-web-1 Healthy 
+PASS AC01-02: reinício preservou contas, senhas e sessão persistida.
+TAP version 13
+# Subtest: AC02-01/03: criação gera rascunho do dono e URL estável de gestão
+ok 1 - AC02-01/03: criação gera rascunho do dono e URL estável de gestão
+  ---
+  duration_ms: 208.72704
+  type: 'test'
+  ...
+# Subtest: AC02-01: campos inválidos não persistem na criação
+ok 2 - AC02-01: campos inválidos não persistem na criação
+  ---
+  duration_ms: 130.434181
+  type: 'test'
+  ...
+# Subtest: AC02-02: publicação inclui evento na vitrine pública e é repetível
+ok 3 - AC02-02: publicação inclui evento na vitrine pública e é repetível
+  ---
+  duration_ms: 112.859038
+  type: 'test'
+  ...
+# Subtest: AC02-01/03: edição válida preserva URL e rejeita datas/valores inválidos sem escrita
+ok 4 - AC02-01/03: edição válida preserva URL e rejeita datas/valores inválidos sem escrita
+  ---
+  duration_ms: 124.1575
+  type: 'test'
+  ...
+# Subtest: AC02-04/CF01: B não lista, lê, edita ou publica evento de A
+ok 5 - AC02-04/CF01: B não lista, lê, edita ou publica evento de A
+  ---
+  duration_ms: 181.270698
+  type: 'test'
+  ...
+# Subtest: AC02-04/CF01: participante e visitante não listam ou operam eventos por HTTP direto
+ok 6 - AC02-04/CF01: participante e visitante não listam ou operam eventos por HTTP direto
+  ---
+  duration_ms: 201.912157
+  type: 'test'
+  ...
+# Subtest: AC02-01/03: CSRF e identificadores inválidos não modificam evento
+ok 7 - AC02-01/03: CSRF e identificadores inválidos não modificam evento
+  ---
+  duration_ms: 93.326333
+  type: 'test'
+  ...
+# Subtest: AC02-02: estado cancelled não aparece na vitrine nem permite edição/publicação (fixture SQL)
+ok 8 - AC02-02: estado cancelled não aparece na vitrine nem permite edição/publicação (fixture SQL)
+  ---
+  duration_ms: 91.35758
+  type: 'test'
+  ...
+# Subtest: AC02-01/02: campos exibidos como texto e fronteiras de funcionalidades/papéis
+ok 9 - AC02-01/02: campos exibidos como texto e fronteiras de funcionalidades/papéis
+  ---
+  duration_ms: 95.851946
+  type: 'test'
+  ...
+# Subtest: AC02-03: edição e publicação aguardam o lock transacional do evento
+ok 10 - AC02-03: edição e publicação aguardam o lock transacional do evento
+  ---
+  duration_ms: 130.281928
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1477.535357
+TAP version 13
+# Subtest: AC03-01/CF02: reserva imediata, código único, leitura própria e identidade não forjável
+ok 1 - AC03-01/CF02: reserva imediata, código único, leitura própria e identidade não forjável
+  ---
+  duration_ms: 546.793522
+  type: 'test'
+  ...
+# Subtest: AC03-03/CF02: autenticação, papel e CSRF protegem compra e leitura
+ok 2 - AC03-03/CF02: autenticação, papel e CSRF protegem compra e leitura
+  ---
+  duration_ms: 239.99308
+  type: 'test'
+  ...
+# Subtest: AC03-03: cartão inválido e evento indisponível não criam ingresso/job; esgotado literal
+ok 3 - AC03-03: cartão inválido e evento indisponível não criam ingresso/job; esgotado literal
+  ---
+  duration_ms: 230.529281
+  type: 'test'
+  ...
+# Concorrência rodada 1: 5 reservas, 25 recusas, lotação 5
+# Concorrência rodada 2: 5 reservas, 25 recusas, lotação 5
+# Subtest: AC03-03/R07: duas rodadas de 30 compras HTTP para 5 vagas, sem overselling
+ok 4 - AC03-03/R07: duas rodadas de 30 compras HTTP para 5 vagas, sem overselling
+  ---
+  duration_ms: 301.791027
+  type: 'test'
+  ...
+# Subtest: AC03-04/CF03: lotação mínima ocupada e snapshot de preço
+ok 5 - AC03-04/CF03: lotação mínima ocupada e snapshot de preço
+  ---
+  duration_ms: 192.274558
+  type: 'test'
+  ...
+# Subtest: AC03-04/CF03: edição e compra concorrentes mantêm ocupação <= lotação
+ok 6 - AC03-04/CF03: edição e compra concorrentes mantêm ocupação <= lotação
+  ---
+  duration_ms: 283.89601
+  type: 'test'
+  ...
+# Gateway final 0001: confirmed, 3.035s
+# Gateway final 0002: declined, 3.033s
+# Gateway final 0003: confirmed, 35.055s
+# Gateway final 0004: declined, 35.055s
+# Gateway final 9999: declined, 3.026s
+# Subtest: AC03-02: cinco finais, tempos padrão reais, reserva pendente e liberação após recusa
+ok 7 - AC03-02: cinco finais, tempos padrão reais, reserva pendente e liberação após recusa
+  ---
+  duration_ms: 35276.834701
+  type: 'test'
+  ...
+# Subtest: AC03-05: reprocessamento idempotente e proteção de estados terminais/cancelamento
+ok 8 - AC03-05: reprocessamento idempotente e proteção de estados terminais/cancelamento
+  ---
+  duration_ms: 225.77498
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37403.158829
+ Container catraca08-acceptance-2450-worker-1 Stopping 
+ Container catraca08-acceptance-2450-worker-1 Stopped 
+PASS recuperação: compra retorna e job vencido permanece persistido com worker parado
+ Container catraca08-acceptance-2450-web-1 Restarting 
+ Container catraca08-acceptance-2450-web-1 Started 
+ Container catraca08-acceptance-2450-db-1 Running 
+ Container catraca08-acceptance-2450-web-1 Running 
+Attaching to db-1, web-1, worker-1
+ Container catraca08-acceptance-2450-db-1 Waiting 
+ Container catraca08-acceptance-2450-db-1 Healthy 
+ Container catraca08-acceptance-2450-web-1 Waiting 
+ Container catraca08-acceptance-2450-web-1 Healthy 
+ Container catraca08-acceptance-2450-worker-1 Starting 
+ Container catraca08-acceptance-2450-worker-1 Started 
+ Container catraca08-acceptance-2450-db-1 Waiting 
+ Container catraca08-acceptance-2450-worker-1 Waiting 
+ Container catraca08-acceptance-2450-web-1 Waiting 
+ Container catraca08-acceptance-2450-web-1 Healthy 
+ Container catraca08-acceptance-2450-db-1 Healthy 
+ Container catraca08-acceptance-2450-worker-1 Healthy 
+PASS recuperação: após reinício web/worker, mesmo ingresso confirmado uma única vez
+TAP version 13
+# Subtest: AC05-01/CF07: formulário na gestão e mensagens literais em ordem R10
+ok 1 - AC05-01/CF07: formulário na gestão e mensagens literais em ordem R10
+  ---
+  duration_ms: 3479.916007
+  type: 'test'
+  ...
+# Concorrência F05: 1 entrada liberada, 29 já utilizados; confirmed=1, checkedIn=1, ocupação=1
+# Subtest: AC05-02/CF08: 30 check-ins simultâneos liberam uma entrada e preservam confirmed/preço/ocupação
+ok 2 - AC05-02/CF08: 30 check-ins simultâneos liberam uma entrada e preservam confirmed/preço/ocupação
+  ---
+  duration_ms: 3385.136339
+  type: 'test'
+  ...
+# Subtest: AC05-03/CF06: proprietário, papel, sessão e CSRF antes de dados privados ou mutação
+ok 3 - AC05-03/CF06: proprietário, papel, sessão e CSRF antes de dados privados ou mutação
+  ---
+  duration_ms: 3414.849638
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10379.789878
+ Container catraca08-acceptance-2450-worker-1 Stopping 
+ Container catraca08-acceptance-2450-worker-1 Stopped 
+ Container catraca08-acceptance-2450-worker-1 Removing 
+ Container catraca08-acceptance-2450-worker-1 Removed 
+ Container catraca08-acceptance-2450-web-1 Stopping 
+ Container catraca08-acceptance-2450-web-1 Stopped 
+ Container catraca08-acceptance-2450-web-1 Removing 
+ Container catraca08-acceptance-2450-web-1 Removed 
+ Container catraca08-acceptance-2450-db-1 Stopping 
+ Container catraca08-acceptance-2450-db-1 Stopped 
+ Container catraca08-acceptance-2450-db-1 Removing 
+ Container catraca08-acceptance-2450-db-1 Removed 
+ Network catraca08-acceptance-2450_default Removing 
+ Network catraca08-acceptance-2450_default Removed 
