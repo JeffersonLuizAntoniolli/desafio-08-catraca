@@ -92,12 +92,16 @@ test('AC04-02: payloads exatos, qualquer canal, checkedIn separado e nenhum vín
 
 test('AC04-03: 422 antes de 404 antes de 409 e nenhum ingresso/job em erro', async () => {
   const a = await new Client().login('a');
-  const draft = await a.create({}, false), cancelled = await a.create(), full = await a.create({ capacity: '1' });
+  const draft = await a.create({}, false), cancelled = await a.create({ capacity: '1' }), full = await a.create({ capacity: '1' });
+  assert.equal((await buy(cancelled.id, '0003')).status, 202);
   await db.query("UPDATE events SET state='cancelled' WHERE id=$1", [cancelled.id]);
   assert.equal((await buy(full.id, '0003')).status, 202);
   const before = await counts();
   for (const id of ['invalid', randomUUID(), draft.id, cancelled.id, full.id]) {
+    error(await api(`/events/${id}/purchases`, { method: 'POST', apiKey: null,
+      body: JSON.stringify({ buyerEmail: 'a@example.test', cardNumber: card() }) }), 401, 'unauthorized');
     for (const body of ['{', '', 'null', '[]', '42', '{}', JSON.stringify({ buyerEmail: 'bad', cardNumber: card() }),
+      JSON.stringify({ buyerEmail: 'a@example.test' }), JSON.stringify({ cardNumber: card() }),
       JSON.stringify({ buyerEmail: 'a@example.test', cardNumber: 123 }),
       ...['', '1'.repeat(15), '1'.repeat(17), 'a'.repeat(16)].map(cardNumber => JSON.stringify({ buyerEmail: 'a@example.test', cardNumber })),
       JSON.stringify({ buyerEmail: 'a@example.test', cardNumber: card(), padding: 'x'.repeat(17000) })]) {

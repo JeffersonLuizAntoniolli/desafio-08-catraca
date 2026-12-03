@@ -15,9 +15,6 @@ if [[ "$feature" == F01 || "$feature" == all ]]; then
   "${dc[@]}" up --wait --wait-timeout 60 --no-build
   "${dc[@]}" exec -T web node tests/f01-restart.mjs check
 fi
-if [[ "$feature" == F04 || "$feature" == all ]]; then
-  "${dc[@]}" exec -T web node --test --test-reporter=tap tests/f04.test.mjs
-fi
 if [[ "$feature" == F02 || "$feature" == all ]]; then
   "${dc[@]}" exec -T web node --test --test-reporter=tap tests/f02.test.mjs
 fi
@@ -28,4 +25,7 @@ if [[ "$feature" == F03 || "$feature" == all ]]; then
   "${dc[@]}" restart web
   "${dc[@]}" up --wait --wait-timeout 60 --no-build
   "${dc[@]}" exec -T web node tests/f03-restart.mjs check
+fi
+if [[ "$feature" == F04 || "$feature" == all ]]; then
+  "${dc[@]}" exec -T web node --test --test-reporter=tap tests/f04.test.mjs
 fi

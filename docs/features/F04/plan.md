@@ -1,6 +1,6 @@
-# F04 — plano de implementação futura
+# F04 — plano de implementação
 
-Não executar antes da autorização de implementação. Wave W4; dependências: F02, F03.
+Implementação local autorizada em 03/12/2026, paralela a F05 em worktree separado. Wave W4; dependências F02/F03 aprovadas. Publicação continua não autorizada.
 
 1. Confirmar dependências aprovadas no arquivo de estado e ler spec/contrato; abrir branch `feature/f04` a partir da base integrada da wave.
 2. Criar testes para cada item de [contract.md](contract.md), incluindo entrada inválida e integração indicada; confirmar que falham pela ausência da feature.
