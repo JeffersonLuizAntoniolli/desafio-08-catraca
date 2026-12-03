@@ -150,11 +150,12 @@
         "F02",
         "F03"
       ],
-      "status": "specified",
+      "status": "completed",
       "spec": "docs/features/F04/spec.md",
       "plan": "docs/features/F04/plan.md",
       "contract": "docs/features/F04/contract.md",
-      "latestEvaluation": null,
+      "latestEvaluation": "docs/features/F04/reports/20261203T135413-0300-d90bbcb.md",
+      "evaluatedCommit": "d90bbcbee0fb635d7693a7276f8ee7ba434a42b6",
       "criteria": [
         {
           "id": "AC04-01",

@@ -147,7 +147,7 @@ test('AC02-01/02: campos exibidos como texto e fronteiras de funcionalidades/pap
   const home = await new Client().request('/');
   assert.match(home.text, /&lt;img/); assert.doesNotMatch(home.text, /<script>|<img src=x/);
   assert.equal((await a.request(`/events/${event.id}/purchases`, 'POST', {})).status, 403);
-  assert.equal((await a.request('/api/partner/events')).status, 404);
+  assert.equal((await a.request('/api/partner/events')).status, 401);
 });
 
 test('AC02-03: edição e publicação aguardam o lock transacional do evento', async () => {
