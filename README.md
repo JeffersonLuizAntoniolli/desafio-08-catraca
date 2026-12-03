@@ -1,6 +1,6 @@
 # Desafio 8 — Catraca
 
-**F01 e W2/F02 implementadas e aprovadas por avaliação independente: identidade, eventos e vitrine. F03–F07 ainda pendentes; o produto completo não está pronto para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa. Veredito independente e status em [project-state.json](project-state.json).
+**F01/F02 aprovadas; W3/F03 implementada e aguardando avaliação independente: compra e pagamento simulado. F04–F07 ainda pendentes; o produto completo não está pronto para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa. Veredito independente e status em [project-state.json](project-state.json).
 
 Enunciado: [Catraca: do brief ao produto em modo agente — Full Cycle](https://plataforma.fullcycle.com.br/courses/a091b0fe-a5c6-4287-a3d3-1ec61defcfd3/420/224/266/conteudos?projeto=70&fase=311). Projeto começa do zero, sem repositório-base.
 
@@ -16,18 +16,19 @@ bash scripts/gates.sh --implemented
 bash scripts/down.sh
 ```
 
-O comando de subida inicia banco/web, aplica migrations e seed idempotentes antes de aceitar HTTP. A F01 oferece identidade/acesso; a F02 permite criar, editar e publicar eventos e consultar a vitrine pública. **Não há ingressos, vendas, cancelamento, check-in, painel ou worker ainda**. O volume do banco é preservado no down. Nenhum serviço dos demais desafios é alterado.
+O comando de subida inicia banco/web/worker, aplica migrations e seed idempotentes antes de aceitar HTTP. A F01 oferece identidade/acesso; a F02 permite criar, editar e publicar eventos e consultar a vitrine pública; a F03 permite comprar e acompanhar o pagamento simulado em Meus ingressos. **API de parceiros, cancelamento, check-in e painel continuam pendentes**. O volume do banco é preservado no down. Nenhum serviço dos demais desafios é alterado.
 
-`bash scripts/gates.sh --implemented` valida documentos e roda a aceitação conjunta. `bash scripts/acceptance.sh all` executa 11 testes da F01, a prova de reinício e 10 testes da F02, em stack descartável sem portas publicadas e com banco separado em memória. Também é possível selecionar apenas `F01` ou `F02`. Os testes não modificam contas/eventos do ambiente local. O container/banco de teste é encerrado ao sair.
+`bash scripts/gates.sh --implemented` valida documentos e roda a aceitação conjunta. `bash scripts/acceptance.sh all` executa 29 testes (11 F01 + 10 F02 + 8 F03), reinício de sessões/seed e recuperação dos pagamentos após parada do worker, em stack descartável sem portas publicadas e com banco separado em memória. Também é possível selecionar `F01`, `F02` ou `F03`. Os testes não modificam contas/eventos do ambiente local. A stack de teste é encerrada ao sair. F03 usa os tempos padrão reais (incluindo espera de 35s), sem chave ou pagamento real.
 
-`bash scripts/gates.sh` executa as verificações atuais e retorna exit 2 intencionalmente: F03–F07, fluxo final e PRs ainda faltam. `--planning` valida somente documentos e sintaxe. Nenhum desses resultados declara o desafio inteiro aprovado.
+`bash scripts/gates.sh` executa as verificações atuais e retorna exit 2 intencionalmente: F04–F07, fluxo final e PRs ainda faltam. `--planning` valida somente documentos e sintaxe. Nenhum desses resultados declara o desafio inteiro aprovado.
 
 ## Endereços
 
 - Produto local: `http://localhost:3188` — vitrine pública de eventos publicados. Cadastro em `/register`, login em `/login`, conta em `/account` e área protegida em `/organizer`.
 - Eventos próprios/criação em `/organizer/events`; gestão/edição em `/organizer/events/:id`; publicação por formulário nessa mesma página. Datas exibidas e digitadas em UTC; preço em reais, armazenado em centavos.
-- `/health`: saúde HTTP + consulta ao PostgreSQL, com `phase: F02` e `productReady: false`.
-- Futuro `$API`: mesma origem. API de parceiros e compras continuam 404 `not_implemented`; guarda de `/organizer` rejeita visitante (401) e participante (403). Outro organizador recebe 404 genérico para evento alheio.
+- Compra por formulário na vitrine (`POST /events/:id/purchases`); retorno imediato 303 para `/my-tickets/:id`, sem esperar gateway. `/my-tickets` lista apenas os ingressos do participante autenticado. Atualizar a página consulta o resultado.
+- `/health`: saúde HTTP + consulta ao PostgreSQL, com `phase: F03` e `productReady: false`. Worker tem healthcheck interno próprio na porta 3001 (não publicada).
+- Futuro `$API`: mesma origem. API de parceiros continua 404 `not_implemented`; guarda de `/organizer` rejeita visitante (401) e participante (403). Outro organizador recebe 404 genérico para evento alheio. Compra/leitura de ingressos exigem participante (organizador recebe 403).
 - Banco apenas na rede Docker, sem porta no host. Opcional: `CATRACA_PORT` em `.env` altera a porta local; `.env.example` documenta valores públicos de demonstração. `.env` permanece ignorado.
 
 ## Credenciais
@@ -55,7 +56,7 @@ Chave de parceiro futura: `catraca-partner-local-only` em `X-Api-Key`. Somente F
 |---|---|---|---|---|
 | F01 Identidade | [Spec](docs/features/F01/spec.md) | [Plano](docs/features/F01/plan.md) | [Contrato](docs/features/F01/contract.md) | [Aprovada — 3/3 itens](docs/features/F01/reports/20261202T222107-5368403.md) |
 | F02 Eventos | [Spec](docs/features/F02/spec.md) | [Plano](docs/features/F02/plan.md) | [Contrato](docs/features/F02/contract.md) | [Aprovada — 4 AC + CF01](docs/features/F02/reports/20261202T223500-7206809.md) |
-| F03 Compra/pagamento | [Spec](docs/features/F03/spec.md) | [Plano](docs/features/F03/plan.md) | [Contrato](docs/features/F03/contract.md) | Pendente |
+| F03 Compra/pagamento | [Spec](docs/features/F03/spec.md) | [Plano](docs/features/F03/plan.md) | [Contrato](docs/features/F03/contract.md) | Aguardando avaliação independente |
 | F04 API de parceiros | [Spec](docs/features/F04/spec.md) | [Plano](docs/features/F04/plan.md) | [Contrato](docs/features/F04/contract.md) | Pendente |
 | F05 Check-in | [Spec](docs/features/F05/spec.md) | [Plano](docs/features/F05/plan.md) | [Contrato](docs/features/F05/contract.md) | Pendente |
 | F06 Cancelamento | [Spec](docs/features/F06/spec.md) | [Plano](docs/features/F06/plan.md) | [Contrato](docs/features/F06/contract.md) | Pendente |
@@ -67,14 +68,28 @@ PRs da wave paralela: **ainda não existem**. A entrega exige links de F04/F05 m
 
 Node 24 + Express e HTML renderizado no servidor para uma interface funcional simples. PostgreSQL oferece transações e bloqueio por evento para impedir excesso de vendas; Compose reúne os processos. A [arquitetura](docs/architecture.md) detalha e referencia as decisões.
 
-R07 será garantida pelo mesmo protocolo de lock em compra, edição de lotação, pagamento e cancelamento. Pagamento assíncrono será um job persistido junto ao ingresso, processado por worker com atrasos simulados do enunciado. Avaliação será feita por um agente novo sem contexto do implementador, com relatórios imutáveis e evidências por item. **São planos, não funcionalidades já validadas.**
+R07 usa o mesmo protocolo de lock em compra, edição de lotação e pagamento; F06 deverá mantê-lo no cancelamento. Pagamento assíncrono é um job persistido junto ao ingresso, processado por worker com atrasos simulados do enunciado. Cada avaliação é feita por um agente novo sem contexto do implementador, com relatórios imutáveis e evidências por item.
 
 F01: senhas scrypt com salt, e-mail normalizado/único, cadastro público restrito a participante, sessão persistida com token aleatório (hash no banco), cookies HttpOnly/SameSite=Lax, rotação no login, revogação no logout, expiração e CSRF. Senha de cadastro: 8–128 caracteres. [Detalhes e limites](docs/features/F01/spec.md).
 
 Avaliação independente do código `5368403802178d04b8cc44718a6df30670d00a1b`: 11 testes e prova de reinício aprovados em worktree limpo, mais cadastro/login/logout pela UI e verificação HTTP/SQL independente. Os três itens AC01-01/02/03 receberam PASS. Relatório identifica agente Codex/GPT-6, família declarada pelo ambiente; a variante exata não foi exposta. O relatório é preservado sem edição após seu commit.
 
-F02: todo evento nasce rascunho e pertence à sessão do organizador; só publicado aparece na vitrine. Validações de campos e datas funcionam em criação e edição. Edição/publicação usam lock transacional da linha; o teste observa a espera real no PostgreSQL. A redução de lotação abaixo das vagas ocupadas **continua pendente de F03**, junto dos ingressos. O teste de estado cancelado usa fixture SQL explícita, sem implementar cancelamento.
+F02: todo evento nasce rascunho e pertence à sessão do organizador; só publicado aparece na vitrine. Validações de campos e datas funcionam em criação e edição. Edição/publicação usam lock transacional da linha; o teste observa a espera real no PostgreSQL. A F03 acrescentou a rejeição de lotação abaixo dos ingressos pending + confirmed. O teste de estado cancelado usa fixture SQL explícita, sem implementar cancelamento.
 
 Avaliação independente F02 do commit `720680967427b900d6e124d5d19df28168efb92a`: 21 testes e reinício PASS, mais evidência independente de 44 respostas HTTP/HTML e 26 registros SQL. Os quatro AC e CF01 foram aprovados. A checagem visual confirmou login/formulário; criação/edição/publicação completas no navegador não foram concluídas por limitação CUA no campo de data. O relatório registra essa limitação e fundamenta a aprovação nos efeitos HTTP/HTML/SQL verificáveis, não em um fluxo visual integral.
 
-Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. O próximo passo, após aprovação independente da F02 e autorização do usuário, é W3/F03.
+F03: ingresso pendente reserva vaga e captura o preço vigente. Alterar o preço não muda ingressos anteriores. A transação grava ingresso + job; o worker conclui somente pending de evento published. Reprocessamento não duplica ingresso nem altera estados terminais. O banco armazena apenas resultado e agenda da simulação, sem número completo ou final do cartão.
+
+Para experimentar: entre como organizador, crie/publice evento; saia e entre como participante; use na vitrine um número **sintético de 16 dígitos**, formado por 12 zeros e um dos finais abaixo. Consulte Meus ingressos e atualize o status. Não use cartão real.
+
+| Final | Resultado | Prazo normal |
+|---|---|---|
+| 0001 | Confirmado | 2–5s |
+| 0002 | Recusado | 2–5s |
+| 0003 | Confirmado | 30–40s |
+| 0004 | Recusado | 30–40s |
+| Outro final válido | Recusado | 2–5s |
+
+Alvos do worker: 3s/35s, consulta a cada 100ms. A reserva HTTP não espera esses prazos. Durante parada intencional, jobs permanecem pendentes e são recuperados após reinício; essa indisponibilidade é testada separadamente dos prazos normais. [Validação F03 do implementador](docs/features/F03/implementation-validation.md).
+
+Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. Após aprovação independente da F03, parar: W4/F04+F05 exige nova autorização e implementação paralela conforme o plano.

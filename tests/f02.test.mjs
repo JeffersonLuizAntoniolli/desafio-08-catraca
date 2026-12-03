@@ -139,14 +139,14 @@ test('AC02-02: estado cancelled não aparece na vitrine nem permite edição/pub
   assert.equal((await a.request(`${event.path}/publish`, 'POST', { _csrf: page.csrf })).status, 409);
 });
 
-test('AC02-01/02: campos exibidos como texto e nenhuma funcionalidade de compra antecipada', async () => {
+test('AC02-01/02: campos exibidos como texto e fronteiras de funcionalidades/papéis', async () => {
   const a = await new Client().login(); const event = await a.create({ name: '<script>F02</script>', location: '<img src=x onerror=alert(1)>' });
   const manage = await a.request(event.path);
   assert.match(manage.text, /&lt;script&gt;F02&lt;\/script&gt;/); assert.doesNotMatch(manage.text, /<script>/);
   await a.request(`${event.path}/publish`, 'POST', { _csrf: manage.csrf });
   const home = await new Client().request('/');
   assert.match(home.text, /&lt;img/); assert.doesNotMatch(home.text, /<script>|<img src=x/);
-  assert.equal((await a.request(`/events/${event.id}/purchases`, 'POST', {})).status, 404);
+  assert.equal((await a.request(`/events/${event.id}/purchases`, 'POST', {})).status, 403);
   assert.equal((await a.request('/api/partner/events')).status, 404);
 });
 

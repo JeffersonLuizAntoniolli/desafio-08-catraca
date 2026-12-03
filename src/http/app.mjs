@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { authenticate, createSession, findSession, registerParticipant, validateRegistration } from '../services/identity.mjs';
 import { page, authForm, escape } from './html.mjs';
 import { eventsRouter, publicEventsHandler } from './events.mjs';
+import { registerTicketRoutes } from './tickets.mjs';
 
 export function createApp(pool) {
   const app = express();
@@ -16,7 +17,7 @@ export function createApp(pool) {
   app.get('/health', async (_req, res) => {
     try {
       await pool.query('SELECT 1');
-      res.json({ status: 'ok', database: 'ready', phase: 'F02', productReady: false });
+      res.json({ status: 'ok', database: 'ready', phase: 'F03', productReady: false });
     } catch { res.status(503).json({ status: 'unavailable', database: 'unavailable', productReady: false }); }
   });
   app.get('/style.css', (_req, res) => res.sendFile(fileURLToPath(new URL('./style.css', import.meta.url))));
@@ -78,7 +79,8 @@ export function createApp(pool) {
   app.get('/organizer', (req, res) => res.send(page('Área do organizador',
     `<p>Bem-vindo, ${escape(req.session.name)}.</p><p><a href="/organizer/events">Meus eventos</a></p>`, req.session)));
   app.use('/organizer/events', eventsRouter(pool, csrf));
-  app.use((_req, res) => res.status(404).json({ error: 'not_implemented', phase: 'F02' }));
+  registerTicketRoutes(app, pool, requireUser, csrf);
+  app.use((_req, res) => res.status(404).json({ error: 'not_implemented', phase: 'F03' }));
   app.use((error, _req, res, _next) => {
     if (error.type === 'entity.parse.failed') return res.status(400).json({ error: 'invalid_request' });
     if (error.type === 'entity.too.large' || error.type === 'parameters.too.many') return res.status(413).json({ error: 'invalid_request' });

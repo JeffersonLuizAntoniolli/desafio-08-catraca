@@ -1,14 +1,14 @@
 # Decisões técnicas — planejamento
 
-Identidade/acesso (F01) e eventos/vitrine (F02) implementados; demais regras deste documento são planejamento. As decisões delimitam o mínimo necessário ao brief.
+Identidade/acesso (F01), eventos/vitrine (F02) e compra/pagamento (F03) implementados; F04–F07 continuam planejamento. As decisões delimitam o mínimo necessário ao brief.
 
 ## Stack e ambiente
 
 Node.js 24 LTS, Express 5, PostgreSQL 17 e Docker Compose. Interface HTML renderizada no servidor, com formulários e reload; produto e API na mesma origem. Testes pelo runner `node:test`, HTTP e automação de navegador para o fluxo visual. O runner de navegador e seu navegador serão containerizados quando os testes de UI forem implementados, sem exigir instalação além dos pré-requisitos do enunciado.
 
-PostgreSQL permite reserva transacional por evento. Express mantém UI e API no mesmo processo e reaproveita os serviços. Um worker Node separado será adicionado em F03 para o gateway simulado; jobs ficam no mesmo banco. Não há requisito para Redis, SPA, provedor de IA ou pagamento real.
+PostgreSQL permite reserva transacional por evento. Express mantém UI e futura API no mesmo processo e reaproveita os serviços. Worker Node separado implementado em F03 para o gateway simulado; jobs ficam no mesmo banco. Não há requisito para Redis, SPA, provedor de IA ou pagamento real.
 
-Base atual: `web` com F01/F02, `/health` e `db`; migrations de users/sessions/events e seed idempotente de contas. Ingressos e worker ainda ausentes. Bind público apenas em `127.0.0.1:3188`; banco sem porta publicada. `.env` opcional e ignorado; valores locais padrão permitem subir sem copiar arquivo. Docker aguarda banco saudável antes do web; o web aplica migrations/seed antes de escutar.
+Base atual: `web` com F01/F02/F03, `/health`, `db` e `worker`; migrations de users/sessions/events/tickets/payment_jobs e seed idempotente de contas. Bind público apenas em `127.0.0.1:3188`; banco e worker sem porta publicada. `.env` opcional e ignorado; valores locais padrão permitem subir sem copiar arquivo. Docker aguarda banco saudável antes do web; o web aplica migrations/seed antes de escutar; worker aguarda web saudável e expõe healthcheck interno na porta 3001.
 
 ## Organização prevista
 
@@ -18,9 +18,9 @@ Base atual: `web` com F01/F02, `/health` e `db`; migrations de users/sessions/ev
 - `src/worker/`: execução persistida do gateway simulado.
 - `tests/`: testes automatizados de domínio, HTTP, concorrência e fluxo de UI.
 
-Os caminhos de identidade, HTTP e DB foram criados em F01; serviço/rotas de eventos em F02. Worker e domínio de ingressos continuam planejados. Evitar interfaces vazias e camadas adicionais sem necessidade.
+Os caminhos de identidade, HTTP e DB foram criados em F01; serviço/rotas de eventos em F02; worker, compra e domínio de ingressos em F03. Evitar interfaces vazias e camadas adicionais sem necessidade.
 
-## Modelo compartilhado previsto
+## Modelo compartilhado implementado
 
 | Tabela | Campos relevantes e invariantes |
 |---|---|
@@ -48,7 +48,7 @@ Gateway padrão: final 0001 aprova em 2–5s; 0002 recusa em 2–5s; 0003 aprova
 4. Edição de lotação, compra, resposta de pagamento, cancelamento e check-in seguem a ordem de lock **evento -> ingresso -> job**. Nenhum escritor de ocupação ignora o protocolo.
 5. Worker espera fora de transação, obtém o lock do evento antes de atualizar o ingresso e revalida status. Nunca manter transação aberta durante 35s nem bloquear job primeiro e depois evento.
 
-F02 implementa lock/edição; F03 acrescenta contagem de ingressos e a proteção de redução da lotação. A conclusão de R03 só é avaliada com F03. Cancelamento pode atualizar todos os ingressos na própria transação; este MVP não precisa de uma segunda fila para estorno simulado. A prova é a carga HTTP em dois eventos novos, além dos testes automatizados.
+F02 implementa lock/edição; F03 acrescenta contagem de ingressos e a proteção de redução da lotação. A conclusão de R03 é avaliada com F03. Cancelamento futuro pode atualizar todos os ingressos na própria transação; este MVP não precisa de uma segunda fila para estorno simulado. A prova de reserva inclui carga HTTP em dois eventos novos, além da concorrência entre edição e compra.
 
 ## UI e contratos internos previstos
 

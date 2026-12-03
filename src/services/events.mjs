@@ -38,8 +38,9 @@ export async function getOwnedEvent(db, ownerId, id) {
   return (await db.query('SELECT * FROM events WHERE id=$1 AND owner_id=$2', [id, ownerId])).rows[0] || null;
 }
 export async function listPublishedEvents(db) {
-  return (await db.query(`SELECT id,name,starts_at,location,capacity,price_cents
-    FROM events WHERE state='published' ORDER BY starts_at,id`)).rows;
+  return (await db.query(`SELECT e.id,e.name,e.starts_at,e.location,e.capacity,e.price_cents,
+    e.capacity-(SELECT count(*) FROM tickets t WHERE t.event_id=e.id AND t.status IN ('pending','confirmed'))::int AS available
+    FROM events e WHERE e.state='published' ORDER BY e.starts_at,e.id`)).rows;
 }
 
 // Todos os escritores futuros da ocupação devem usar a mesma ordem: evento -> ingresso -> job.
@@ -63,7 +64,8 @@ export function updateEvent(db, ownerId, id, body) {
   return mutateOwnedEvent(db, ownerId, id, async (client) => {
     const input = validateEvent(body);
     if (!input) return { status: 422 };
-    // F03 acrescentará a checagem de ocupação sob este lock, quando tickets existir.
+    const occupied = Number((await client.query("SELECT count(*) FROM tickets WHERE event_id=$1 AND status IN ('pending','confirmed')", [id])).rows[0].count);
+    if (input.capacity < occupied) return { status: 409, error: 'capacity_below_occupied' };
     await client.query(`UPDATE events SET name=$1,starts_at=$2,location=$3,capacity=$4,price_cents=$5 WHERE id=$6`,
       [input.name, input.startsAt, input.location, input.capacity, input.priceCents, id]);
     return { status: 303, id };

@@ -2,14 +2,14 @@
 
 ## Escopo autorizado agora
 
-W2/F02 autorizada: implementar e avaliar eventos, edição, publicação e vitrine, com regressão da F01. Parar antes da F03. **Não publicar, criar remoto/PR nem enviar à plataforma.** O usuário autorizou Jefferson Luiz Antoniolli <jefferson@localhost> somente nos commits locais desta W2/F02; usar `git -c`, sem configurar autoria global/local persistente. Não rastrear `.env`, credenciais reais ou números de cartão completos em logs. Valores públicos de demonstração podem constar na documentação.
+W3/F03 autorizada: implementar e avaliar compra e pagamento simulado, com regressão de F01/F02. Parar antes da W4/F04/F05. **Não publicar, criar remoto/PR nem enviar à plataforma.** O usuário autorizou Jefferson Luiz Antoniolli <jefferson@localhost> somente nos commits locais desta W3/F03; usar `git -c`, sem configurar autoria global/local persistente. Não rastrear `.env`, credenciais reais ou números de cartão completos em logs. Valores públicos de demonstração podem constar na documentação.
 
 ## Comandos atuais (WSL/Linux/macOS, na raiz)
 
-- `bash scripts/up.sh`: sobe PostgreSQL e web, aplica migrations F01/F02 e seed idempotente de contas.
+- `bash scripts/up.sh`: sobe PostgreSQL, web e worker de pagamento; aplica migrations F01/F02/F03 e seed idempotente de contas.
 - `bash scripts/down.sh`: encerra apenas este projeto Compose, preservando volume.
 - `bash scripts/gates.sh --planning`: confere documentos, grafo, contratos, estado e sintaxe.
-- `bash scripts/acceptance.sh F01|F02|all`: testes HTTP/DB em stack descartável isolada; F01 inclui reinício.
+- `bash scripts/acceptance.sh F01|F02|F03|all`: testes HTTP/DB em stack descartável isolada; F01 inclui reinício e F03 inclui recuperação dos jobs após parada/reinício do worker.
 - `bash scripts/gates.sh --implemented`: documentação e testes das funcionalidades implementadas.
 - `bash scripts/gates.sh`: executa verificações atuais e bloqueia a entrega com exit 2 enquanto houver features/PRs pendentes. Não trocar por sucesso artificial.
 

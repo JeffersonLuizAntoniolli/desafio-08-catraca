@@ -21,7 +21,12 @@ export function publicEventsHandler(db) {
     const events = await listPublishedEvents(db);
     const content = events.length ? events.map(e => `<article><h2>${escape(e.name)}</h2>
       <p>${escape(dateText(e.starts_at))} · ${escape(e.location)}</p>
-      <p>Preço: ${escape(money(e.price_cents))} · Lotação: ${e.capacity}</p></article>`).join('') : '<p>Nenhum evento publicado.</p>';
+      <p>Preço: ${escape(money(e.price_cents))} · Lotação: ${e.capacity} · Vagas disponíveis: ${e.available}</p>
+      ${e.available <= 0 ? '<p>Ingressos esgotados</p>' : req.session?.role === 'participant' ?
+        `<form method="post" action="/events/${e.id}/purchases">${csrfField(req.session)}
+        <label for="card-${e.id}">Cartão simulado (16 dígitos)</label><input id="card-${e.id}" name="cardNumber" inputmode="numeric" pattern="[0-9]{16}" minlength="16" maxlength="16" autocomplete="off" required>
+        <p>Somente simulação: finais 0001/0003 aprovam; 0002/0004 e outros recusam. Não use cartão real.</p>
+        <button type="submit">Comprar ingresso</button></form>` : '<p>Entre como participante para comprar.</p>'}</article>`).join('') : '<p>Nenhum evento publicado.</p>';
     res.send(page('Eventos', content, req.session));
   };
 }
@@ -61,6 +66,7 @@ export function eventsRouter(db, csrf) {
   router.post('/:id', csrf, async (req, res) => {
     const result = await updateEvent(db, req.session.user_id, req.params.id, req.body);
     if (result.status === 422) return management(req, res, 422, validationMessage);
+    if (result.error === 'capacity_below_occupied') return management(req, res, 409, 'Lotação não pode ser menor que as vagas ocupadas.');
     if (result.status !== 303) return unavailable(req, res, result.status);
     res.redirect(303, `/organizer/events/${result.id}`);
   });

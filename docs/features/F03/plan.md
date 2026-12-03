@@ -1,6 +1,6 @@
-# F03 — plano de implementação futura
+# F03 — plano de implementação
 
-Não executar antes da autorização de implementação. Wave W3; dependências: F01, F02.
+Autorização W3 recebida em 02/12/2026; dependências F01/F02 aprovadas. Implementação e testes locais concluídos; avaliação independente pendente. Parar antes da W4, sem publicar ou enviar. Evidências em [validação](implementation-validation.md).
 
 1. Confirmar dependências aprovadas no arquivo de estado e ler spec/contrato; abrir branch `feature/f03` a partir da base integrada da wave.
 2. Criar testes para cada item de [contract.md](contract.md), incluindo entrada inválida e integração indicada; confirmar que falham pela ausência da feature.

@@ -4,7 +4,7 @@ export const escape = (value = '') => String(value).replace(/[&<>"']/g, char => 
 export const csrfField = (session) => `<input type="hidden" name="_csrf" value="${escape(session.csrf)}">`;
 export function page(title, content, session = null) {
   const nav = session?.user_id
-    ? `<a href="/account">Minha conta</a>${session.role === 'organizer' ? ' · <a href="/organizer">Área do organizador</a>' : ''}
+    ? `<a href="/account">Minha conta</a>${session.role === 'organizer' ? ' · <a href="/organizer">Área do organizador</a>' : ' · <a href="/my-tickets">Meus ingressos</a>'}
        <form method="post" action="/logout">${csrfField(session)}<button type="submit">Sair</button></form>`
     : '<a href="/login">Entrar</a> · <a href="/register">Criar conta</a>';
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

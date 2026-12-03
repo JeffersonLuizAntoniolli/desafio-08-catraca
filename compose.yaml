@@ -34,5 +34,23 @@ services:
       timeout: 4s
       retries: 30
     restart: "no"
+  worker:
+    build: .
+    init: true
+    command: [node, src/worker/payments.mjs]
+    environment:
+      PGHOST: db
+      PGDATABASE: ${POSTGRES_DB:-catraca}
+      PGUSER: ${POSTGRES_USER:-catraca}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-catraca_local_only}
+    depends_on:
+      web:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: "no"
 volumes:
   postgres_data:

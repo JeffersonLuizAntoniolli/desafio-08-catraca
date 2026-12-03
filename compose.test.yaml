@@ -12,6 +12,24 @@ services:
       interval: 1s
       timeout: 3s
       retries: 30
+  worker:
+    build: .
+    init: true
+    command: [node, src/worker/payments.mjs]
+    environment:
+      PGHOST: db
+      PGDATABASE: catraca_test
+      PGUSER: catraca
+      PGPASSWORD: catraca_test_only
+      NODE_ENV: test
+    depends_on:
+      web:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
   web:
     build: .
     init: true
