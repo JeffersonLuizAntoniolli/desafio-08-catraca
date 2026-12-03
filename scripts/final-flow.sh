@@ -32,5 +32,7 @@ fi
 printf 'PASS passo 17: nenhum container ou mapeamento de porta do projeto após down.\n'
 bash scripts/up.sh
 docker compose cp "$proof_dir/proof.json" web:/tmp/catraca-final-proof.json
+# cp cria o arquivo como root; o processo de teste roda como node e o arquivo é 0600.
+docker compose exec -T --user root web chown node:node /tmp/catraca-final-proof.json
 docker compose exec -T web node tests/final-restart.mjs check
 printf 'PASS fluxo funcional local completo; aprovação formal da main e PRs é verificação separada.\n'
