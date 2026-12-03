@@ -3,6 +3,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { authenticate, createSession, findSession, registerParticipant, validateRegistration } from '../services/identity.mjs';
 import { page, authForm, escape } from './html.mjs';
+import { eventsRouter, publicEventsHandler } from './events.mjs';
 
 export function createApp(pool) {
   const app = express();
@@ -15,7 +16,7 @@ export function createApp(pool) {
   app.get('/health', async (_req, res) => {
     try {
       await pool.query('SELECT 1');
-      res.json({ status: 'ok', database: 'ready', phase: 'F01', productReady: false });
+      res.json({ status: 'ok', database: 'ready', phase: 'F02', productReady: false });
     } catch { res.status(503).json({ status: 'unavailable', database: 'unavailable', productReady: false }); }
   });
   app.get('/style.css', (_req, res) => res.sendFile(fileURLToPath(new URL('./style.css', import.meta.url))));
@@ -46,7 +47,7 @@ export function createApp(pool) {
     if (req.session.role !== 'organizer') return res.status(403).send(page('Acesso negado', '<p>Área exclusiva de organizadores.</p>', req.session));
     next();
   }
-  app.get('/', (req, res) => res.send(page('Bem-vindo à Catraca', '<p>Entre ou crie sua conta de participante.</p>', req.session)));
+  app.get('/', publicEventsHandler(pool));
   app.get('/register', ensureFormSession, (req, res) => res.send(authForm('register', req.session)));
   app.post('/register', csrf, async (req, res) => {
     const input = validateRegistration(req.body);
@@ -75,8 +76,9 @@ export function createApp(pool) {
   // Guarda aplica-se a todo o namespace, inclusive rotas de futuras features.
   app.use('/organizer', requireUser, requireOrganizer);
   app.get('/organizer', (req, res) => res.send(page('Área do organizador',
-    `<p>Bem-vindo, ${escape(req.session.name)}.</p>`, req.session)));
-  app.use((_req, res) => res.status(404).json({ error: 'not_implemented', phase: 'F01' }));
+    `<p>Bem-vindo, ${escape(req.session.name)}.</p><p><a href="/organizer/events">Meus eventos</a></p>`, req.session)));
+  app.use('/organizer/events', eventsRouter(pool, csrf));
+  app.use((_req, res) => res.status(404).json({ error: 'not_implemented', phase: 'F02' }));
   app.use((error, _req, res, _next) => {
     if (error.type === 'entity.parse.failed') return res.status(400).json({ error: 'invalid_request' });
     if (error.type === 'entity.too.large' || error.type === 'parameters.too.many') return res.status(413).json({ error: 'invalid_request' });

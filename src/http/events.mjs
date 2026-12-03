@@ -1,0 +1,73 @@
+import { Router } from 'express';
+import { createEvent, getOwnedEvent, listOwnedEvents, listPublishedEvents, publishEvent, updateEvent } from '../services/events.mjs';
+import { page, csrfField, escape } from './html.mjs';
+
+const money = (cents) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(cents / 100);
+const dateText = (value) => new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(value)) + ' UTC';
+const stateLabel = (state) => ({ draft: 'Rascunho', published: 'Publicado', cancelled: 'Cancelado' })[state];
+const validationMessage = 'Informe nome, local, data futura válida, lotação inteira de pelo menos 1 e preço positivo com até duas casas decimais.';
+
+function fields(event = {}) {
+  const starts = event.starts_at ? new Date(event.starts_at).toISOString().slice(0, 19) : '';
+  return `<label for="name">Nome do evento</label><input id="name" name="name" maxlength="200" required value="${escape(event.name)}">
+    <label for="startsAt">Data e hora de início (UTC)</label><input id="startsAt" name="startsAt" type="datetime-local" step="1" required value="${escape(starts)}">
+    <label for="location">Local</label><input id="location" name="location" maxlength="300" required value="${escape(event.location)}">
+    <label for="capacity">Lotação</label><input id="capacity" name="capacity" type="number" min="1" max="2147483647" step="1" required value="${escape(event.capacity)}">
+    <label for="price">Preço em reais</label><input id="price" name="price" type="number" min="0.01" max="21474836.47" step="0.01" required value="${event.price_cents ? (event.price_cents / 100).toFixed(2) : ''}">`;
+}
+
+export function publicEventsHandler(db) {
+  return async (req, res) => {
+    const events = await listPublishedEvents(db);
+    const content = events.length ? events.map(e => `<article><h2>${escape(e.name)}</h2>
+      <p>${escape(dateText(e.starts_at))} · ${escape(e.location)}</p>
+      <p>Preço: ${escape(money(e.price_cents))} · Lotação: ${e.capacity}</p></article>`).join('') : '<p>Nenhum evento publicado.</p>';
+    res.send(page('Eventos', content, req.session));
+  };
+}
+
+export function eventsRouter(db, csrf) {
+  const router = Router();
+  async function index(req, res, status = 200, error = '') {
+    const events = await listOwnedEvents(db, req.session.user_id);
+    const list = events.length ? `<ul>${events.map(e => `<li><a href="/organizer/events/${e.id}">${escape(e.name)}</a> — ${stateLabel(e.state)}</li>`).join('')}</ul>` : '<p>Você ainda não criou eventos.</p>';
+    res.status(status).send(page('Meus eventos', `${list}<h2>Criar evento</h2>
+      ${error ? `<p role="alert">${escape(error)}</p>` : ''}
+      <form method="post" action="/organizer/events">${csrfField(req.session)}${fields()}<button type="submit">Criar rascunho</button></form>`, req.session));
+  }
+  function unavailable(req, res, status) {
+    return res.status(status).send(page(status === 404 ? 'Evento não encontrado' : 'Evento cancelado',
+      '<p>Operação indisponível.</p>', req.session));
+  }
+  async function management(req, res, status = 200, error = '') {
+    const event = await getOwnedEvent(db, req.session.user_id, req.params.id);
+    if (!event) return unavailable(req, res, 404);
+    const path = `/organizer/events/${event.id}`;
+    const editing = event.state === 'cancelled' ? '<p>Evento cancelado.</p>' :
+      `<form method="post" action="${path}">${csrfField(req.session)}${fields(event)}<button type="submit">Salvar alterações</button></form>
+       ${event.state === 'draft' ? `<form method="post" action="${path}/publish">${csrfField(req.session)}<button type="submit">Publicar evento</button></form>` : ''}`;
+    // A mesma URL acomodará check-in, cancelamento e painel nas respectivas features.
+    res.status(status).send(page('Gerenciar evento', `<p><a href="/organizer/events">Meus eventos</a></p>
+      <h2>${escape(event.name)}</h2><p>Estado: ${stateLabel(event.state)}</p>
+      ${error ? `<p role="alert">${escape(error)}</p>` : ''}${editing}`, req.session));
+  }
+  router.get('/', (req, res) => index(req, res));
+  router.post('/', csrf, async (req, res) => {
+    const result = await createEvent(db, req.session.user_id, req.body);
+    if (result.status === 422) return index(req, res, 422, validationMessage);
+    res.redirect(303, `/organizer/events/${result.id}`);
+  });
+  router.get('/:id', (req, res) => management(req, res));
+  router.post('/:id', csrf, async (req, res) => {
+    const result = await updateEvent(db, req.session.user_id, req.params.id, req.body);
+    if (result.status === 422) return management(req, res, 422, validationMessage);
+    if (result.status !== 303) return unavailable(req, res, result.status);
+    res.redirect(303, `/organizer/events/${result.id}`);
+  });
+  router.post('/:id/publish', csrf, async (req, res) => {
+    const result = await publishEvent(db, req.session.user_id, req.params.id);
+    if (result.status !== 303) return unavailable(req, res, result.status);
+    res.redirect(303, `/organizer/events/${result.id}`);
+  });
+  return router;
+}

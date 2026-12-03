@@ -1,7 +1,7 @@
 {
   "phase": "implementation",
   "implementationAuthorized": true,
-  "authorizedFeatures": ["F01"],
+  "authorizedFeatures": ["F01", "F02"],
   "publicationAuthorized": false,
   "rules": [
     "R01",
@@ -58,7 +58,7 @@
       "dependsOn": [
         "F01"
       ],
-      "status": "specified",
+      "status": "awaiting_evaluation",
       "spec": "docs/features/F02/spec.md",
       "plan": "docs/features/F02/plan.md",
       "contract": "docs/features/F02/contract.md",

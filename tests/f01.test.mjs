@@ -183,6 +183,7 @@ test('AC01-02: migrations/seed repetíveis preservam IDs, senhas e contas existe
   const before = (await db.query('SELECT id,email,password_hash,role FROM users WHERE email=ANY($1) ORDER BY email', [emails])).rows;
   assert.equal(before.length, 3);
   const count = Number((await db.query('SELECT count(*) FROM users')).rows[0].count);
+  const migrationsBefore = (await db.query('SELECT * FROM schema_migrations ORDER BY version')).rows;
   const changed = await hashPassword('Senha-alterada-local-2026!');
   const account = before.find(a => a.email === 'participante@example.test');
   try {
@@ -192,7 +193,7 @@ test('AC01-02: migrations/seed repetíveis preservam IDs, senhas e contas existe
     const afterSeed = (await db.query('SELECT id,email,password_hash,role FROM users WHERE email=ANY($1) ORDER BY email', [emails])).rows;
     assert.deepEqual(afterSeed, before.map(a => a.id === account.id ? { ...a, password_hash: changed } : a));
     assert.equal(Number((await db.query('SELECT count(*) FROM users')).rows[0].count), count);
-    assert.equal(Number((await db.query('SELECT count(*) FROM schema_migrations')).rows[0].count), 1);
+    assert.deepEqual((await db.query('SELECT * FROM schema_migrations ORDER BY version')).rows, migrationsBefore);
     const browser = new Browser();
     assert.equal((await browser.login(account.email, 'Senha-alterada-local-2026!')).status, 303);
   } finally { await db.query('UPDATE users SET password_hash=$1 WHERE id=$2', [account.password_hash, account.id]); }

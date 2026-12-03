@@ -1,6 +1,6 @@
 # Desafio 8 — Catraca
 
-**W1/F01 implementada e aprovada por avaliador independente: identidade e acesso. F02–F07 ainda pendentes; o produto completo não está pronto para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa. Veredito independente e status em [project-state.json](project-state.json).
+**F01 aprovada; W2/F02 implementada: eventos e vitrine, aguardando avaliação independente. F03–F07 ainda pendentes; o produto completo não está pronto para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa. Veredito independente e status em [project-state.json](project-state.json).
 
 Enunciado: [Catraca: do brief ao produto em modo agente — Full Cycle](https://plataforma.fullcycle.com.br/courses/a091b0fe-a5c6-4287-a3d3-1ec61defcfd3/420/224/266/conteudos?projeto=70&fase=311). Projeto começa do zero, sem repositório-base.
 
@@ -16,17 +16,18 @@ bash scripts/gates.sh --implemented
 bash scripts/down.sh
 ```
 
-O comando de subida inicia banco/web, aplica migrations e seed idempotentes antes de aceitar HTTP. A F01 oferece cadastro, login, logout e controle de acesso. **Não há eventos, vitrine, ingressos, vendas ou worker ainda**. O volume do banco é preservado no down. Nenhum serviço dos demais desafios é alterado.
+O comando de subida inicia banco/web, aplica migrations e seed idempotentes antes de aceitar HTTP. A F01 oferece identidade/acesso; a F02 permite criar, editar e publicar eventos e consultar a vitrine pública. **Não há ingressos, vendas, cancelamento, check-in, painel ou worker ainda**. O volume do banco é preservado no down. Nenhum serviço dos demais desafios é alterado.
 
-`bash scripts/gates.sh --implemented` valida documentos e roda a aceitação da F01. `bash scripts/acceptance.sh F01` executa somente os 11 testes HTTP/SQL e a prova adicional de reinício, em stack descartável sem portas publicadas e com banco separado em memória. O teste não modifica contas do ambiente local. O container/banco de teste é encerrado ao sair.
+`bash scripts/gates.sh --implemented` valida documentos e roda a aceitação conjunta. `bash scripts/acceptance.sh all` executa 11 testes da F01, a prova de reinício e 10 testes da F02, em stack descartável sem portas publicadas e com banco separado em memória. Também é possível selecionar apenas `F01` ou `F02`. Os testes não modificam contas/eventos do ambiente local. O container/banco de teste é encerrado ao sair.
 
-`bash scripts/gates.sh` executa as verificações atuais e retorna exit 2 intencionalmente: F02–F07, fluxo final e PRs ainda faltam. `--planning` valida somente documentos e sintaxe. Nenhum desses resultados declara o desafio inteiro aprovado.
+`bash scripts/gates.sh` executa as verificações atuais e retorna exit 2 intencionalmente: F03–F07, fluxo final e PRs ainda faltam. `--planning` valida somente documentos e sintaxe. Nenhum desses resultados declara o desafio inteiro aprovado.
 
 ## Endereços
 
-- Produto local: `http://localhost:3188` — entrada para autenticação. Cadastro em `/register`, login em `/login`, conta em `/account` e área protegida em `/organizer`.
-- `/health`: saúde HTTP + consulta ao PostgreSQL, com `phase: F01` e `productReady: false`.
-- Futuro `$API`: mesma origem. API de parceiros e operações de eventos continuam 404 `not_implemented` para usuários autorizados; a guarda de `/organizer` rejeita visitante (401) e participante (403) antes de qualquer rota futura.
+- Produto local: `http://localhost:3188` — vitrine pública de eventos publicados. Cadastro em `/register`, login em `/login`, conta em `/account` e área protegida em `/organizer`.
+- Eventos próprios/criação em `/organizer/events`; gestão/edição em `/organizer/events/:id`; publicação por formulário nessa mesma página. Datas exibidas e digitadas em UTC; preço em reais, armazenado em centavos.
+- `/health`: saúde HTTP + consulta ao PostgreSQL, com `phase: F02` e `productReady: false`.
+- Futuro `$API`: mesma origem. API de parceiros e compras continuam 404 `not_implemented`; guarda de `/organizer` rejeita visitante (401) e participante (403). Outro organizador recebe 404 genérico para evento alheio.
 - Banco apenas na rede Docker, sem porta no host. Opcional: `CATRACA_PORT` em `.env` altera a porta local; `.env.example` documenta valores públicos de demonstração. `.env` permanece ignorado.
 
 ## Credenciais
@@ -53,7 +54,7 @@ Chave de parceiro futura: `catraca-partner-local-only` em `X-Api-Key`. Somente F
 | Feature | Spec | Plano | Contrato | Avaliação |
 |---|---|---|---|---|
 | F01 Identidade | [Spec](docs/features/F01/spec.md) | [Plano](docs/features/F01/plan.md) | [Contrato](docs/features/F01/contract.md) | [Aprovada — 3/3 itens](docs/features/F01/reports/20261202T222107-5368403.md) |
-| F02 Eventos | [Spec](docs/features/F02/spec.md) | [Plano](docs/features/F02/plan.md) | [Contrato](docs/features/F02/contract.md) | Pendente |
+| F02 Eventos | [Spec](docs/features/F02/spec.md) | [Plano](docs/features/F02/plan.md) | [Contrato](docs/features/F02/contract.md) | Aguardando avaliação independente |
 | F03 Compra/pagamento | [Spec](docs/features/F03/spec.md) | [Plano](docs/features/F03/plan.md) | [Contrato](docs/features/F03/contract.md) | Pendente |
 | F04 API de parceiros | [Spec](docs/features/F04/spec.md) | [Plano](docs/features/F04/plan.md) | [Contrato](docs/features/F04/contract.md) | Pendente |
 | F05 Check-in | [Spec](docs/features/F05/spec.md) | [Plano](docs/features/F05/plan.md) | [Contrato](docs/features/F05/contract.md) | Pendente |
@@ -72,4 +73,6 @@ F01: senhas scrypt com salt, e-mail normalizado/único, cadastro público restri
 
 Avaliação independente do código `5368403802178d04b8cc44718a6df30670d00a1b`: 11 testes e prova de reinício aprovados em worktree limpo, mais cadastro/login/logout pela UI e verificação HTTP/SQL independente. Os três itens AC01-01/02/03 receberam PASS. Relatório identifica agente Codex/GPT-6, família declarada pelo ambiente; a variante exata não foi exposta. O relatório é preservado sem edição após seu commit.
 
-Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. O próximo passo, após aprovação independente da F01 e autorização do usuário, é W2/F02.
+F02: todo evento nasce rascunho e pertence à sessão do organizador; só publicado aparece na vitrine. Validações de campos e datas funcionam em criação e edição. Edição/publicação usam lock transacional da linha; o teste observa a espera real no PostgreSQL. A redução de lotação abaixo das vagas ocupadas **continua pendente de F03**, junto dos ingressos. O teste de estado cancelado usa fixture SQL explícita, sem implementar cancelamento.
+
+Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. O próximo passo, após aprovação independente da F02 e autorização do usuário, é W3/F03.

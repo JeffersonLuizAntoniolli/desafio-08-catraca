@@ -1,6 +1,6 @@
 # PRD — Catraca
 
-Estado: W0 preparada; W1/F01 implementada e aprovada por avaliador independente. F02–F07 não iniciadas. Estado detalhado em [project-state.json](../project-state.json).
+Estado: W1/F01 aprovada; W2/F02 implementada, aguardando avaliação independente. F03–F07 não iniciadas. Estado detalhado em [project-state.json](../project-state.json).
 Fonte: [enunciado Full Cycle](https://plataforma.fullcycle.com.br/courses/a091b0fe-a5c6-4287-a3d3-1ec61defcfd3/420/224/266/conteudos?projeto=70&fase=311), conferido em 02/12/2026 (America/Sao_Paulo).
 
 ## Objetivo e usuários
@@ -144,7 +144,7 @@ Cada CF é obrigatório e é verificado pelo cenário AC indicado no contrato co
 | CF17 | F06 → F07 | AC07-02 / [F07](features/F07/contract.md) | Cancelamento zera receita/ocupação/check-ins válidos e soma estornados. |
 
 ## Waves e ponto de parada
-[Plano de waves](waves.md): W0 preparação; W1 F01; W2 F02; W3 F03; W4 F04 + F05 em paralelo; W5 F06; W6 F07. O usuário autorizou W1/F01. Parar antes da F02; publicação segue não autorizada.
+[Plano de waves](waves.md): W0 preparação; W1 F01; W2 F02; W3 F03; W4 F04 + F05 em paralelo; W5 F06; W6 F07. O usuário autorizou W2/F02. Parar antes da F03; publicação segue não autorizada.
 
 ## Fora de escopo
 Deploy/hospedagem, pagamento real, IA no produto, e-mail/notificações, aplicativo mobile, refinamento visual, cadastro de organizador, múltiplos ingressos por compra, mapa de assentos, cancelamento/transferência pelo participante e atualização em tempo real. Reload é suficiente. Não adicionar Redis, microsserviços ou infraestrutura de observabilidade; logs de teste/evidências bastam. Fuso UTC internamente e apresentação documentada; testes usam datas com pelo menos um dia de folga.

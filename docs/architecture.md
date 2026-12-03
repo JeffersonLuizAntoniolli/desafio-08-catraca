@@ -1,6 +1,6 @@
 # Decisões técnicas — planejamento
 
-Identidade/acesso (F01) implementados; demais regras deste documento são planejamento. As decisões delimitam o mínimo necessário ao brief.
+Identidade/acesso (F01) e eventos/vitrine (F02) implementados; demais regras deste documento são planejamento. As decisões delimitam o mínimo necessário ao brief.
 
 ## Stack e ambiente
 
@@ -8,7 +8,7 @@ Node.js 24 LTS, Express 5, PostgreSQL 17 e Docker Compose. Interface HTML render
 
 PostgreSQL permite reserva transacional por evento. Express mantém UI e API no mesmo processo e reaproveita os serviços. Um worker Node separado será adicionado em F03 para o gateway simulado; jobs ficam no mesmo banco. Não há requisito para Redis, SPA, provedor de IA ou pagamento real.
 
-Base atual: `web` com F01, `/health` e `db`; migrations de users/sessions e seed idempotente. Eventos, ingressos e worker ainda ausentes. Bind público apenas em `127.0.0.1:3188`; banco sem porta publicada. `.env` opcional e ignorado; valores locais padrão permitem subir sem copiar arquivo. Docker aguarda banco saudável antes do web; o web aplica migrations/seed antes de escutar.
+Base atual: `web` com F01/F02, `/health` e `db`; migrations de users/sessions/events e seed idempotente de contas. Ingressos e worker ainda ausentes. Bind público apenas em `127.0.0.1:3188`; banco sem porta publicada. `.env` opcional e ignorado; valores locais padrão permitem subir sem copiar arquivo. Docker aguarda banco saudável antes do web; o web aplica migrations/seed antes de escutar.
 
 ## Organização prevista
 
@@ -18,7 +18,7 @@ Base atual: `web` com F01, `/health` e `db`; migrations de users/sessions e seed
 - `src/worker/`: execução persistida do gateway simulado.
 - `tests/`: testes automatizados de domínio, HTTP, concorrência e fluxo de UI.
 
-Os caminhos de identidade, HTTP e DB foram criados em F01; worker e domínio de eventos/ingressos continuam planejados. Evitar interfaces vazias e camadas adicionais sem necessidade.
+Os caminhos de identidade, HTTP e DB foram criados em F01; serviço/rotas de eventos em F02. Worker e domínio de ingressos continuam planejados. Evitar interfaces vazias e camadas adicionais sem necessidade.
 
 ## Modelo compartilhado previsto
 
