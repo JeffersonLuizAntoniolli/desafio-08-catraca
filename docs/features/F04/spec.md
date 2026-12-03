@@ -1,6 +1,6 @@
 # F04 — API de parceiros: especificação
 
-Status: implementado localmente; aguardando avaliação independente. [PRD](../../PRD.md) · [Plano](plan.md) · [Contrato](contract.md).
+Status: implementado e [aprovado por avaliação independente](reports/20261203T135413-0300-d90bbcb.md). [PRD](../../PRD.md) · [Plano](plan.md) · [Contrato](contract.md).
 
 ## Interfaces e dependências
 Consome: F02, F03.

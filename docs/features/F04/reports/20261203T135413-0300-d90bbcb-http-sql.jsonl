@@ -1,0 +1,129 @@
+{"label":"HTTP","method":"GET","path":"/events","status":200,"body":[],"ms":4}
+{"label":"HTTP","method":"GET","path":"/events","status":200,"body":[{"id":"b5f971fd-8ad0-42cd-b2cc-dc4252abdbf6","name":"Independente rascunho","startsAt":"2026-12-13T16:52:00.000Z","priceCents":3751,"availableSeats":1}],"ms":2}
+{"label":"HTTP HTML público","status":200,"name":"Independente rascunho","excerpt":"Independente rascunho 13/12/2026, 16:52 UTC · Avaliação independente Preço: R$ 37,51 · Lotação: 1 · Vagas disponíveis: 1"}
+{"label":"HTTP","method":"POST","path":"/events/b5f971fd-8ad0-42cd-b2cc-dc4252abdbf6/purchases","status":202,"body":{"ticketId":"75e3f707-3d2e-4dd8-9564-b5cedd64a920","code":"c9d70529-4375-4ae7-bc07-2d262c5a94a3","status":"pending"},"ms":5}
+{"label":"HTTP HTML público","status":200,"name":"Independente rascunho","excerpt":"Independente rascunho 13/12/2026, 16:52 UTC · Avaliação independente Preço: R$ 37,51 · Lotação: 1 · Vagas disponíveis: 0 Ingressos esgotados"}
+{"label":"HTTP","method":"GET","path":"/tickets/75e3f707-3d2e-4dd8-9564-b5cedd64a920","status":200,"body":{"ticketId":"75e3f707-3d2e-4dd8-9564-b5cedd64a920","code":"c9d70529-4375-4ae7-bc07-2d262c5a94a3","eventId":"b5f971fd-8ad0-42cd-b2cc-dc4252abdbf6","status":"declined","checkedIn":false},"ms":2}
+{"label":"Recusa e liberação","ms":3125}
+{"label":"HTTP HTML público","status":200,"name":"Independente rascunho","excerpt":"Independente rascunho 13/12/2026, 16:52 UTC · Avaliação independente Preço: R$ 37,51 · Lotação: 1 · Vagas disponíveis: 1"}
+{"label":"HTTP","method":"POST","path":"/events/5ceed0b3-608f-4a27-800c-c2f0ce081c59/purchases","status":202,"body":{"ticketId":"b960e160-5d23-427a-8f29-01a3215f188d","code":"a81b332e-abbf-47c3-9464-c7e69786c53a","status":"pending"},"ms":4}
+{"label":"HTTP","method":"GET","path":"/tickets/b960e160-5d23-427a-8f29-01a3215f188d","status":200,"body":{"ticketId":"b960e160-5d23-427a-8f29-01a3215f188d","code":"a81b332e-abbf-47c3-9464-c7e69786c53a","eventId":"5ceed0b3-608f-4a27-800c-c2f0ce081c59","status":"pending","checkedIn":false},"ms":2}
+{"label":"SQL vínculo e snapshot","row":{"id":"b960e160-5d23-427a-8f29-01a3215f188d","participant_id":null,"channel":"partner","price_cents":3751,"buyer_email":"participante@example.test"}}
+{"label":"HTTP participante sem vínculo","listStatus":200,"codeVisible":false,"directStatus":404,"body":"Ingresso não encontrado"}
+{"label":"HTTP compra UI","status":303,"location":"/my-tickets/71255cf4-0cf8-41ef-9406-cc749b51d2d4"}
+{"label":"HTTP","method":"GET","path":"/tickets/71255cf4-0cf8-41ef-9406-cc749b51d2d4","status":200,"body":{"ticketId":"71255cf4-0cf8-41ef-9406-cc749b51d2d4","code":"c452497d-f793-48ae-a7c7-c1c2e136b199","eventId":"5ceed0b3-608f-4a27-800c-c2f0ce081c59","status":"pending","checkedIn":false},"ms":1}
+{"label":"HTTP HTML público","status":200,"name":"Independente canais","excerpt":"Independente canais 13/12/2026, 16:52 UTC · Avaliação independente Preço: R$ 37,51 · Lotação: 5 · Vagas disponíveis: 3"}
+{"label":"HTTP","method":"GET","path":"/tickets/b960e160-5d23-427a-8f29-01a3215f188d","status":200,"body":{"ticketId":"b960e160-5d23-427a-8f29-01a3215f188d","code":"a81b332e-abbf-47c3-9464-c7e69786c53a","eventId":"5ceed0b3-608f-4a27-800c-c2f0ce081c59","status":"confirmed","checkedIn":true},"ms":1}
+{"label":"HTTP","method":"GET","path":"/tickets/71255cf4-0cf8-41ef-9406-cc749b51d2d4","status":200,"body":{"ticketId":"71255cf4-0cf8-41ef-9406-cc749b51d2d4","code":"c452497d-f793-48ae-a7c7-c1c2e136b199","eventId":"5ceed0b3-608f-4a27-800c-c2f0ce081c59","status":"confirmed","checkedIn":true},"ms":1}
+{"label":"FIXTURE F05","description":"checked_in_at atribuído por SQL em ambos os canais; não é prova da operação check-in"}
+{"label":"HTTP","method":"GET","path":"/tickets/b960e160-5d23-427a-8f29-01a3215f188d","status":200,"body":{"ticketId":"b960e160-5d23-427a-8f29-01a3215f188d","code":"a81b332e-abbf-47c3-9464-c7e69786c53a","eventId":"5ceed0b3-608f-4a27-800c-c2f0ce081c59","status":"declined","checkedIn":false},"ms":1}
+{"label":"HTTP","method":"GET","path":"/tickets/b960e160-5d23-427a-8f29-01a3215f188d","status":200,"body":{"ticketId":"b960e160-5d23-427a-8f29-01a3215f188d","code":"a81b332e-abbf-47c3-9464-c7e69786c53a","eventId":"5ceed0b3-608f-4a27-800c-c2f0ce081c59","status":"cancelled","checkedIn":false},"ms":1}
+{"label":"HTTP","method":"GET","path":"/tickets/b960e160-5d23-427a-8f29-01a3215f188d","status":200,"body":{"ticketId":"b960e160-5d23-427a-8f29-01a3215f188d","code":"a81b332e-abbf-47c3-9464-c7e69786c53a","eventId":"5ceed0b3-608f-4a27-800c-c2f0ce081c59","status":"refunded","checkedIn":false},"ms":1}
+{"label":"SQL privacidade","fullCardStored":false}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":202,"body":{"ticketId":"a8f7be36-0a02-4a55-a8c9-329c71cff138","code":"3161519d-e2ce-4c9a-a689-244f26e880bc","status":"pending"},"ms":3}
+{"label":"HTTP","method":"GET","path":"/events","status":401,"body":{"error":"unauthorized"},"ms":1}
+{"label":"HTTP","method":"GET","path":"/tickets/absent","status":401,"body":{"error":"unauthorized"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":401,"body":{"error":"unauthorized"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":401,"body":{"error":"unauthorized"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":401,"body":{"error":"unauthorized"},"ms":1}
+{"label":"HTTP","method":"GET","path":"/events","status":401,"body":{"error":"unauthorized"},"ms":1}
+{"label":"HTTP","method":"GET","path":"/tickets/absent","status":401,"body":{"error":"unauthorized"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":401,"body":{"error":"unauthorized"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":401,"body":{"error":"unauthorized"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":401,"body":{"error":"unauthorized"},"ms":1}
+{"label":"HTTP","method":"GET","path":"/events","status":401,"body":{"error":"unauthorized"},"ms":1}
+{"label":"HTTP","method":"GET","path":"/tickets/absent","status":401,"body":{"error":"unauthorized"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":401,"body":{"error":"unauthorized"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":401,"body":{"error":"unauthorized"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":401,"body":{"error":"unauthorized"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":422,"body":{"error":"invalid_request"},"ms":2}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":422,"body":{"error":"invalid_request"},"ms":2}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/047c8a6b-cdaa-4298-855b-992978b28889/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/047c8a6b-cdaa-4298-855b-992978b28889/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/047c8a6b-cdaa-4298-855b-992978b28889/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/047c8a6b-cdaa-4298-855b-992978b28889/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/047c8a6b-cdaa-4298-855b-992978b28889/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/047c8a6b-cdaa-4298-855b-992978b28889/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/047c8a6b-cdaa-4298-855b-992978b28889/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/047c8a6b-cdaa-4298-855b-992978b28889/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/047c8a6b-cdaa-4298-855b-992978b28889/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/047c8a6b-cdaa-4298-855b-992978b28889/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/047c8a6b-cdaa-4298-855b-992978b28889/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/047c8a6b-cdaa-4298-855b-992978b28889/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/047c8a6b-cdaa-4298-855b-992978b28889/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/047c8a6b-cdaa-4298-855b-992978b28889/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/047c8a6b-cdaa-4298-855b-992978b28889/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":422,"body":{"error":"invalid_request"},"ms":2}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":422,"body":{"error":"invalid_request"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/absent/purchases","status":404,"body":{"error":"event_not_available"},"ms":1}
+{"label":"HTTP","method":"POST","path":"/events/cf8287dd-b5f1-4215-8677-d54d1f3967dd/purchases","status":404,"body":{"error":"event_not_available"},"ms":3}
+{"label":"HTTP","method":"POST","path":"/events/421e4db3-7485-4594-849b-4234b684150e/purchases","status":404,"body":{"error":"event_not_available"},"ms":3}
+{"label":"HTTP","method":"POST","path":"/events/1cf37773-e42e-49eb-a3b8-cb2d41006f2c/purchases","status":404,"body":{"error":"event_not_available"},"ms":3}
+{"label":"HTTP","method":"POST","path":"/events/a5084eb3-80b8-4377-bfb3-dc3bc3bddecb/purchases","status":409,"body":{"error":"sold_out"},"ms":2}
+{"label":"HTTP","method":"GET","path":"/tickets/absent","status":404,"body":{"error":"ticket_not_found"},"ms":1}
+{"label":"HTTP","method":"GET","path":"/tickets/58d5eb61-4df4-469e-b0f5-7df6ee0a5a8c","status":404,"body":{"error":"ticket_not_found"},"ms":1}
+{"label":"SQL erros sem efeitos","before":{"tickets":4,"jobs":4},"after":{"tickets":4,"jobs":4}}
+{"label":"HTTP carga respostas","round":1,"responses":[{"status":202,"body":{"ticketId":"49643cfe-424f-442b-8c23-c58588ad93b1","code":"6eeb9cb0-890e-4a3b-8e2e-17fda4d36d18","status":"pending"}},{"status":202,"body":{"ticketId":"4ba8e3a4-fe26-469e-bf9f-5a469abff8f5","code":"84a83421-5d9d-4020-b643-129a6707673e","status":"pending"}},{"status":409,"body":{"error":"sold_out"}},{"status":202,"body":{"ticketId":"b3baadf0-32f1-4871-8018-d829696315ba","code":"c23d5f47-ced9-4834-8b88-7f4f011ae26a","status":"pending"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":202,"body":{"ticketId":"af128d58-1aa0-45fb-8ce8-b45172a9cdd4","code":"5e890fc4-0e53-4a70-9a71-749c19a0cd06","status":"pending"}},{"status":202,"body":{"ticketId":"9cf327f0-33a8-4f0d-97f6-ccbee8c4c7d5","code":"514db3f5-179f-4f72-a834-e23724252480","status":"pending"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}}]}
+{"label":"CARGA PASS","round":1,"ms":3080,"accepted":5,"soldOut":25,"available":0,"sql":{"capacity":5,"total":5,"confirmed":5,"pending":0},"tickets":[{"status":200,"body":{"ticketId":"49643cfe-424f-442b-8c23-c58588ad93b1","code":"6eeb9cb0-890e-4a3b-8e2e-17fda4d36d18","eventId":"689bd66e-e8ac-4f76-980e-e39f15a6c334","status":"confirmed","checkedIn":false}},{"status":200,"body":{"ticketId":"4ba8e3a4-fe26-469e-bf9f-5a469abff8f5","code":"84a83421-5d9d-4020-b643-129a6707673e","eventId":"689bd66e-e8ac-4f76-980e-e39f15a6c334","status":"confirmed","checkedIn":false}},{"status":200,"body":{"ticketId":"b3baadf0-32f1-4871-8018-d829696315ba","code":"c23d5f47-ced9-4834-8b88-7f4f011ae26a","eventId":"689bd66e-e8ac-4f76-980e-e39f15a6c334","status":"confirmed","checkedIn":false}},{"status":200,"body":{"ticketId":"af128d58-1aa0-45fb-8ce8-b45172a9cdd4","code":"5e890fc4-0e53-4a70-9a71-749c19a0cd06","eventId":"689bd66e-e8ac-4f76-980e-e39f15a6c334","status":"confirmed","checkedIn":false}},{"status":200,"body":{"ticketId":"9cf327f0-33a8-4f0d-97f6-ccbee8c4c7d5","code":"514db3f5-179f-4f72-a834-e23724252480","eventId":"689bd66e-e8ac-4f76-980e-e39f15a6c334","status":"confirmed","checkedIn":false}}]}
+{"label":"HTTP carga respostas","round":2,"responses":[{"status":202,"body":{"ticketId":"c8178eff-975c-43f0-a062-916b75cb1500","code":"db261b1f-3109-47d7-ac09-00bf64eb488a","status":"pending"}},{"status":202,"body":{"ticketId":"9f95f86b-3b2d-4a87-b313-03c4ecb47153","code":"ebf1a20b-1eee-4ac6-b91a-a38183dcf162","status":"pending"}},{"status":202,"body":{"ticketId":"2ec723d7-dc07-4048-bbf4-c654838789f5","code":"8df976ac-3688-42de-875b-c971e037ee7c","status":"pending"}},{"status":202,"body":{"ticketId":"93e20e97-2c77-4c20-92a3-4ef9e75c94a1","code":"d5600473-6778-415b-8eee-e1d6065ebc43","status":"pending"}},{"status":202,"body":{"ticketId":"1a4b544c-f18b-4590-8193-3beb20e4ddb9","code":"2ec729c6-f399-432b-8314-735789f4b09b","status":"pending"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}},{"status":409,"body":{"error":"sold_out"}}]}
+{"label":"CARGA PASS","round":2,"ms":3120,"accepted":5,"soldOut":25,"available":0,"sql":{"capacity":5,"total":5,"confirmed":5,"pending":0},"tickets":[{"status":200,"body":{"ticketId":"c8178eff-975c-43f0-a062-916b75cb1500","code":"db261b1f-3109-47d7-ac09-00bf64eb488a","eventId":"ff9c7019-cd69-4aba-bb3d-ec365d93de85","status":"confirmed","checkedIn":false}},{"status":200,"body":{"ticketId":"9f95f86b-3b2d-4a87-b313-03c4ecb47153","code":"ebf1a20b-1eee-4ac6-b91a-a38183dcf162","eventId":"ff9c7019-cd69-4aba-bb3d-ec365d93de85","status":"confirmed","checkedIn":false}},{"status":200,"body":{"ticketId":"2ec723d7-dc07-4048-bbf4-c654838789f5","code":"8df976ac-3688-42de-875b-c971e037ee7c","eventId":"ff9c7019-cd69-4aba-bb3d-ec365d93de85","status":"confirmed","checkedIn":false}},{"status":200,"body":{"ticketId":"93e20e97-2c77-4c20-92a3-4ef9e75c94a1","code":"d5600473-6778-415b-8eee-e1d6065ebc43","eventId":"ff9c7019-cd69-4aba-bb3d-ec365d93de85","status":"confirmed","checkedIn":false}},{"status":200,"body":{"ticketId":"1a4b544c-f18b-4590-8193-3beb20e4ddb9","code":"2ec729c6-f399-432b-8314-735789f4b09b","eventId":"ff9c7019-cd69-4aba-bb3d-ec365d93de85","status":"confirmed","checkedIn":false}}]}
+{"label":"HTTP","method":"POST","path":"/events/e656c67f-fa62-4948-a07d-c163a33269cf/purchases","status":202,"body":{"ticketId":"5096c8c0-a41c-4efb-b59f-246d26e79626","code":"780f523e-583c-4dce-8fa2-c638ee1d4d5a","status":"pending"},"ms":2}
+{"label":"HTTP HTML público","status":200,"name":"Independente concorrência mista","excerpt":"Independente concorrência mista 13/12/2026, 16:52 UTC · Avaliação independente Preço: R$ 37,51 · Lotação: 5 · Vagas disponíveis: 0 Ingressos esgotados"}
+{"label":"CF05 SQL concorrência mista","channels":[{"channel":"partner","total":3},{"channel":"web","total":2}],"newAccepted":3,"soldOut":27}
+{"label":"FINAL PASS","requests":656}
