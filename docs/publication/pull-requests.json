@@ -1,0 +1,42 @@
+[
+  {
+    "number": 1,
+    "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/1",
+    "head": "feature/f04",
+    "headCommit": "baa28b97049ef9a24e107497b2c31af07d1794d4",
+    "base": "main",
+    "merged": true,
+    "mergeCommit": "e3795915d8fb1395433c2f0ee3a5d63baad47e8c",
+    "mergedAt": "2026-12-03T17:55:03Z"
+  },
+  {
+    "number": 2,
+    "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/2",
+    "head": "feature/f05",
+    "headCommit": "27785a436d51139fade2d37dcd24bd60587308d0",
+    "base": "main",
+    "merged": true,
+    "mergeCommit": "af787e0f7be74570e9c616f554539b9fe059edb9",
+    "mergedAt": "2026-12-03T17:51:42Z"
+  },
+  {
+    "number": 3,
+    "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/3",
+    "head": "feature/f06",
+    "headCommit": "bcdbc595261001f0ab6bbd96bc4118309516cf02",
+    "base": "main",
+    "merged": true,
+    "mergeCommit": "cbe0be4b701eb725937e1756d8f42752b850b043",
+    "mergedAt": "2026-12-03T17:56:02Z"
+  },
+  {
+    "number": 4,
+    "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/4",
+    "head": "feature/f07",
+    "headCommit": "286e36b1e95f456f4753c10589d1707cc3e53105",
+    "base": "main",
+    "merged": true,
+    "mergeCommit": "46dd9bb21b7e01c25455b6bea70564d298a4128c",
+    "mergedAt": "2026-12-03T17:57:22Z"
+  }
+]
