@@ -1,11 +1,13 @@
 # F05 — contrato verificável
 
-Estado: contrato planejado; nenhum item foi executado/aprovado nesta etapa.
+Estado: implementação local disponível para avaliação independente. Os testes do implementador não constituem aprovação deste contrato.
 
 ## Pré-requisitos da avaliação futura
 Clone/worktree limpo no commit avaliado, Docker, Git e shell bash em Linux/macOS ou WSL. Após implementação, `bash scripts/up.sh` sobe produto, worker quando aplicável, migrations e seed. A/B/participante conforme README; navegador e HTTP para contratos públicos. Dependências: F01, F02, F03.
 
-Interface de teste a implementar: `bash scripts/acceptance.sh F05` (ainda não existe; não é comando disponível nesta fase). O avaliador também verifica os efeitos observáveis abaixo, sem aceitar somente a afirmação do implementador. Fixtures podem preparar estados ainda sem UI em waves anteriores, com essa limitação explícita no relatório; fluxo final exige integração real.
+Interface de teste: `bash scripts/acceptance.sh F05`, usando stack descartável `compose.test.yaml`, sem portas publicadas ou volume persistente. `bash scripts/acceptance.sh all` nesta branch cobre F01/F02/F03/F05; F04 pertence à outra branch paralela. O avaliador também verifica os efeitos observáveis abaixo, sem aceitar somente a afirmação do implementador. Fixtures podem preparar estados ainda sem UI em waves anteriores, com essa limitação explícita no relatório; fluxo final exige integração real.
+
+`tests/f05.test.mjs` compra pela UI e aguarda o worker real para confirmed/declined; pending usa final lento. A fixture SQL de evento cancelled e ingresso refunded serve somente para combinar erros e comprovar precedência R10, sem implementar F06. A concorrência usa 30 POSTs simultâneos do mesmo código: 1 Entrada liberada, 29 Ingresso já utilizado, status confirmed e timestamp estável na repetição. Os testes verificam o HTML da gestão e o banco; não substituem a inspeção visual do avaliador.
 
 ## Itens e mapeamento completo do PRD
 Cada linha é um item de contrato com o mesmo ID do critério PRD, sem critérios implícitos.

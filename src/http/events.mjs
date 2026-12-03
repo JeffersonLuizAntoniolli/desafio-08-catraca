@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { createEvent, getOwnedEvent, listOwnedEvents, listPublishedEvents, publishEvent, updateEvent } from '../services/events.mjs';
+import { checkInTicket } from '../services/check-in.mjs';
 import { page, csrfField, escape } from './html.mjs';
 
 const money = (cents) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(cents / 100);
@@ -44,17 +45,22 @@ export function eventsRouter(db, csrf) {
     return res.status(status).send(page(status === 404 ? 'Evento não encontrado' : 'Evento cancelado',
       '<p>Operação indisponível.</p>', req.session));
   }
-  async function management(req, res, status = 200, error = '') {
+  async function management(req, res, status = 200, error = '', checkInMessage = '') {
     const event = await getOwnedEvent(db, req.session.user_id, req.params.id);
     if (!event) return unavailable(req, res, 404);
     const path = `/organizer/events/${event.id}`;
     const editing = event.state === 'cancelled' ? '<p>Evento cancelado.</p>' :
       `<form method="post" action="${path}">${csrfField(req.session)}${fields(event)}<button type="submit">Salvar alterações</button></form>
        ${event.state === 'draft' ? `<form method="post" action="${path}/publish">${csrfField(req.session)}<button type="submit">Publicar evento</button></form>` : ''}`;
-    // A mesma URL acomodará check-in, cancelamento e painel nas respectivas features.
+    const checkIn = `<section aria-labelledby="check-in-title"><h2 id="check-in-title">Check-in</h2>
+      ${checkInMessage ? `<p role="status">${escape(checkInMessage)}</p>` : ''}
+      ${event.state === 'cancelled' ? '<p>Evento cancelado</p>' : `<form method="post" action="${path}/check-in">${csrfField(req.session)}
+        <label for="code">Código do ingresso</label><input id="code" name="code" autocomplete="off" required>
+        <button type="submit">Fazer check-in</button></form>`}</section>`;
+    // Cancelamento e painel serão integrados nesta mesma URL nas respectivas features.
     res.status(status).send(page('Gerenciar evento', `<p><a href="/organizer/events">Meus eventos</a></p>
       <h2>${escape(event.name)}</h2><p>Estado: ${stateLabel(event.state)}</p>
-      ${error ? `<p role="alert">${escape(error)}</p>` : ''}${editing}`, req.session));
+      ${error ? `<p role="alert">${escape(error)}</p>` : ''}${editing}${checkIn}`, req.session));
   }
   router.get('/', (req, res) => index(req, res));
   router.post('/', csrf, async (req, res) => {
@@ -74,6 +80,11 @@ export function eventsRouter(db, csrf) {
     const result = await publishEvent(db, req.session.user_id, req.params.id);
     if (result.status !== 303) return unavailable(req, res, result.status);
     res.redirect(303, `/organizer/events/${result.id}`);
+  });
+  router.post('/:id/check-in', csrf, async (req, res) => {
+    const result = await checkInTicket(db, req.session.user_id, req.params.id, req.body?.code);
+    if (result.status !== 200) return unavailable(req, res, result.status);
+    return management(req, res, 200, '', result.message);
   });
   return router;
 }

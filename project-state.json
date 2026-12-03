@@ -196,7 +196,7 @@
         "F02",
         "F03"
       ],
-      "status": "in_progress",
+      "status": "awaiting_evaluation",
       "spec": "docs/features/F05/spec.md",
       "plan": "docs/features/F05/plan.md",
       "contract": "docs/features/F05/contract.md",
