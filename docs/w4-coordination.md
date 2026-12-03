@@ -11,7 +11,14 @@ Base comum das duas branches: `08145fa720091b279159dcfee21bd9dcff0e6bfa` (W3/F03
 | F04 | `/root/implementar_f04_w4` | `feature/f04` | Pasta irmã `desafio-08-catraca-w4-f04` |
 | F05 | `/root/implementar_f05_w4` | `feature/f05` | Pasta irmã `desafio-08-catraca-w4-f05` |
 
-Os agentes começaram em paralelo antes de qualquer commit de implementação. Cada branch deve registrar progresso inicial real e implementação verificada, com datas originais. Os hashes e intervalos serão registrados após os commits; este documento não antecipa prova de sobreposição nem aprovação.
+Os agentes começaram em paralelo antes de qualquer commit de implementação. Cada branch registrou progresso inicial real e implementação verificada, com datas originais do Git. A avaliação independente permanece separada destes resultados do implementador.
+
+| Branch | Primeiro commit real | Horário local inicial | Commit de implementação | Horário local final |
+|---|---|---|---|---|
+| feature/f04 | `3cfc8548b175aff030c6702438ddc11335702307` | 03/12/2026 13:45:05−03:00 | `d90bbcbee0fb635d7693a7276f8ee7ba434a42b6` | 03/12/2026 13:48:58−03:00 |
+| feature/f05 | `c2d24dc982c7be447c8447e8f82afa9dea297b85` | 03/12/2026 13:44:21−03:00 | `04b92b5aad3e7d524ba740c398b731789c6a91c7` | 03/12/2026 13:47:02−03:00 |
+
+Sobreposição demonstrável: **13:45:05–13:47:02−03:00**, 1 minuto e 57 segundos. Primeiro F04 anterior ao último F05; primeiro F05 anterior ao último F04. Os primeiros commits contêm testes/contratos, não commits vazios. Nenhuma data foi ajustada. Reproduzir com `git log --format='%H %cI %s' 08145fa..feature/f04` e o mesmo comando para `feature/f05`. Esta evidência local ainda não substitui PRs reais mergeados.
 
 ## Responsabilidade por arquivos
 
