@@ -1,0 +1,4 @@
+commit=f02c0c8dec5ddc12881962e8696e3dec0cdf929d
+worktree_status=
+git=git version 2.56.0.windows.4
+captured=2026-12-03T14:15:04.6236409-03:00

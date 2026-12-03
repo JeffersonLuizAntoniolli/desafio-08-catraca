@@ -1,6 +1,6 @@
 # Waves e integração
 
-W0 preparada; W1/F01, W2/F02 e W3/F03 aprovadas por avaliação independente. F04–F07 seguem como plano, sem implementação autorizada. Publicação continua pendente de autorização.
+W0 preparada; F01–F06 aprovadas por avaliação independente. W4 implementada por agentes em paralelo, reunida em `integration/w4`; [coordenação e evidências](w4-coordination.md). W5/F06 concluída localmente em `feature/f06` sobre a integração W4, com [avaliação independente](features/F06/reports/20261203T141504-0300-f02c0c8.md) e regressão; F07 não iniciada. Main preservada na base W3; publicação e PRs continuam pendentes de autorização.
 
 | Wave | Trabalho | Pré-condição | Critério de saída |
 |---|---|---|---|

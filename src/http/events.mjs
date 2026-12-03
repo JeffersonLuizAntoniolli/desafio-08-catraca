@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { createEvent, getOwnedEvent, listOwnedEvents, listPublishedEvents, publishEvent, updateEvent } from '../services/events.mjs';
 import { checkInTicket } from '../services/check-in.mjs';
+import { cancelEvent } from '../services/cancellation.mjs';
 import { page, csrfField, escape } from './html.mjs';
 
 const money = (cents) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(cents / 100);
@@ -49,7 +50,7 @@ export function eventsRouter(db, csrf) {
     const event = await getOwnedEvent(db, req.session.user_id, req.params.id);
     if (!event) return unavailable(req, res, 404);
     const path = `/organizer/events/${event.id}`;
-    const editing = event.state === 'cancelled' ? '<p>Evento cancelado.</p>' :
+    const editing = event.state === 'cancelled' ? '<p>Evento cancelado.</p><p>Vagas disponíveis: 0</p>' :
       `<form method="post" action="${path}">${csrfField(req.session)}${fields(event)}<button type="submit">Salvar alterações</button></form>
        ${event.state === 'draft' ? `<form method="post" action="${path}/publish">${csrfField(req.session)}<button type="submit">Publicar evento</button></form>` : ''}`;
     const checkIn = `<section aria-labelledby="check-in-title"><h2 id="check-in-title">Check-in</h2>
@@ -57,10 +58,13 @@ export function eventsRouter(db, csrf) {
       ${event.state === 'cancelled' ? '<p>Evento cancelado</p>' : `<form method="post" action="${path}/check-in">${csrfField(req.session)}
         <label for="code">Código do ingresso</label><input id="code" name="code" autocomplete="off" required>
         <button type="submit">Fazer check-in</button></form>`}</section>`;
-    // Cancelamento e painel serão integrados nesta mesma URL nas respectivas features.
+    const cancellation = event.state === 'published' ? `<section aria-labelledby="cancel-title"><h2 id="cancel-title">Cancelamento</h2>
+      <p>Esta ação é irreversível. Ingressos confirmados serão estornados e pendentes serão cancelados.</p>
+      <form method="post" action="${path}/cancel">${csrfField(req.session)}<button type="submit">Cancelar evento</button></form></section>` : '';
+    // O painel F07 será integrado nesta mesma URL.
     res.status(status).send(page('Gerenciar evento', `<p><a href="/organizer/events">Meus eventos</a></p>
       <h2>${escape(event.name)}</h2><p>Estado: ${stateLabel(event.state)}</p>
-      ${error ? `<p role="alert">${escape(error)}</p>` : ''}${editing}${checkIn}`, req.session));
+      ${error ? `<p role="alert">${escape(error)}</p>` : ''}${editing}${checkIn}${cancellation}`, req.session));
   }
   router.get('/', (req, res) => index(req, res));
   router.post('/', csrf, async (req, res) => {
@@ -85,6 +89,12 @@ export function eventsRouter(db, csrf) {
     const result = await checkInTicket(db, req.session.user_id, req.params.id, req.body?.code);
     if (result.status !== 200) return unavailable(req, res, result.status);
     return management(req, res, 200, '', result.message);
+  });
+  router.post('/:id/cancel', csrf, async (req, res) => {
+    const result = await cancelEvent(db, req.session.user_id, req.params.id);
+    if (result.error === 'event_not_published') return management(req, res, 409, 'Somente eventos publicados podem ser cancelados.');
+    if (result.status !== 303) return unavailable(req, res, result.status);
+    res.redirect(303, `/organizer/events/${result.id}`);
   });
   return router;
 }

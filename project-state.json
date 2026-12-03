@@ -1,7 +1,7 @@
 {
   "phase": "implementation",
   "implementationAuthorized": true,
-  "authorizedFeatures": ["F01", "F02", "F03", "F04", "F05"],
+  "authorizedFeatures": ["F01", "F02", "F03", "F04", "F05", "F06"],
   "publicationAuthorized": false,
   "rules": [
     "R01",
@@ -235,11 +235,12 @@
         "F04",
         "F05"
       ],
-      "status": "specified",
+      "status": "completed",
       "spec": "docs/features/F06/spec.md",
       "plan": "docs/features/F06/plan.md",
       "contract": "docs/features/F06/contract.md",
-      "latestEvaluation": null,
+      "latestEvaluation": "docs/features/F06/reports/20261203T141504-0300-f02c0c8.md",
+      "evaluatedCommit": "f02c0c8dec5ddc12881962e8696e3dec0cdf929d",
       "criteria": [
         {
           "id": "AC06-01",
@@ -436,7 +437,35 @@
       "F05"
     ],
     "pullRequests": [],
-    "status": "planned"
+    "status": "locally_integrated_awaiting_prs",
+    "baseCommit": "08145fa720091b279159dcfee21bd9dcff0e6bfa",
+    "integrationBranch": "integration/w4",
+    "evidence": "docs/w4-coordination.md",
+    "integrationValidation": {
+      "result": "PASS",
+      "tests": 39,
+      "sourceCommit": "ef59766488c5dd94f77bce9f7208d43535298dcf",
+      "evidence": "docs/w4-evidence/gates.log",
+      "productGateExitCode": 2
+    },
+    "implementations": [
+      {
+        "feature": "F04",
+        "branch": "feature/f04",
+        "initialCommit": "3cfc8548b175aff030c6702438ddc11335702307",
+        "implementationCommit": "d90bbcbee0fb635d7693a7276f8ee7ba434a42b6",
+        "startedAt": "2026-12-03T13:45:05-03:00",
+        "finishedAt": "2026-12-03T13:48:58-03:00"
+      },
+      {
+        "feature": "F05",
+        "branch": "feature/f05",
+        "initialCommit": "c2d24dc982c7be447c8447e8f82afa9dea297b85",
+        "implementationCommit": "04b92b5aad3e7d524ba740c398b731789c6a91c7",
+        "startedAt": "2026-12-03T13:44:21-03:00",
+        "finishedAt": "2026-12-03T13:47:02-03:00"
+      }
+    ]
   },
   "infrastructure": {
     "status": "validated_infrastructure_only",

@@ -1,11 +1,11 @@
 # F06 — contrato verificável
 
-Estado: contrato planejado; nenhum item foi executado/aprovado nesta etapa.
+Estado: implementação disponível para validação local; aprovação independente registrada no estado somente após relatório PASS. Critérios abaixo preservados.
 
-## Pré-requisitos da avaliação futura
+## Pré-requisitos da avaliação
 Clone/worktree limpo no commit avaliado, Docker, Git e shell bash em Linux/macOS ou WSL. Após implementação, `bash scripts/up.sh` sobe produto, worker quando aplicável, migrations e seed. A/B/participante conforme README; navegador e HTTP para contratos públicos. Dependências: F02, F03, F04, F05.
 
-Interface de teste a implementar: `bash scripts/acceptance.sh F06` (ainda não existe; não é comando disponível nesta fase). O avaliador também verifica os efeitos observáveis abaixo, sem aceitar somente a afirmação do implementador. Fixtures podem preparar estados ainda sem UI em waves anteriores, com essa limitação explícita no relatório; fluxo final exige integração real.
+Interface de teste disponível: `bash scripts/acceptance.sh F06`; `all` inclui regressões e integração W4. O avaliador também verifica os efeitos observáveis abaixo, sem aceitar somente a afirmação do implementador. O teste principal realiza compras/pagamentos/cancelamento reais da simulação, sem fixture de estado e com observação após 10s do cancelamento e 45s da compra lenta. Fixtures de vencimento são usadas somente para controlar a ordem da disputa entre worker e cancelamento, separadamente da prova de tempo real.
 
 ## Itens e mapeamento completo do PRD
 Cada linha é um item de contrato com o mesmo ID do critério PRD, sem critérios implícitos.

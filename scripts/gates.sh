@@ -11,5 +11,5 @@ docker compose run --build --rm --no-deps web node scripts/check-planning.mjs
 if [[ "$mode" == --planning ]]; then exit 0; fi
 bash scripts/acceptance.sh all
 if [[ "$mode" == --implemented ]]; then exit 0; fi
-echo 'GATE DE ENTREGA BLOQUEADO: F04–F07, fluxo integrado e PRs obrigatórios ainda pendentes.' >&2
+echo 'GATE DE ENTREGA BLOQUEADO: F07, fluxo integrado final e PRs obrigatórios ainda pendentes.' >&2
 exit 2
