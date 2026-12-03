@@ -1,11 +1,11 @@
 # F04 — contrato verificável
 
-Estado: contrato planejado; nenhum item foi executado/aprovado nesta etapa.
+Estado: contrato implementado e exercitado pelo implementador; aprovação independente pendente. Resultados de implementação em [evidências](implementation-evidence.md).
 
 ## Pré-requisitos da avaliação futura
 Clone/worktree limpo no commit avaliado, Docker, Git e shell bash em Linux/macOS ou WSL. Após implementação, `bash scripts/up.sh` sobe produto, worker quando aplicável, migrations e seed. A/B/participante conforme README; navegador e HTTP para contratos públicos. Dependências: F02, F03.
 
-Interface de teste a implementar: `bash scripts/acceptance.sh F04` (ainda não existe; não é comando disponível nesta fase). O avaliador também verifica os efeitos observáveis abaixo, sem aceitar somente a afirmação do implementador. Fixtures podem preparar estados ainda sem UI em waves anteriores, com essa limitação explícita no relatório; fluxo final exige integração real.
+Interface de teste: `bash scripts/acceptance.sh F04`, disponível em stack descartável exclusiva `compose.test.yaml`, sem portas publicadas ou dados do produto. `bash scripts/acceptance.sh all` executa F01–F04 nesta branch, incluindo reinícios F01/F03. O avaliador também verifica os efeitos observáveis abaixo, sem aceitar somente a afirmação do implementador. Fixtures preparam evento cancelado, checked_in_at e status terminais; não comprovam operações F05/F06. A integração posterior deve exercitar essas operações reais.
 
 ## Itens e mapeamento completo do PRD
 Cada linha é um item de contrato com o mesmo ID do critério PRD, sem critérios implícitos.

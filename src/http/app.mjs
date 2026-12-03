@@ -5,6 +5,7 @@ import { authenticate, createSession, findSession, registerParticipant, validate
 import { page, authForm, escape } from './html.mjs';
 import { eventsRouter, publicEventsHandler } from './events.mjs';
 import { registerTicketRoutes } from './tickets.mjs';
+import { partnersRouter } from './partners.mjs';
 
 export function createApp(pool) {
   const app = express();
@@ -21,6 +22,7 @@ export function createApp(pool) {
     } catch { res.status(503).json({ status: 'unavailable', database: 'unavailable', productReady: false }); }
   });
   app.get('/style.css', (_req, res) => res.sendFile(fileURLToPath(new URL('./style.css', import.meta.url))));
+  app.use('/api/partner', partnersRouter(pool));
   app.use(express.urlencoded({ extended: false, limit: '16kb', parameterLimit: 20 }));
   app.use(express.json({ limit: '16kb' }));
   app.use(async (req, _res, next) => { req.session = await findSession(pool, req.headers.cookie); next(); });
