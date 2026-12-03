@@ -285,23 +285,21 @@
         "F05",
         "F06"
       ],
-      "status": "awaiting_evaluation",
+      "status": "completed",
       "spec": "docs/features/F07/spec.md",
       "plan": "docs/features/F07/plan.md",
       "contract": "docs/features/F07/contract.md",
-      "latestEvaluation": "docs/features/F07/reports/20261203T143900-0300-277fb23.md",
-      "evaluatedCommit": "277fb2360e3d9c4e41cb6bca04f74c0a8cab833b",
-      "evaluationResult": "BLOCKED",
+      "latestEvaluation": "docs/features/F07/reports/20261203T150602-0300-0f07aae.md",
+      "evaluatedCommit": "0f07aae0a0f3074dbd3791c2669ebad17cac0059",
+      "evaluationResult": "PASS",
       "localFunctionalValidation": {
         "result": "PASS",
         "tests": 46,
         "fullFlow": "PASS",
         "restart": "PASS",
-        "productGateExitCode": 2
+        "productGateExitCode": 0
       },
-      "deliveryBlockers": [
-        "Validação independente da main publicada após integração final"
-      ],
+      "deliveryBlockers": [],
       "criteria": [
         {
           "id": "AC07-01",
@@ -510,7 +508,16 @@
     "status": "validated_infrastructure_only",
     "evidence": "docs/environment-validation.md"
   },
-  "productGate": "pending_final_validation",
+  "productGate": "passed",
   "platformSubmissionAuthorized": false,
-  "repository": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca"
+  "repository": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca",
+  "finalValidation": {
+    "result": "PASS",
+    "evaluatedMainCommit": "0f07aae0a0f3074dbd3791c2669ebad17cac0059",
+    "tests": 46,
+    "evaluatorSteps": 18,
+    "gateExitCode": 0,
+    "report": "docs/features/F07/reports/20261203T150602-0300-0f07aae.md",
+    "platformSubmitted": false
+  }
 }

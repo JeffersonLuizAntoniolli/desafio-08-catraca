@@ -1,6 +1,6 @@
 # PRD — Catraca
 
-Estado: F01–F06 implementadas e aprovadas por avaliação independente; F07 com painel e fluxo local validados independentemente; AC07-04 em nova avaliação da main publicada; PRs W4 reais integrados. Estado detalhado em [project-state.json](../project-state.json).
+Estado: F01–F07 implementadas e aprovadas por avaliação independente; main publicada validada com 46 testes e 18 passos, incluindo AC07-04 e PRs W4 reais integrados. Estado detalhado em [project-state.json](../project-state.json).
 Fonte: [enunciado Full Cycle](https://plataforma.fullcycle.com.br/courses/a091b0fe-a5c6-4287-a3d3-1ec61defcfd3/420/224/266/conteudos?projeto=70&fase=311), conferido em 02/12/2026 (America/Sao_Paulo).
 
 ## Objetivo e usuários

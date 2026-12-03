@@ -1,0 +1,296 @@
+[
+  {
+    "number": 1,
+    "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/1",
+    "title": "F04: API de parceiros e reserva compartilhada",
+    "merged": true,
+    "merged_at": "2026-12-03T17:55:03Z",
+    "base": "main",
+    "head": "feature/f04",
+    "head_sha": "baa28b97049ef9a24e107497b2c31af07d1794d4",
+    "merge_commit_sha": "e3795915d8fb1395433c2f0ee3a5d63baad47e8c",
+    "commit_count": 4,
+    "commits": [
+      {
+        "sha": "3cfc8548b175aff030c6702438ddc11335702307",
+        "author_date": "2026-12-03T16:45:05Z",
+        "committer_date": "2026-12-03T16:45:05Z",
+        "message": "test(f04): define partner API acceptance and concurrency contracts",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/3cfc8548b175aff030c6702438ddc11335702307"
+      },
+      {
+        "sha": "d90bbcbee0fb635d7693a7276f8ee7ba434a42b6",
+        "author_date": "2026-12-03T16:48:58Z",
+        "committer_date": "2026-12-03T16:48:58Z",
+        "message": "feat(f04): implement partner API over shared event and purchase domain",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/d90bbcbee0fb635d7693a7276f8ee7ba434a42b6"
+      },
+      {
+        "sha": "43ca7f73c672eebcb776506cfb9d4960ff99d033",
+        "author_date": "2026-12-03T16:54:58Z",
+        "committer_date": "2026-12-03T16:54:58Z",
+        "message": "docs(F04): record independent partner API approval",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/43ca7f73c672eebcb776506cfb9d4960ff99d033"
+      },
+      {
+        "sha": "baa28b97049ef9a24e107497b2c31af07d1794d4",
+        "author_date": "2026-12-03T17:52:16Z",
+        "committer_date": "2026-12-03T17:52:16Z",
+        "message": "merge: reconcile F04 and F05 acceptance without dropping tests",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/baa28b97049ef9a24e107497b2c31af07d1794d4"
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/2",
+    "title": "F05: check-in atômico restrito ao organizador",
+    "merged": true,
+    "merged_at": "2026-12-03T17:51:42Z",
+    "base": "main",
+    "head": "feature/f05",
+    "head_sha": "27785a436d51139fade2d37dcd24bd60587308d0",
+    "merge_commit_sha": "af787e0f7be74570e9c616f554539b9fe059edb9",
+    "commit_count": 3,
+    "commits": [
+      {
+        "sha": "c2d24dc982c7be447c8447e8f82afa9dea297b85",
+        "author_date": "2026-12-03T16:44:21Z",
+        "committer_date": "2026-12-03T16:44:21Z",
+        "message": "test(F05): definir aceite HTTP de check-in e concorrência",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/c2d24dc982c7be447c8447e8f82afa9dea297b85"
+      },
+      {
+        "sha": "04b92b5aad3e7d524ba740c398b731789c6a91c7",
+        "author_date": "2026-12-03T16:47:02Z",
+        "committer_date": "2026-12-03T16:47:02Z",
+        "message": "feat(F05): implementar check-in atômico na gestão do evento",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/04b92b5aad3e7d524ba740c398b731789c6a91c7"
+      },
+      {
+        "sha": "27785a436d51139fade2d37dcd24bd60587308d0",
+        "author_date": "2026-12-03T16:52:22Z",
+        "committer_date": "2026-12-03T16:52:22Z",
+        "message": "docs(F05): record independent check-in approval",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/27785a436d51139fade2d37dcd24bd60587308d0"
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/3",
+    "title": "F06: cancelamento integrado e estados terminais",
+    "merged": true,
+    "merged_at": "2026-12-03T17:56:02Z",
+    "base": "main",
+    "head": "feature/f06",
+    "head_sha": "bcdbc595261001f0ab6bbd96bc4118309516cf02",
+    "merge_commit_sha": "cbe0be4b701eb725937e1756d8f42752b850b043",
+    "commit_count": 10,
+    "commits": [
+      {
+        "sha": "92fa1400ab764255a40380311a9e80ef197d7ca6",
+        "author_date": "2026-12-03T16:44:19Z",
+        "committer_date": "2026-12-03T16:44:19Z",
+        "message": "docs(W4): record parallel scope and file ownership",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/92fa1400ab764255a40380311a9e80ef197d7ca6"
+      },
+      {
+        "sha": "c07bf9db67e6c7594192cfed06e98c4c53f2fb8a",
+        "author_date": "2026-12-03T16:45:35Z",
+        "committer_date": "2026-12-03T16:45:35Z",
+        "message": "test(W4): define API and check-in integration acceptance",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/c07bf9db67e6c7594192cfed06e98c4c53f2fb8a"
+      },
+      {
+        "sha": "afd85d8e8cc347fc40f9cdf1fb68c3d4f95d24b8",
+        "author_date": "2026-12-03T16:49:55Z",
+        "committer_date": "2026-12-03T16:49:55Z",
+        "message": "docs(W4): record real overlap of feature commits",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/afd85d8e8cc347fc40f9cdf1fb68c3d4f95d24b8"
+      },
+      {
+        "sha": "e7fd3a20074421b1d6e2f578e39f9abaae87ccec",
+        "author_date": "2026-12-03T16:52:23Z",
+        "committer_date": "2026-12-03T16:52:23Z",
+        "message": "merge(W4): integrate approved check-in locally",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/e7fd3a20074421b1d6e2f578e39f9abaae87ccec"
+      },
+      {
+        "sha": "cbcd55e95380afca1eb1dfa679d83e23257631ef",
+        "author_date": "2026-12-03T16:55:21Z",
+        "committer_date": "2026-12-03T16:55:21Z",
+        "message": "merge(W4): integrate approved partner API locally\n\n# Conflicts:\n#\tscripts/acceptance.sh",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/cbcd55e95380afca1eb1dfa679d83e23257631ef"
+      },
+      {
+        "sha": "ef59766488c5dd94f77bce9f7208d43535298dcf",
+        "author_date": "2026-12-03T16:57:23Z",
+        "committer_date": "2026-12-03T16:57:23Z",
+        "message": "chore(W4): finalize local integration and remaining delivery gates",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/ef59766488c5dd94f77bce9f7208d43535298dcf"
+      },
+      {
+        "sha": "24ced0b9f6e264de48983865cbfd988d3a9b4380",
+        "author_date": "2026-12-03T17:00:01Z",
+        "committer_date": "2026-12-03T17:00:01Z",
+        "message": "docs(W4): record integrated acceptance and preserve delivery boundary",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/24ced0b9f6e264de48983865cbfd988d3a9b4380"
+      },
+      {
+        "sha": "f02c0c8dec5ddc12881962e8696e3dec0cdf929d",
+        "author_date": "2026-12-03T17:11:02Z",
+        "committer_date": "2026-12-03T17:11:02Z",
+        "message": "feat(F06): cancel events and settle tickets and payment jobs atomically",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/f02c0c8dec5ddc12881962e8696e3dec0cdf929d"
+      },
+      {
+        "sha": "34c5415b0b56990386b89e2841289b598abff12a",
+        "author_date": "2026-12-03T17:17:59Z",
+        "committer_date": "2026-12-03T17:17:59Z",
+        "message": "docs(F06): record independent approval and close local cancellation stage",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/34c5415b0b56990386b89e2841289b598abff12a"
+      },
+      {
+        "sha": "bcdbc595261001f0ab6bbd96bc4118309516cf02",
+        "author_date": "2026-12-03T17:55:33Z",
+        "committer_date": "2026-12-03T17:55:33Z",
+        "message": "merge: connect approved F06 to published W4 PR history",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/bcdbc595261001f0ab6bbd96bc4118309516cf02"
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/4",
+    "title": "F07: painel do evento e fluxo integrado de validação",
+    "merged": true,
+    "merged_at": "2026-12-03T17:57:22Z",
+    "base": "main",
+    "head": "feature/f07",
+    "head_sha": "286e36b1e95f456f4753c10589d1707cc3e53105",
+    "merge_commit_sha": "46dd9bb21b7e01c25455b6bea70564d298a4128c",
+    "commit_count": 13,
+    "commits": [
+      {
+        "sha": "92fa1400ab764255a40380311a9e80ef197d7ca6",
+        "author_date": "2026-12-03T16:44:19Z",
+        "committer_date": "2026-12-03T16:44:19Z",
+        "message": "docs(W4): record parallel scope and file ownership",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/92fa1400ab764255a40380311a9e80ef197d7ca6"
+      },
+      {
+        "sha": "c07bf9db67e6c7594192cfed06e98c4c53f2fb8a",
+        "author_date": "2026-12-03T16:45:35Z",
+        "committer_date": "2026-12-03T16:45:35Z",
+        "message": "test(W4): define API and check-in integration acceptance",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/c07bf9db67e6c7594192cfed06e98c4c53f2fb8a"
+      },
+      {
+        "sha": "afd85d8e8cc347fc40f9cdf1fb68c3d4f95d24b8",
+        "author_date": "2026-12-03T16:49:55Z",
+        "committer_date": "2026-12-03T16:49:55Z",
+        "message": "docs(W4): record real overlap of feature commits",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/afd85d8e8cc347fc40f9cdf1fb68c3d4f95d24b8"
+      },
+      {
+        "sha": "e7fd3a20074421b1d6e2f578e39f9abaae87ccec",
+        "author_date": "2026-12-03T16:52:23Z",
+        "committer_date": "2026-12-03T16:52:23Z",
+        "message": "merge(W4): integrate approved check-in locally",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/e7fd3a20074421b1d6e2f578e39f9abaae87ccec"
+      },
+      {
+        "sha": "cbcd55e95380afca1eb1dfa679d83e23257631ef",
+        "author_date": "2026-12-03T16:55:21Z",
+        "committer_date": "2026-12-03T16:55:21Z",
+        "message": "merge(W4): integrate approved partner API locally\n\n# Conflicts:\n#\tscripts/acceptance.sh",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/cbcd55e95380afca1eb1dfa679d83e23257631ef"
+      },
+      {
+        "sha": "ef59766488c5dd94f77bce9f7208d43535298dcf",
+        "author_date": "2026-12-03T16:57:23Z",
+        "committer_date": "2026-12-03T16:57:23Z",
+        "message": "chore(W4): finalize local integration and remaining delivery gates",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/ef59766488c5dd94f77bce9f7208d43535298dcf"
+      },
+      {
+        "sha": "24ced0b9f6e264de48983865cbfd988d3a9b4380",
+        "author_date": "2026-12-03T17:00:01Z",
+        "committer_date": "2026-12-03T17:00:01Z",
+        "message": "docs(W4): record integrated acceptance and preserve delivery boundary",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/24ced0b9f6e264de48983865cbfd988d3a9b4380"
+      },
+      {
+        "sha": "f02c0c8dec5ddc12881962e8696e3dec0cdf929d",
+        "author_date": "2026-12-03T17:11:02Z",
+        "committer_date": "2026-12-03T17:11:02Z",
+        "message": "feat(F06): cancel events and settle tickets and payment jobs atomically",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/f02c0c8dec5ddc12881962e8696e3dec0cdf929d"
+      },
+      {
+        "sha": "34c5415b0b56990386b89e2841289b598abff12a",
+        "author_date": "2026-12-03T17:17:59Z",
+        "committer_date": "2026-12-03T17:17:59Z",
+        "message": "docs(F06): record independent approval and close local cancellation stage",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/34c5415b0b56990386b89e2841289b598abff12a"
+      },
+      {
+        "sha": "8225e278f702b7dadb1e9ceef5f7db2e88aad1ea",
+        "author_date": "2026-12-03T17:31:47Z",
+        "committer_date": "2026-12-03T17:31:47Z",
+        "message": "feat(f07): add owner dashboard and integrated local acceptance flow",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/8225e278f702b7dadb1e9ceef5f7db2e88aad1ea"
+      },
+      {
+        "sha": "277fb2360e3d9c4e41cb6bca04f74c0a8cab833b",
+        "author_date": "2026-12-03T17:36:54Z",
+        "committer_date": "2026-12-03T17:36:54Z",
+        "message": "test(f07): restore proof ownership after container copy",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/277fb2360e3d9c4e41cb6bca04f74c0a8cab833b"
+      },
+      {
+        "sha": "0a582d1349be17d3a6810e3ad530a2a7a34dc047",
+        "author_date": "2026-12-03T17:40:54Z",
+        "committer_date": "2026-12-03T17:40:54Z",
+        "message": "docs(f07): preserve independent review and restart test failure",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/0a582d1349be17d3a6810e3ad530a2a7a34dc047"
+      },
+      {
+        "sha": "286e36b1e95f456f4753c10589d1707cc3e53105",
+        "author_date": "2026-12-03T17:45:12Z",
+        "committer_date": "2026-12-03T17:45:12Z",
+        "message": "docs(f07): record independent functional validation and remaining delivery gate",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/286e36b1e95f456f4753c10589d1707cc3e53105"
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/5",
+    "title": "Entrega: conferir PRs reais e validar a main publicada",
+    "merged": true,
+    "merged_at": "2026-12-03T17:57:57Z",
+    "base": "main",
+    "head": "release/github",
+    "head_sha": "b78c2ea3618f6c6b9e3cef657140e0dbbb57ab53",
+    "merge_commit_sha": "0f07aae0a0f3074dbd3791c2669ebad17cac0059",
+    "commit_count": 2,
+    "commits": [
+      {
+        "sha": "7b783d915be6a2b801c21e4a8c648a932c695063",
+        "author_date": "2026-12-03T17:57:25Z",
+        "committer_date": "2026-12-03T17:57:25Z",
+        "message": "feat(delivery): verify published main and real parallel PR history",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/7b783d915be6a2b801c21e4a8c648a932c695063"
+      },
+      {
+        "sha": "b78c2ea3618f6c6b9e3cef657140e0dbbb57ab53",
+        "author_date": "2026-12-03T17:57:25Z",
+        "committer_date": "2026-12-03T17:57:25Z",
+        "message": "Merge remote-tracking branch 'origin/main' into release/github",
+        "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/commit/b78c2ea3618f6c6b9e3cef657140e0dbbb57ab53"
+      }
+    ]
+  }
+]

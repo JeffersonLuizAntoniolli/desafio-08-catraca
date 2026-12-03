@@ -1,6 +1,6 @@
 # Desafio 8 — Catraca
 
-**F01–F07 implementadas. PRs reais publicados e integrados; fechamento AC07-04 em validação independente na main publicada.** Publicação autorizada em 03/12/2026; envio à Full Cycle continua não autorizado. Veredito independente e status em [project-state.json](project-state.json).
+**F01–F07 implementadas e aprovadas. PRs reais publicados e integrados; avaliação independente da main: 46/46 testes, 18/18 passos e gate completo com exit 0.** Publicação autorizada em 03/12/2026; envio à Full Cycle continua não autorizado. Veredito independente e status em [project-state.json](project-state.json).
 
 Enunciado: [Catraca: do brief ao produto em modo agente — Full Cycle](https://plataforma.fullcycle.com.br/courses/a091b0fe-a5c6-4287-a3d3-1ec61defcfd3/420/224/266/conteudos?projeto=70&fase=311). Projeto começa do zero, sem repositório-base.
 
@@ -62,7 +62,7 @@ Chave pública de parceiro ativa no MVP local: `catraca-partner-local-only` em `
 | F04 API de parceiros | [Spec](docs/features/F04/spec.md) | [Plano](docs/features/F04/plan.md) | [Contrato](docs/features/F04/contract.md) | [Aprovada — 4 AC + CF04/CF05](docs/features/F04/reports/20261203T135413-0300-d90bbcb.md) |
 | F05 Check-in | [Spec](docs/features/F05/spec.md) | [Plano](docs/features/F05/plan.md) | [Contrato](docs/features/F05/contract.md) | [Aprovada — 3 AC + CF06/CF07/CF08](docs/features/F05/reports/20261203T135037-0300-04b92b5.md) |
 | F06 Cancelamento | [Spec](docs/features/F06/spec.md) | [Plano](docs/features/F06/plan.md) | [Contrato](docs/features/F06/contract.md) | [Aprovada — 3 AC + CF09/CF10/CF11/CF12](docs/features/F06/reports/20261203T141504-0300-f02c0c8.md) |
-| F07 Painel/integração | [Spec](docs/features/F07/spec.md) | [Plano](docs/features/F07/plan.md) | [Contrato](docs/features/F07/contract.md) | [Painel PASS; AC07-04 BLOCKED](docs/features/F07/reports/20261203T143900-0300-277fb23.md) |
+| F07 Painel/integração | [Spec](docs/features/F07/spec.md) | [Plano](docs/features/F07/plan.md) | [Contrato](docs/features/F07/contract.md) | [Aprovada — 4 AC + CF13–CF17, main e PRs](docs/features/F07/reports/20261203T150602-0300-0f07aae.md) |
 
 PRs da wave paralela, ambos mergeados: [F04 — API de parceiros #1](https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/1) e [F05 — Check-in #2](https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/2). Histórico original e sobreposição de 1min57s preservados; [coordenação W4](docs/w4-coordination.md). Integrações posteriores: [F06 — Cancelamento #3](https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/3) e [F07 — Painel #4](https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/4).
 
@@ -104,8 +104,8 @@ F06: cancelamento em uma transação, na ordem evento -> ingressos -> jobs. Jobs
 
 Avaliação independente F06 do commit `f02c0c8dec5ddc12881962e8696e3dec0cdf929d`: todos os AC/CF PASS, **43/43 testes** e reinícios aprovados. Probes próprios confirmaram cancelamento em 5ms, estados terminais após 10s e 45s, histórico intacto e disputas com compras/worker sem reativação. Evidência funcional HTTP/HTML/SQL, sem alegar inspeção visual. [Relatório](docs/features/F06/reports/20261203T141504-0300-f02c0c8.md).
 
-Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. F07 se limita ao painel obrigatório e à validação integrada, sem publicar ou enviar. [Coordenação e evidências W4](docs/w4-coordination.md).
+Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. F07 se limita ao painel obrigatório e à validação integrada. A publicação posterior foi autorizada; envio à Full Cycle continua pendente de autorização. [Coordenação e evidências W4](docs/w4-coordination.md).
 
 F07: **46/46 testes e fluxo funcional completo PASS** na avaliação independente do commit `277fb2360e3d9c4e41cb6bca04f74c0a8cab833b`. Painel mostra os seis números por evento/dono, preserva preços históricos e considera os dois canais. O teste de reinício inicialmente falhou por permissão do arquivo de prova; a correção foi reavaliada, com preservação dos dados e das três contas seed. [Validação local](docs/features/F07/implementation-validation.md) · [Relatório independente](docs/features/F07/reports/20261203T143900-0300-277fb23.md).
 
-**Fechamento atual:** PRs publicados e integrados; nova avaliação independente da main em andamento. F07 permanece `awaiting_evaluation` até o novo relatório integralmente PASS. Nenhum envio à Full Cycle foi realizado.
+**Fechamento aprovado:** nova avaliação independente sobre a main publicada `0f07aae0a0f3074dbd3791c2669ebad17cac0059`, com 46/46 testes, roteiro 1–18 e gate completo exit 0. PRs reais e 117 segundos de sobreposição auditados. [Relatório final](docs/features/F07/reports/20261203T150602-0300-0f07aae.md) · [Registro da publicação](docs/publication/README.md). Os commits posteriores registram documentos/evidências/estado, sem alterar fontes, scripts ou testes avaliados. Nenhum envio à Full Cycle foi realizado.

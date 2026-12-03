@@ -38,5 +38,15 @@
     "merged": true,
     "mergeCommit": "46dd9bb21b7e01c25455b6bea70564d298a4128c",
     "mergedAt": "2026-12-03T17:57:22Z"
+  },
+  {
+    "number": 5,
+    "url": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/5",
+    "head": "release/github",
+    "headCommit": "b78c2ea3618f6c6b9e3cef657140e0dbbb57ab53",
+    "base": "main",
+    "merged": true,
+    "mergeCommit": "0f07aae0a0f3074dbd3791c2669ebad17cac0059",
+    "mergedAt": "2026-12-03T17:57:57Z"
   }
 ]

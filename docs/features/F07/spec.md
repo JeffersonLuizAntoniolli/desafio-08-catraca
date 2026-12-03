@@ -1,6 +1,6 @@
 # F07 — Painel e fechamento integrado: especificação
 
-Status: implementado e validado localmente. AC07-01–03 e CF13–17 PASS na avaliação independente; AC07-04 aguarda a nova avaliação da main publicada após integração dos PRs. Não é aprovação integral da feature. [PRD](../../PRD.md) · [Plano](plan.md) · [Contrato](contract.md).
+Status: implementado e aprovado integralmente na main publicada. AC07-01–04 e CF13–17 PASS; gate completo exit 0. Relatório mais recente em project-state.json. [PRD](../../PRD.md) · [Plano](plan.md) · [Contrato](contract.md).
 
 ## Interfaces e dependências
 Consome: F02, F03, F04, F05, F06.

@@ -1,0 +1,22 @@
+diff --git a/docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent.mjs b/docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent.mjs
+index dc7fef1..110553f 100644
+--- a/docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent.mjs
++++ b/docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/independent.mjs
+@@ -55,4 +55,4 @@ try {
+  for(const terminal of ['confirmed','declined','cancelled','refunded']){const fixture=await a.event('Terminal '+terminal);const ticketId=tid(await p.buy(fixture,'0002'));await db.query('UPDATE tickets SET status=$1 WHERE id=$2',[terminal,ticketId]);await db.query("UPDATE payment_jobs SET due_at=clock_timestamp()-interval '1 second' WHERE ticket_id=$1",[ticketId]);await processPayment(db,ticketId);assert.equal((await row(ticketId)).status,terminal);}fact('AC03-05 terminal protection',{status:'PASS',fixtures:['confirmed','declined','cancelled','refunded']});
+  const tables=(await db.query("SELECT table_name,column_name FROM information_schema.columns WHERE table_schema='public' ORDER BY table_name,ordinal_position")).rows;writeFileSync(out+'/schema.json',JSON.stringify(tables,null,2));const stored=JSON.stringify((await db.query('SELECT row_to_json(t) ticket,row_to_json(j) job FROM tickets t JOIN payment_jobs j ON j.ticket_id=t.id')).rows);for(const ending of ['0001','0002','0003','0004','8276'])assert.ok(!stored.includes('0'.repeat(12)+ending));fact('PAN persistence',{status:'PASS',ticketAndJobRowsInspected:true,cardColumns:tables.filter(x=>/card|pan/i.test(x.column_name))});
+  fact('FINAL',{result:'PASS',criteria:['AC03-01','AC03-02','AC03-03','AC03-04','AC03-05','CF02','CF03']});
+-} catch(e){fact('FINAL',{result:'FAIL',error:e.message,stack:e.stack});process.exitCode=1;} finally{writeFileSync(out+'/facts.json',JSON.stringify(facts,null,2));await db.end();}
++} catch(e){fact('FINAL',{result:'FAIL',error:e.message,stack:e.stack});process.exitCode=1;} finally{writeFileSync(out+'/facts.json',JSON.stringify(facts,null,2));await db.end();}
+diff --git a/docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/sanitization-scan.py b/docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/sanitization-scan.py
+index 1b80330..13b28f4 100644
+--- a/docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/sanitization-scan.py
++++ b/docs/features/F03/reports/2026-12-02T225722-0300-97ae509-evidence/sanitization-scan.py
+@@ -11,5 +11,5 @@ for p in root.rglob('*'):
+         if count: issues.append({'file':str(p.relative_to(root)),'kind':name,'count':count})
+ (root/'sanitization-check.json').write_text(json.dumps({'issues':issues,'check':'numeric PAN length 16, populated CSRF input, session-cookie value; no values printed'},indent=2))
+ print(json.dumps({'issues':issues}))
+-assert not issues
+-
++assert not issues
++

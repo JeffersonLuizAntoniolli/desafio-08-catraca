@@ -1,0 +1,15 @@
+{
+  "reviewedAt": "2026-12-03T15:03:34.4706150-03:00",
+  "branch": "main",
+  "head": "0f07aae0a0f3074dbd3791c2669ebad17cac0059",
+  "remote": "https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca.git",
+  "gitVersion": "git version 2.56.0.windows.4",
+  "coreAutocrlf": "false",
+  "docker": "29.10.1 / 29.10.1",
+  "compose": "Docker Compose version v5.8.1",
+  "status": [],
+  "agent": "/root/avaliar_main_publicada_catraca",
+  "tool": "Codex desktop, functions.exec, PowerShell, WSL Ubuntu, Docker Compose",
+  "model": "Codex baseado em GPT-6; variante não exposta",
+  "isolation": "Agente novo, instruído com localização/commit/escopo; sem histórico de implementação recebido; clone novo do GitHub"
+}

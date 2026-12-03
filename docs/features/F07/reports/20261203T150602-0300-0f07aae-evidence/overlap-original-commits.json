@@ -1,0 +1,59 @@
+[
+  {
+    "feature": "F04",
+    "commits": [
+      {
+        "commit": "3cfc8548b175aff030c6702438ddc11335702307|2026-12-03T13:45:05-03:00|2026-12-03T13:45:05-03:00|08145fa720091b279159dcfee21bd9dcff0e6bfa|e600c607ff140e8c9f81ab1b3edaff0b766d40d0",
+        "changes": [
+          "M\tproject-state.json",
+          "M\tscripts/acceptance.sh",
+          "A\ttests/f04.test.mjs"
+        ],
+        "inMain": true
+      },
+      {
+        "commit": "d90bbcbee0fb635d7693a7276f8ee7ba434a42b6|2026-12-03T13:48:58-03:00|2026-12-03T13:48:58-03:00|3cfc8548b175aff030c6702438ddc11335702307|eb3b92f11bf022d476431a0398897629f5b290fb",
+        "changes": [
+          "M\tdocs/features/F04/contract.md",
+          "A\tdocs/features/F04/implementation-evidence.md",
+          "M\tdocs/features/F04/plan.md",
+          "M\tdocs/features/F04/spec.md",
+          "M\tproject-state.json",
+          "M\tscripts/acceptance.sh",
+          "M\tsrc/http/app.mjs",
+          "A\tsrc/http/partners.mjs",
+          "M\ttests/f02.test.mjs",
+          "M\ttests/f04.test.mjs"
+        ],
+        "inMain": true
+      }
+    ]
+  },
+  {
+    "feature": "F05",
+    "commits": [
+      {
+        "commit": "c2d24dc982c7be447c8447e8f82afa9dea297b85|2026-12-03T13:44:21-03:00|2026-12-03T13:44:21-03:00|08145fa720091b279159dcfee21bd9dcff0e6bfa|0a9cd92db2a840945721da24ff4a62d74368addb",
+        "changes": [
+          "M\tproject-state.json",
+          "M\tscripts/acceptance.sh",
+          "A\ttests/f05.test.mjs"
+        ],
+        "inMain": true
+      },
+      {
+        "commit": "04b92b5aad3e7d524ba740c398b731789c6a91c7|2026-12-03T13:47:02-03:00|2026-12-03T13:47:02-03:00|c2d24dc982c7be447c8447e8f82afa9dea297b85|d44d395c7517d1d78154a847032a826cec70ce1b",
+        "changes": [
+          "M\tdocs/features/F05/contract.md",
+          "A\tdocs/features/F05/implementation-notes.md",
+          "M\tdocs/features/F05/plan.md",
+          "M\tdocs/features/F05/spec.md",
+          "M\tproject-state.json",
+          "M\tsrc/http/events.mjs",
+          "A\tsrc/services/check-in.mjs"
+        ],
+        "inMain": true
+      }
+    ]
+  }
+]

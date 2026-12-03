@@ -1,6 +1,6 @@
 # F07 — contrato verificável
 
-Estado: contrato preservado; implementação local disponível para avaliação. AC07-04 exige main final e PRs reais; publicação autorizada em 03/12/2026, com nova avaliação independente necessária.
+Estado: contrato preservado; avaliação independente da main publicada aprovada em 03/12/2026, incluindo AC07-04 e PRs reais. Relatório mais recente em project-state.json; critérios abaixo permanecem exigidos para futuras verificações.
 
 ## Pré-requisitos da avaliação futura
 Clone/worktree limpo no commit avaliado, Docker, Git e shell bash em Linux/macOS ou WSL. Após implementação, `bash scripts/up.sh` sobe produto, worker quando aplicável, migrations e seed. A/B/participante conforme README; navegador e HTTP para contratos públicos. Dependências: F02, F03, F04, F05, F06.

@@ -1,0 +1,10 @@
+              name              | channel |  status   | price_cents | checked_in 
+--------------------------------+---------+-----------+-------------+------------
+ Cancelamento independente      | partner | declined  |        7025 | f
+ Cancelamento independente      | partner | cancelled |        7025 | f
+ Cancelamento independente      | partner | refunded  |        7025 | t
+ Painel independente & <seguro> | partner | confirmed |       10000 | f
+ Painel independente & <seguro> | web     | confirmed |       10000 | t
+ Painel independente & <seguro> | partner | confirmed |       15000 | f
+(6 rows)
+

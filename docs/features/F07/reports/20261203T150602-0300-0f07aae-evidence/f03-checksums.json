@@ -1,0 +1,350 @@
+[
+  {
+    "file": "acceptance-all-recheck.log",
+    "expected": "5a9d3c8f0ea81fe9401a758440d4e6bc65c0bcdb988d6d66b0c26e59e9d2f0e7",
+    "actual": "5a9d3c8f0ea81fe9401a758440d4e6bc65c0bcdb988d6d66b0c26e59e9d2f0e7",
+    "match": true
+  },
+  {
+    "file": "acceptance-all.log",
+    "expected": "3334ea67b12555b128fbac3ed3ea8974b15bd28da7d1d5bdda585063a2744fe3",
+    "actual": "3334ea67b12555b128fbac3ed3ea8974b15bd28da7d1d5bdda585063a2744fe3",
+    "match": true
+  },
+  {
+    "file": "acceptance-containers-after-down.json",
+    "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "match": true
+  },
+  {
+    "file": "acceptance-exit.txt",
+    "expected": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "actual": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "match": true
+  },
+  {
+    "file": "acceptance-recheck-exit.txt",
+    "expected": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "actual": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "match": true
+  },
+  {
+    "file": "acceptance-run.sh",
+    "expected": "6f0daea3b74c2b073edbc1661d786a4396cabaf9dca6c9cc8466721bd960d125",
+    "actual": "6f0daea3b74c2b073edbc1661d786a4396cabaf9dca6c9cc8466721bd960d125",
+    "match": true
+  },
+  {
+    "file": "commit.txt",
+    "expected": "275756e5453c8bcd6ee6724d73e9ffe3c91f2b55b09079cdf3f2ce05e6b5646b",
+    "actual": "275756e5453c8bcd6ee6724d73e9ffe3c91f2b55b09079cdf3f2ce05e6b5646b",
+    "match": true
+  },
+  {
+    "file": "compose-version.txt",
+    "expected": "ba8286ca6e91a9da168d7ad64ea495fa89b5e0e6484669698ca21e6af055f6a3",
+    "actual": "ba8286ca6e91a9da168d7ad64ea495fa89b5e0e6484669698ca21e6af055f6a3",
+    "match": true
+  },
+  {
+    "file": "docker-version.json",
+    "expected": "6686d1a994285a3e2d82d811b11e22272fcadeb307356f790c96d30fbc8e4d53",
+    "actual": "6686d1a994285a3e2d82d811b11e22272fcadeb307356f790c96d30fbc8e4d53",
+    "match": true
+  },
+  {
+    "file": "ended-local.txt",
+    "expected": "4b2f337e5825287cf8bd26bb7109ef9d6f33609dab0833d28eda7bdae7114508",
+    "actual": "4b2f337e5825287cf8bd26bb7109ef9d6f33609dab0833d28eda7bdae7114508",
+    "match": true
+  },
+  {
+    "file": "final-worktree-commit.txt",
+    "expected": "275756e5453c8bcd6ee6724d73e9ffe3c91f2b55b09079cdf3f2ce05e6b5646b",
+    "actual": "275756e5453c8bcd6ee6724d73e9ffe3c91f2b55b09079cdf3f2ce05e6b5646b",
+    "match": true
+  },
+  {
+    "file": "final-worktree-status.txt",
+    "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "match": true
+  },
+  {
+    "file": "independent-containers-after-down.json",
+    "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "match": true
+  },
+  {
+    "file": "independent-down.log",
+    "expected": "c122209d36302882b17df5285defe9fc7b9478830f7c1302ba859f0c87567839",
+    "actual": "c122209d36302882b17df5285defe9fc7b9478830f7c1302ba859f0c87567839",
+    "match": true
+  },
+  {
+    "file": "independent-exit.txt",
+    "expected": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "actual": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "match": true
+  },
+  {
+    "file": "independent-output/ac01-availability.json",
+    "expected": "0e34daf0c6807e82ff5962417e90f83fe88bbcc10ebcb98cf43e86f3f2801fec",
+    "actual": "0e34daf0c6807e82ff5962417e90f83fe88bbcc10ebcb98cf43e86f3f2801fec",
+    "match": true
+  },
+  {
+    "file": "independent-output/ac01-detail.json",
+    "expected": "de74625b04bf290a0e9437cf52a07891d9beaa5dcf54f700f14e8bd2fa013da1",
+    "actual": "de74625b04bf290a0e9437cf52a07891d9beaa5dcf54f700f14e8bd2fa013da1",
+    "match": true
+  },
+  {
+    "file": "independent-output/ac01-list.json",
+    "expected": "bbc8cd84f0a2d0132d32a47fbf36a080b7038b5f1e5569ab36132098fb7c4422",
+    "actual": "bbc8cd84f0a2d0132d32a47fbf36a080b7038b5f1e5569ab36132098fb7c4422",
+    "match": true
+  },
+  {
+    "file": "independent-output/ac01-outsider.json",
+    "expected": "f058ef5215117b69247d8590fb6e2d8fd439bc8e2bd171fb0d31564d9267ad69",
+    "actual": "f058ef5215117b69247d8590fb6e2d8fd439bc8e2bd171fb0d31564d9267ad69",
+    "match": true
+  },
+  {
+    "file": "independent-output/ac01-purchase.json",
+    "expected": "024fc394f808b651134e8f954e7f23e2b4233028c1864da5343db45ae1417e22",
+    "actual": "024fc394f808b651134e8f954e7f23e2b4233028c1864da5343db45ae1417e22",
+    "match": true
+  },
+  {
+    "file": "independent-output/capacity-price-increase.json",
+    "expected": "68c6b1c8044f18179f2c6d6debaf34221e41918071da5143dcfa1d3429653fa5",
+    "actual": "68c6b1c8044f18179f2c6d6debaf34221e41918071da5143dcfa1d3429653fa5",
+    "match": true
+  },
+  {
+    "file": "independent-output/capacity-reduction.json",
+    "expected": "cba44b62848e8a50c74a799ebbcfcee023405fdbc8551e174d16e2c79c04f88a",
+    "actual": "cba44b62848e8a50c74a799ebbcfcee023405fdbc8551e174d16e2c79c04f88a",
+    "match": true
+  },
+  {
+    "file": "independent-output/facts.json",
+    "expected": "be519ad1f7011db53aad07da09242b02af7d7bcc61b7ce1f0a9038cbb5e07a77",
+    "actual": "be519ad1f7011db53aad07da09242b02af7d7bcc61b7ce1f0a9038cbb5e07a77",
+    "match": true
+  },
+  {
+    "file": "independent-output/gateway-0001-final.json",
+    "expected": "4d1de5912034e41815b802cc535a3ff5c1f4ddd3b322244e1828dc835550437c",
+    "actual": "4d1de5912034e41815b802cc535a3ff5c1f4ddd3b322244e1828dc835550437c",
+    "match": true
+  },
+  {
+    "file": "independent-output/gateway-0001-purchase.json",
+    "expected": "b5c583b7fb8d316c43a3e846047796fa227341a08b62d7e82b434e6f74b578ae",
+    "actual": "b5c583b7fb8d316c43a3e846047796fa227341a08b62d7e82b434e6f74b578ae",
+    "match": true
+  },
+  {
+    "file": "independent-output/gateway-0002-final.json",
+    "expected": "5b8cfcd1a7b7c18fa1c319643b6cadcaaaa6947665085585987fbcd239156d88",
+    "actual": "5b8cfcd1a7b7c18fa1c319643b6cadcaaaa6947665085585987fbcd239156d88",
+    "match": true
+  },
+  {
+    "file": "independent-output/gateway-0002-purchase.json",
+    "expected": "c1866bc84c1c63a0088d8499f9a06d58b382aa4e1d72ac61f0cbd96bbb35bbb5",
+    "actual": "c1866bc84c1c63a0088d8499f9a06d58b382aa4e1d72ac61f0cbd96bbb35bbb5",
+    "match": true
+  },
+  {
+    "file": "independent-output/gateway-0003-final.json",
+    "expected": "b49ea3d393b1dd54e8d9e6c75621239c70518f5b87a0947f8a6994377824f81f",
+    "actual": "b49ea3d393b1dd54e8d9e6c75621239c70518f5b87a0947f8a6994377824f81f",
+    "match": true
+  },
+  {
+    "file": "independent-output/gateway-0003-purchase.json",
+    "expected": "7fe263cf6cd184e465bf85faf3433834bafe081b5c98fc70a6db360e71f4bdc2",
+    "actual": "7fe263cf6cd184e465bf85faf3433834bafe081b5c98fc70a6db360e71f4bdc2",
+    "match": true
+  },
+  {
+    "file": "independent-output/gateway-0004-final.json",
+    "expected": "e329bba61363a8bf94fa25f3e5c01ee0e93eb1466db99e1a64ce15b25b59abef",
+    "actual": "e329bba61363a8bf94fa25f3e5c01ee0e93eb1466db99e1a64ce15b25b59abef",
+    "match": true
+  },
+  {
+    "file": "independent-output/gateway-0004-purchase.json",
+    "expected": "2e44c7b648f6b001a15d198888255bc4e7e767efeaae5b8e90d9681a3e2dfc01",
+    "actual": "2e44c7b648f6b001a15d198888255bc4e7e767efeaae5b8e90d9681a3e2dfc01",
+    "match": true
+  },
+  {
+    "file": "independent-output/gateway-8276-final.json",
+    "expected": "ab74c460ecf9a8a29506227cd7a14cd5a40c058757630621f1ceec1256301954",
+    "actual": "ab74c460ecf9a8a29506227cd7a14cd5a40c058757630621f1ceec1256301954",
+    "match": true
+  },
+  {
+    "file": "independent-output/gateway-8276-purchase.json",
+    "expected": "c47c34a1f064a68f67bb7c9785912ae63bebfeccb3f59b8db8bc93b7c0a757be",
+    "actual": "c47c34a1f064a68f67bb7c9785912ae63bebfeccb3f59b8db8bc93b7c0a757be",
+    "match": true
+  },
+  {
+    "file": "independent-output/invalid-empty.json",
+    "expected": "ca1ed8c083cf0fbcc76ecac8cc4ca81edb2e3ca97a432dfd487ff74b7badb07e",
+    "actual": "ca1ed8c083cf0fbcc76ecac8cc4ca81edb2e3ca97a432dfd487ff74b7badb07e",
+    "match": true
+  },
+  {
+    "file": "independent-output/invalid-letters.json",
+    "expected": "cc9ced925b04ddc57532350cdbd70ac045d720a14c0105e9d2e29cc4606e5055",
+    "actual": "cc9ced925b04ddc57532350cdbd70ac045d720a14c0105e9d2e29cc4606e5055",
+    "match": true
+  },
+  {
+    "file": "independent-output/invalid-long.json",
+    "expected": "ce719250feebbd4ade7f6196ade1086cb26d6714fed4cc1633ca5d3b10e8c16d",
+    "actual": "ce719250feebbd4ade7f6196ade1086cb26d6714fed4cc1633ca5d3b10e8c16d",
+    "match": true
+  },
+  {
+    "file": "independent-output/invalid-short.json",
+    "expected": "fcfac011782e230539468fed7f8a580674eb97ab032ca26e60101c9a129d9e69",
+    "actual": "fcfac011782e230539468fed7f8a580674eb97ab032ca26e60101c9a129d9e69",
+    "match": true
+  },
+  {
+    "file": "independent-output/invalid-spaced.json",
+    "expected": "67a8196e0bcaaf52d5f5ad48d91ad1e72b8f4f9146c0f07d719796312dabbc54",
+    "actual": "67a8196e0bcaaf52d5f5ad48d91ad1e72b8f4f9146c0f07d719796312dabbc54",
+    "match": true
+  },
+  {
+    "file": "independent-output/schema.json",
+    "expected": "cb7789686bedb2c4cbbc8a7ebd934c680da80f92aba54fbc5a16f07da7099f8a",
+    "actual": "cb7789686bedb2c4cbbc8a7ebd934c680da80f92aba54fbc5a16f07da7099f8a",
+    "match": true
+  },
+  {
+    "file": "independent-output/sold-out-vitrine.json",
+    "expected": "c0be329a954b537dbd95106bf1d7c20f14aff635be878f1cb37b6eea7c5f1997",
+    "actual": "c0be329a954b537dbd95106bf1d7c20f14aff635be878f1cb37b6eea7c5f1997",
+    "match": true
+  },
+  {
+    "file": "independent-output/sold-out.json",
+    "expected": "4edf9bd40143f30a872843fa3ccc548b6ca09f66e65c2d2838b0b0499827c97a",
+    "actual": "4edf9bd40143f30a872843fa3ccc548b6ca09f66e65c2d2838b0b0499827c97a",
+    "match": true
+  },
+  {
+    "file": "independent-output/unavailable-cancelled.json",
+    "expected": "1593b192ea646e63a16e88b65030d1f649a3f262bdd4d5e89aedeadec28bd24d",
+    "actual": "1593b192ea646e63a16e88b65030d1f649a3f262bdd4d5e89aedeadec28bd24d",
+    "match": true
+  },
+  {
+    "file": "independent-output/unavailable-draft.json",
+    "expected": "34e2db769afef284c36e9e294ae9898005bee5898fdee24c1e81d4448437981a",
+    "actual": "34e2db769afef284c36e9e294ae9898005bee5898fdee24c1e81d4448437981a",
+    "match": true
+  },
+  {
+    "file": "independent-output/unavailable-missing.json",
+    "expected": "1f6c7d1dc4cd884aa235f1ac65ab78743e776070ce14e744b474c47593109bbf",
+    "actual": "1f6c7d1dc4cd884aa235f1ac65ab78743e776070ce14e744b474c47593109bbf",
+    "match": true
+  },
+  {
+    "file": "independent-stack.log",
+    "expected": "c2e0b021784e54d5a47dddba1ef415b86bd5f0a0cc55f67db75e09130e4dc7f0",
+    "actual": "c2e0b021784e54d5a47dddba1ef415b86bd5f0a0cc55f67db75e09130e4dc7f0",
+    "match": true
+  },
+  {
+    "file": "independent.log",
+    "expected": "9048e1c9822f25a808fcc75de5b89d16686b425e5535d6c45d2ca6ea16bf9ccc",
+    "actual": "9048e1c9822f25a808fcc75de5b89d16686b425e5535d6c45d2ca6ea16bf9ccc",
+    "match": true
+  },
+  {
+    "file": "independent.mjs",
+    "expected": "043011a612cb5f932f8c78b24c3daaf47cd2e49a7730fdaeab95f83b4957be8c",
+    "actual": "043011a612cb5f932f8c78b24c3daaf47cd2e49a7730fdaeab95f83b4957be8c",
+    "match": true
+  },
+  {
+    "file": "node-version.txt",
+    "expected": "4057c539e8b54b7ea49b65711a75488a959ea9c6979c6254e3ba9868b69fa928",
+    "actual": "4057c539e8b54b7ea49b65711a75488a959ea9c6979c6254e3ba9868b69fa928",
+    "match": true
+  },
+  {
+    "file": "planning.log",
+    "expected": "9f8f64429da5747e1bcbf13c48871379f7f460496c45bc7f741e29b0f9f474f5",
+    "actual": "9f8f64429da5747e1bcbf13c48871379f7f460496c45bc7f741e29b0f9f474f5",
+    "match": true
+  },
+  {
+    "file": "postgres-version.txt",
+    "expected": "5f4f1d3fc80f29a47ea83a388026d9d00b53676fd2282872c742b8881be030c8",
+    "actual": "5f4f1d3fc80f29a47ea83a388026d9d00b53676fd2282872c742b8881be030c8",
+    "match": true
+  },
+  {
+    "file": "recheck-containers-after-down.json",
+    "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "match": true
+  },
+  {
+    "file": "runtime.log",
+    "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "match": true
+  },
+  {
+    "file": "sanitization-check.json",
+    "expected": "1d2c2de5603e89a3c68d7ab1cf148b6358be76e6a8bf543d313785336bf3e069",
+    "actual": "1d2c2de5603e89a3c68d7ab1cf148b6358be76e6a8bf543d313785336bf3e069",
+    "match": true
+  },
+  {
+    "file": "sanitization-scan.py",
+    "expected": "5a934580eada4124a80ab7f47b5596c0f99f14370f005600d0f3291b656b068f",
+    "actual": "5a934580eada4124a80ab7f47b5596c0f99f14370f005600d0f3291b656b068f",
+    "match": true
+  },
+  {
+    "file": "stack.json",
+    "expected": "08740fc070b1a21a793eb6759a23027ffc5ac9e6c3db85827c53346f8f5b007d",
+    "actual": "08740fc070b1a21a793eb6759a23027ffc5ac9e6c3db85827c53346f8f5b007d",
+    "match": true
+  },
+  {
+    "file": "started-local.txt",
+    "expected": "f26ca5d93ca594f8fe265581d5c8993364c216b35f91c233528c774b167b595f",
+    "actual": "f26ca5d93ca594f8fe265581d5c8993364c216b35f91c233528c774b167b595f",
+    "match": true
+  },
+  {
+    "file": "started-utc.txt",
+    "expected": "f26ca5d93ca594f8fe265581d5c8993364c216b35f91c233528c774b167b595f",
+    "actual": "f26ca5d93ca594f8fe265581d5c8993364c216b35f91c233528c774b167b595f",
+    "match": true
+  },
+  {
+    "file": "worktrees-after.txt",
+    "expected": "79bdfd4f8adf7db49210f46af44e482a23eb1e6e463f837d5e39dc307afcbf9d",
+    "actual": "79bdfd4f8adf7db49210f46af44e482a23eb1e6e463f837d5e39dc307afcbf9d",
+    "match": true
+  }
+]
