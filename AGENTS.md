@@ -2,7 +2,7 @@
 
 ## Escopo autorizado agora
 
-W3/F03 autorizada: implementar e avaliar compra e pagamento simulado, com regressão de F01/F02. Parar antes da W4/F04/F05. **Não publicar, criar remoto/PR nem enviar à plataforma.** O usuário autorizou Jefferson Luiz Antoniolli <jefferson@localhost> somente nos commits locais desta W3/F03; usar `git -c`, sem configurar autoria global/local persistente. Não rastrear `.env`, credenciais reais ou números de cartão completos em logs. Valores públicos de demonstração podem constar na documentação.
+W4/F04 e F05 autorizadas em 03/12/2026: implementar API de parceiros e check-in em paralelo, com regressão de F01–F03 e avaliações independentes. Parar antes de F06. **Não publicar, criar remoto/PR nem enviar à plataforma.** O usuário autorizou Jefferson Luiz Antoniolli <jefferson@localhost> nos commits locais desta W4; usar `git -c`, sem configurar autoria global/local persistente. Não rastrear `.env`, credenciais reais ou números de cartão completos em logs. Valores públicos de demonstração podem constar na documentação. A coordenação está em [W4](docs/w4-coordination.md); preservar main na base W3 até a publicação autorizada dos PRs.
 
 ## Comandos atuais (WSL/Linux/macOS, na raiz)
 
