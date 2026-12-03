@@ -1,6 +1,6 @@
 # API de parceiros — contrato fixo do enunciado
 
-Status: especificado, ainda não implementado. IDs são strings. Chave local planejada: `catraca-partner-local-only`. Base prevista: `http://localhost:3188`. Nenhuma chave real necessária.
+Status: implementado em F04 e [aprovado por avaliação independente](features/F04/reports/20261203T135413-0300-d90bbcb.md); integrado localmente com F05 em `integration/w4`. IDs são strings. Chave pública de demonstração local: `catraca-partner-local-only`. Base: `http://localhost:3188`. Nenhuma chave real necessária. Os payloads e a ordem de erros abaixo permanecem os do enunciado.
 
 Toda rota exige `X-Api-Key`. Ausente ou inválida: HTTP 401, `{"error":"unauthorized"}`, antes de processar corpo ou recurso.
 

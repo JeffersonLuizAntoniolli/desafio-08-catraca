@@ -436,7 +436,28 @@
       "F05"
     ],
     "pullRequests": [],
-    "status": "planned"
+    "status": "locally_integrated_awaiting_prs",
+    "baseCommit": "08145fa720091b279159dcfee21bd9dcff0e6bfa",
+    "integrationBranch": "integration/w4",
+    "evidence": "docs/w4-coordination.md",
+    "implementations": [
+      {
+        "feature": "F04",
+        "branch": "feature/f04",
+        "initialCommit": "3cfc8548b175aff030c6702438ddc11335702307",
+        "implementationCommit": "d90bbcbee0fb635d7693a7276f8ee7ba434a42b6",
+        "startedAt": "2026-12-03T13:45:05-03:00",
+        "finishedAt": "2026-12-03T13:48:58-03:00"
+      },
+      {
+        "feature": "F05",
+        "branch": "feature/f05",
+        "initialCommit": "c2d24dc982c7be447c8447e8f82afa9dea297b85",
+        "implementationCommit": "04b92b5aad3e7d524ba740c398b731789c6a91c7",
+        "startedAt": "2026-12-03T13:44:21-03:00",
+        "finishedAt": "2026-12-03T13:47:02-03:00"
+      }
+    ]
   },
   "infrastructure": {
     "status": "validated_infrastructure_only",

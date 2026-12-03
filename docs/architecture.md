@@ -1,14 +1,16 @@
 # Decisões técnicas — planejamento
 
-Identidade/acesso (F01), eventos/vitrine (F02) e compra/pagamento (F03) implementados; F04–F07 continuam planejamento. As decisões delimitam o mínimo necessário ao brief.
+Identidade/acesso (F01), eventos/vitrine (F02), compra/pagamento (F03), API de parceiros (F04) e check-in (F05) implementados; F06/F07 continuam planejamento. As decisões delimitam o mínimo necessário ao brief.
 
 ## Stack e ambiente
 
 Node.js 24 LTS, Express 5, PostgreSQL 17 e Docker Compose. Interface HTML renderizada no servidor, com formulários e reload; produto e API na mesma origem. Testes pelo runner `node:test`, HTTP e automação de navegador para o fluxo visual. O runner de navegador e seu navegador serão containerizados quando os testes de UI forem implementados, sem exigir instalação além dos pré-requisitos do enunciado.
 
-PostgreSQL permite reserva transacional por evento. Express mantém UI e futura API no mesmo processo e reaproveita os serviços. Worker Node separado implementado em F03 para o gateway simulado; jobs ficam no mesmo banco. Não há requisito para Redis, SPA, provedor de IA ou pagamento real.
+PostgreSQL permite reserva transacional por evento. Express mantém UI e API no mesmo processo e reaproveita os serviços. Worker Node separado implementado em F03 para o gateway simulado; jobs ficam no mesmo banco. Não há requisito para Redis, SPA, provedor de IA ou pagamento real.
 
-Base atual: `web` com F01/F02/F03, `/health`, `db` e `worker`; migrations de users/sessions/events/tickets/payment_jobs e seed idempotente de contas. Bind público apenas em `127.0.0.1:3188`; banco e worker sem porta publicada. `.env` opcional e ignorado; valores locais padrão permitem subir sem copiar arquivo. Docker aguarda banco saudável antes do web; o web aplica migrations/seed antes de escutar; worker aguarda web saudável e expõe healthcheck interno na porta 3001.
+Base atual: `web` com F01–F05, `/health`, `db` e `worker`; migrations de users/sessions/events/tickets/payment_jobs e seed idempotente de contas. W4 não alterou migrations nem o serviço compartilhado de compra. Bind público apenas em `127.0.0.1:3188`; banco e worker sem porta publicada. `.env` opcional e ignorado; valores locais padrão permitem subir sem copiar arquivo. Docker aguarda banco saudável antes do web; o web aplica migrations/seed antes de escutar; worker aguarda web saudável e expõe healthcheck interno na porta 3001.
+
+F04 monta o adaptador `/api/partner` antes dos parsers e das sessões da UI: chave inválida é rejeitada antes do corpo. A compra reutiliza `purchaseTicket` e não vincula conta por e-mail; consulta lê ambos os canais. F05 acrescenta somente o serviço de check-in e o formulário na gestão: lock evento -> ingresso, dono na consulta do evento, ordem literal R10 e escrita exclusiva de checked_in_at. A integração observa checkedIn na API após a operação real de check-in.
 
 ## Organização prevista
 

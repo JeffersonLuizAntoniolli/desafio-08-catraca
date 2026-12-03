@@ -9,7 +9,7 @@ W4/F04 e F05 autorizadas em 03/12/2026: implementar API de parceiros e check-in 
 - `bash scripts/up.sh`: sobe PostgreSQL, web e worker de pagamento; aplica migrations F01/F02/F03 e seed idempotente de contas.
 - `bash scripts/down.sh`: encerra apenas este projeto Compose, preservando volume.
 - `bash scripts/gates.sh --planning`: confere documentos, grafo, contratos, estado e sintaxe.
-- `bash scripts/acceptance.sh F01|F02|F03|all`: testes HTTP/DB em stack descartável isolada; F01 inclui reinício e F03 inclui recuperação dos jobs após parada/reinício do worker.
+- `bash scripts/acceptance.sh F01|F02|F03|F04|F05|W4|all`: testes HTTP/DB em stack descartável isolada; F01 inclui reinício, F03 inclui recuperação dos jobs e W4 verifica integração API/check-in nos dois canais.
 - `bash scripts/gates.sh --implemented`: documentação e testes das funcionalidades implementadas.
 - `bash scripts/gates.sh`: executa verificações atuais e bloqueia a entrega com exit 2 enquanto houver features/PRs pendentes. Não trocar por sucesso artificial.
 
