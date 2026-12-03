@@ -1,0 +1,8 @@
+{
+  "method": "POST",
+  "path": "/events/ec56d4f0-43aa-4a2d-80c7-b9c95fdd603d/purchases",
+  "status": 303,
+  "location": "/my-tickets/929ff00d-23cd-47f6-a86e-ffde294d69a6",
+  "ms": 3.0843949999999722,
+  "body": "See Other. Redirecting to /my-tickets/929ff00d-23cd-47f6-a86e-ffde294d69a6"
+}

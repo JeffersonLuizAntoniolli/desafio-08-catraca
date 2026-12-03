@@ -1,0 +1,8 @@
+{
+  "method": "POST",
+  "path": "/events/44804bbd-c1bf-4433-80ad-092ae334b460/purchases",
+  "status": 404,
+  "location": null,
+  "ms": 1.4839859999992768,
+  "body": "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n    <title>Evento indisponível — Catraca</title><link rel=\"stylesheet\" href=\"/style.css\"></head>\n    <body><header><a href=\"/\">Catraca</a><nav aria-label=\"Navegação principal\"><a href=\"/account\">Minha conta</a> · <a href=\"/my-tickets\">Meus ingressos</a>\n       <form method=\"post\" action=\"/logout\"><input type=\"hidden\" name=\"_csrf\" value=\"[REDACTED]\"><button type=\"submit\">Sair</button></form></nav></header>\n    <main><h1>Evento indisponível</h1><p><a href=\"/\">Voltar aos eventos</a></p></main></body></html>"
+}

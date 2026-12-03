@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/my-tickets/c4c1b042-58c9-45a0-a8c8-5ea28eb88d1b",
+  "status": 200,
+  "location": null,
+  "ms": 1.8184229999997115,
+  "body": "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n    <title>Meus ingressos — Catraca</title><link rel=\"stylesheet\" href=\"/style.css\"></head>\n    <body><header><a href=\"/\">Catraca</a><nav aria-label=\"Navegação principal\"><a href=\"/account\">Minha conta</a> · <a href=\"/my-tickets\">Meus ingressos</a>\n       <form method=\"post\" action=\"/logout\"><input type=\"hidden\" name=\"_csrf\" value=\"[REDACTED]\"><button type=\"submit\">Sair</button></form></nav></header>\n    <main><h1>Meus ingressos</h1><p>O pagamento é simulado e assíncrono. Atualize a página para consultar o resultado.</p>\n      <p><a href=\"/my-tickets/c4c1b042-58c9-45a0-a8c8-5ea28eb88d1b\">Atualizar status</a> · <a href=\"/my-tickets\">Todos os meus ingressos</a></p>\n      <article><h2>AC03-02 real clock</h2>\n      <p>2026-12-13T01:59:00.000Z · Laboratorio independente</p>\n      <p>Status: <strong>Recusado</strong></p><p>Código: <code>38b85010-74ba-4480-a1f1-da4c2a73bdbd</code></p>\n      <p>Preço na compra: R$ 12,34</p>\n      <a href=\"/my-tickets/c4c1b042-58c9-45a0-a8c8-5ea28eb88d1b\">Consultar ingresso</a></article></main></body></html>"
+}

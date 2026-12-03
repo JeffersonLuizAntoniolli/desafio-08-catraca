@@ -1,0 +1,3 @@
+/mnt/c/Users/Jefferson/Documents/ChatGPT/Finalizar Graduacao/desafio-08-catraca 97ae509 [feature/f03]
+/tmp/catraca-f01-independent-5368403                                            5368403 (detached HEAD)
+/tmp/catraca-f02-review-7206809                                                 7206809 (detached HEAD)

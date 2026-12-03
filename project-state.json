@@ -99,11 +99,12 @@
         "F01",
         "F02"
       ],
-      "status": "awaiting_evaluation",
+      "status": "completed",
       "spec": "docs/features/F03/spec.md",
       "plan": "docs/features/F03/plan.md",
       "contract": "docs/features/F03/contract.md",
-      "latestEvaluation": null,
+      "latestEvaluation": "docs/features/F03/reports/2026-12-02T225722-0300-97ae509.md",
+      "evaluatedCommit": "97ae5093d2179105cbd955dcf28da05a5b9f0996",
       "criteria": [
         {
           "id": "AC03-01",

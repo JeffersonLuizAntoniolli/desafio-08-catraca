@@ -1,0 +1,8 @@
+{
+  "method": "POST",
+  "path": "/organizer/events/192cbdbd-9d58-464d-baf3-5d50b8a66c51",
+  "status": 303,
+  "location": "/organizer/events/192cbdbd-9d58-464d-baf3-5d50b8a66c51",
+  "ms": 3.888263000000734,
+  "body": "See Other. Redirecting to /organizer/events/192cbdbd-9d58-464d-baf3-5d50b8a66c51"
+}

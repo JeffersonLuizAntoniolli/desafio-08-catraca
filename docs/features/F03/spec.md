@@ -1,6 +1,6 @@
 # F03 — Compra e pagamento simulado: especificação
 
-Status: implementado; aguardando avaliação independente. [PRD](../../PRD.md) · [Plano](plan.md) · [Contrato](contract.md) · [Validação do implementador](implementation-validation.md).
+Status: implementado e aprovado por [avaliação independente](reports/2026-12-02T225722-0300-97ae509.md). [PRD](../../PRD.md) · [Plano](plan.md) · [Contrato](contract.md) · [Validação do implementador](implementation-validation.md).
 
 ## Interfaces e dependências
 Consome: F01, F02.

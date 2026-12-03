@@ -1,1 +1,3 @@
 * text=auto eol=lf
+# Preserva os bytes auditados e os SHA256 das evidências independentes da F03.
+docs/features/F03/reports/*-evidence/** -text

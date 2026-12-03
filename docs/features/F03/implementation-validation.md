@@ -42,3 +42,9 @@ Os tempos são medidos entre `tickets.created_at` e `payment_jobs.processed_at` 
 - A asserção F02 de ausência de compra foi atualizada para verificar que organizador não compra (403), pois a rota passou a existir em F03; demais critérios F02 preservados.
 - API parceira continua ausente. O serviço e schema compartilhados estão preparados, mas o adapter/autenticação/API só serão implementados na W4.
 - Gate de entrega completo permanece bloqueado por F04–F07, fluxo integrado e PRs obrigatórios; não há aprovação do produto completo.
+
+## Fechamento local
+
+Após o commit de implementação, `bash scripts/up.sh` atualizou a stack principal: web, db e worker saudáveis; `/health` informa F03 e productReady false; três migrations aplicadas. Banco de uso local preservado com três contas seed e zero eventos/ingressos/jobs de teste. A execução do gate completo passou nos 29 testes e reinícios e exibiu o bloqueio esperado por funcionalidades/PRs restantes. O script encerra com 2; o wrapper PowerShell/WSL reportou código 1, portanto essa captura externa não é usada para afirmar um código bash observado.
+
+[Avaliação independente](reports/2026-12-02T225722-0300-97ae509.md) do commit `97ae5093d2179105cbd955dcf28da05a5b9f0996`: todos os cinco AC03 e CF02/CF03 PASS. Reexecução independente registra exit 0 da aceitação. O fechamento altera somente documentação/estado e adiciona relatório/evidências, preservando código e testes avaliados. Integração local prevista por fast-forward; nenhuma publicação ou envio.

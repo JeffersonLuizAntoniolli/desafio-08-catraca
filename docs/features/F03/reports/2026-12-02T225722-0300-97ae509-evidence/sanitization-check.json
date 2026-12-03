@@ -1,0 +1,4 @@
+{
+  "issues": [],
+  "check": "numeric PAN length 16, populated CSRF input, session-cookie value; no values printed"
+}

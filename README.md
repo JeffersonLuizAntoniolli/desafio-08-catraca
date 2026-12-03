@@ -1,6 +1,6 @@
 # Desafio 8 — Catraca
 
-**F01/F02 aprovadas; W3/F03 implementada e aguardando avaliação independente: compra e pagamento simulado. F04–F07 ainda pendentes; o produto completo não está pronto para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa. Veredito independente e status em [project-state.json](project-state.json).
+**F01/F02/W3-F03 implementadas e aprovadas por avaliação independente: identidade, eventos, compra e pagamento simulado. F04–F07 ainda pendentes; o produto completo não está pronto para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa. Veredito independente e status em [project-state.json](project-state.json).
 
 Enunciado: [Catraca: do brief ao produto em modo agente — Full Cycle](https://plataforma.fullcycle.com.br/courses/a091b0fe-a5c6-4287-a3d3-1ec61defcfd3/420/224/266/conteudos?projeto=70&fase=311). Projeto começa do zero, sem repositório-base.
 
@@ -56,7 +56,7 @@ Chave de parceiro futura: `catraca-partner-local-only` em `X-Api-Key`. Somente F
 |---|---|---|---|---|
 | F01 Identidade | [Spec](docs/features/F01/spec.md) | [Plano](docs/features/F01/plan.md) | [Contrato](docs/features/F01/contract.md) | [Aprovada — 3/3 itens](docs/features/F01/reports/20261202T222107-5368403.md) |
 | F02 Eventos | [Spec](docs/features/F02/spec.md) | [Plano](docs/features/F02/plan.md) | [Contrato](docs/features/F02/contract.md) | [Aprovada — 4 AC + CF01](docs/features/F02/reports/20261202T223500-7206809.md) |
-| F03 Compra/pagamento | [Spec](docs/features/F03/spec.md) | [Plano](docs/features/F03/plan.md) | [Contrato](docs/features/F03/contract.md) | Aguardando avaliação independente |
+| F03 Compra/pagamento | [Spec](docs/features/F03/spec.md) | [Plano](docs/features/F03/plan.md) | [Contrato](docs/features/F03/contract.md) | [Aprovada — 5 AC + CF02/CF03](docs/features/F03/reports/2026-12-02T225722-0300-97ae509.md) |
 | F04 API de parceiros | [Spec](docs/features/F04/spec.md) | [Plano](docs/features/F04/plan.md) | [Contrato](docs/features/F04/contract.md) | Pendente |
 | F05 Check-in | [Spec](docs/features/F05/spec.md) | [Plano](docs/features/F05/plan.md) | [Contrato](docs/features/F05/contract.md) | Pendente |
 | F06 Cancelamento | [Spec](docs/features/F06/spec.md) | [Plano](docs/features/F06/plan.md) | [Contrato](docs/features/F06/contract.md) | Pendente |
@@ -92,4 +92,6 @@ Para experimentar: entre como organizador, crie/publice evento; saia e entre com
 
 Alvos do worker: 3s/35s, consulta a cada 100ms. A reserva HTTP não espera esses prazos. Durante parada intencional, jobs permanecem pendentes e são recuperados após reinício; essa indisponibilidade é testada separadamente dos prazos normais. [Validação F03 do implementador](docs/features/F03/implementation-validation.md).
 
-Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. Após aprovação independente da F03, parar: W4/F04+F05 exige nova autorização e implementação paralela conforme o plano.
+Avaliação independente F03 do commit `97ae5093d2179105cbd955dcf28da05a5b9f0996`: cinco AC e CF02/CF03 PASS, 29 testes e provas de reinício aprovados. Harness próprio registrou compra em 6,683 ms, pagamentos rápidos em cerca de 3,08s e lentos em 35,14s, duas rodadas de 30 compras para cinco vagas, vinte disputas de edição/compra e repetição concorrente do job sem duplicidade. Evidências HTTP/HTML/SQL sanitizadas no [relatório](docs/features/F03/reports/2026-12-02T225722-0300-97ae509.md); não houve inspeção visual pelo avaliador. Relatório preservado após seu commit.
+
+Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. F03 aprovada; trabalho parado antes da W4/F04+F05, que exige nova autorização e implementação paralela conforme o plano.

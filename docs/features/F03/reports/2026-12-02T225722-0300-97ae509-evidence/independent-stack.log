@@ -1,0 +1,149 @@
+ Image catraca08-independent-f03-97ae509-worker Building 
+ Image catraca08-independent-f03-97ae509-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.02kB done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile
+#2 transferring dockerfile: 213B done
+#2 DONE 0.0s
+
+#3 [web internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [web internal] load .dockerignore
+#4 transferring context: 116B done
+#4 DONE 0.0s
+
+#5 [web internal] load build context
+#5 transferring context: 4.60kB done
+#5 DONE 0.0s
+
+#6 [worker 1/5] FROM docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+#6 resolve docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c 0.0s done
+#6 DONE 0.0s
+
+#7 [worker 2/5] WORKDIR /app
+#7 CACHED
+
+#8 [worker 3/5] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [worker 4/5] RUN npm ci --omit=dev
+#9 CACHED
+
+#10 [worker 5/5] COPY --chown=node:node . .
+#10 CACHED
+
+#11 [web] exporting to image
+#11 exporting layers
+#11 exporting layers done
+#11 exporting manifest sha256:cf47f69dc3e5ceb4b8c24a0035612b77bc8cc54f561c0519b622a4d3a37315cd 0.0s done
+#11 exporting config sha256:338c63383a0fb5cf46291ff9479bdfcc05ccd8d2f4721d64397dc4b8702301bb 0.0s done
+#11 exporting attestation manifest sha256:45f8b2ca147db448a405aa1320e291fd7b741264586aac14b46c9a13bf73bfc1 0.1s done
+#11 exporting manifest list sha256:2d85b93c54e376e7d6f82f320cc99a76e73184ad5c93bd742307bd8c8602b8be 0.0s done
+#11 naming to docker.io/library/catraca08-independent-f03-97ae509-web:latest
+#11 naming to docker.io/library/catraca08-independent-f03-97ae509-web:latest done
+#11 unpacking to docker.io/library/catraca08-independent-f03-97ae509-web:latest 0.0s done
+#11 DONE 0.3s
+
+#12 [worker] exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:1ed6842967c6bd99ce1d0841f8f880993c0de9a68440d0108e2aab7b2d61a120 0.0s done
+#12 exporting config sha256:0de4744eba53af5862ddab04a29cf8f8de39150902d74fca12babc543a02263a 0.0s done
+#12 exporting attestation manifest sha256:ee26e7198f8290713e13e594134e1ea4aaa0e8ba80dd2bbcf28f35aa8ef0e82c 0.1s done
+#12 exporting manifest list sha256:ec7c0a24a40a2e6b879c387e8687915da13d4f209f3a099b92dbad44d5aed256 0.0s done
+#12 naming to docker.io/library/catraca08-independent-f03-97ae509-worker:latest 0.0s done
+#12 unpacking to docker.io/library/catraca08-independent-f03-97ae509-worker:latest 0.0s done
+#12 DONE 0.3s
+
+#13 [worker] resolving provenance for metadata file
+#13 DONE 0.0s
+
+#14 [web] resolving provenance for metadata file
+#14 DONE 0.0s
+ Image catraca08-independent-f03-97ae509-worker Built 
+ Image catraca08-independent-f03-97ae509-web Built 
+ Network catraca08-independent-f03-97ae509_default Creating 
+ Network catraca08-independent-f03-97ae509_default Created 
+ Container catraca08-independent-f03-97ae509-db-1 Creating 
+ Container catraca08-independent-f03-97ae509-db-1 Created 
+ Container catraca08-independent-f03-97ae509-web-1 Creating 
+ Container catraca08-independent-f03-97ae509-web-1 Created 
+ Container catraca08-independent-f03-97ae509-worker-1 Creating 
+ Container catraca08-independent-f03-97ae509-worker-1 Created 
+Attaching to db-1, web-1, worker-1
+ Container catraca08-independent-f03-97ae509-db-1 Starting 
+ Container catraca08-independent-f03-97ae509-db-1 Started 
+ Container catraca08-independent-f03-97ae509-db-1 Waiting 
+db-1  | The files belonging to this database system will be owned by user "postgres".
+db-1  | This user must also own the server process.
+db-1  | 
+db-1  | The database cluster will be initialized with locale "en_US.utf8".
+db-1  | The default database encoding has accordingly been set to "UTF8".
+db-1  | The default text search configuration will be set to "english".
+db-1  | 
+db-1  | Data page checksums are disabled.
+db-1  | 
+db-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+db-1  | creating subdirectories ... ok
+db-1  | selecting dynamic shared memory implementation ... posix
+db-1  | selecting default "max_connections" ... 100
+db-1  | selecting default "shared_buffers" ... 128MB
+db-1  | selecting default time zone ... UTC
+db-1  | creating configuration files ... ok
+db-1  | running bootstrap script ... ok
+db-1  | sh: locale: not found
+db-1  | 2026-12-03 01:57:45.366 UTC [36] WARNING:  no usable system locales were found
+db-1  | performing post-bootstrap initialization ... ok
+db-1  | initdb: warning: enabling "trust" authentication for local connections
+db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+db-1  | syncing data to disk ... ok
+db-1  | 
+db-1  | 
+db-1  | Success. You can now start the database server using:
+db-1  | 
+db-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+db-1  | 
+db-1  | waiting for server to start....2026-12-03 01:57:45.809 UTC [42] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1  | 2026-12-03 01:57:45.812 UTC [42] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-03 01:57:45.813 UTC [45] LOG:  database system was shut down at 2026-12-03 01:57:45 UTC
+db-1  | 2026-12-03 01:57:45.816 UTC [42] LOG:  database system is ready to accept connections
+db-1  |  done
+db-1  | server started
+db-1  | CREATE DATABASE
+db-1  | 
+db-1  | 
+db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+db-1  | 
+db-1  | waiting for server to shut down...2026-12-03 01:57:45.952 UTC [42] LOG:  received fast shutdown request
+db-1  | .2026-12-03 01:57:45.952 UTC [42] LOG:  aborting any active transactions
+db-1  | 2026-12-03 01:57:45.955 UTC [42] LOG:  background worker "logical replication launcher" (PID 48) exited with exit code 1
+db-1  | 2026-12-03 01:57:45.955 UTC [43] LOG:  shutting down
+db-1  | 2026-12-03 01:57:45.955 UTC [43] LOG:  checkpoint starting: shutdown immediate
+db-1  | 2026-12-03 01:57:45.963 UTC [43] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.001 s, total=0.008 s; sync files=301, longest=0.001 s, average=0.000 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942C08, redo lsn=0/1942C08
+db-1  | 2026-12-03 01:57:45.972 UTC [42] LOG:  database system is shut down
+db-1  |  done
+db-1  | server stopped
+db-1  | 
+db-1  | PostgreSQL init process complete; ready for start up.
+db-1  | 
+db-1  | 2026-12-03 01:57:46.071 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1  | 2026-12-03 01:57:46.071 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-03 01:57:46.071 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-03 01:57:46.073 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-03 01:57:46.074 UTC [64] LOG:  database system was shut down at 2026-12-03 01:57:45 UTC
+db-1  | 2026-12-03 01:57:46.077 UTC [1] LOG:  database system is ready to accept connections
+ Container catraca08-independent-f03-97ae509-db-1 Healthy 
+ Container catraca08-independent-f03-97ae509-web-1 Starting 
+ Container catraca08-independent-f03-97ae509-web-1 Started 
+ Container catraca08-independent-f03-97ae509-web-1 Waiting 
+ Container catraca08-independent-f03-97ae509-web-1 Healthy 
+ Container catraca08-independent-f03-97ae509-worker-1 Starting 
+ Container catraca08-independent-f03-97ae509-worker-1 Started 
+ Container catraca08-independent-f03-97ae509-db-1 Waiting 
+ Container catraca08-independent-f03-97ae509-worker-1 Waiting 
+ Container catraca08-independent-f03-97ae509-web-1 Waiting 
+ Container catraca08-independent-f03-97ae509-web-1 Healthy 
+ Container catraca08-independent-f03-97ae509-db-1 Healthy 
+ Container catraca08-independent-f03-97ae509-worker-1 Healthy 

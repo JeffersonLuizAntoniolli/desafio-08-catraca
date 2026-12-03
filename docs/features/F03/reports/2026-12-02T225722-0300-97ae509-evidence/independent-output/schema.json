@@ -1,0 +1,150 @@
+[
+  {
+    "table_name": "events",
+    "column_name": "id"
+  },
+  {
+    "table_name": "events",
+    "column_name": "owner_id"
+  },
+  {
+    "table_name": "events",
+    "column_name": "name"
+  },
+  {
+    "table_name": "events",
+    "column_name": "starts_at"
+  },
+  {
+    "table_name": "events",
+    "column_name": "location"
+  },
+  {
+    "table_name": "events",
+    "column_name": "capacity"
+  },
+  {
+    "table_name": "events",
+    "column_name": "price_cents"
+  },
+  {
+    "table_name": "events",
+    "column_name": "state"
+  },
+  {
+    "table_name": "events",
+    "column_name": "created_at"
+  },
+  {
+    "table_name": "payment_jobs",
+    "column_name": "ticket_id"
+  },
+  {
+    "table_name": "payment_jobs",
+    "column_name": "due_at"
+  },
+  {
+    "table_name": "payment_jobs",
+    "column_name": "simulated_result"
+  },
+  {
+    "table_name": "payment_jobs",
+    "column_name": "state"
+  },
+  {
+    "table_name": "payment_jobs",
+    "column_name": "processed_at"
+  },
+  {
+    "table_name": "schema_migrations",
+    "column_name": "version"
+  },
+  {
+    "table_name": "schema_migrations",
+    "column_name": "checksum"
+  },
+  {
+    "table_name": "schema_migrations",
+    "column_name": "applied_at"
+  },
+  {
+    "table_name": "sessions",
+    "column_name": "token_hash"
+  },
+  {
+    "table_name": "sessions",
+    "column_name": "user_id"
+  },
+  {
+    "table_name": "sessions",
+    "column_name": "csrf"
+  },
+  {
+    "table_name": "sessions",
+    "column_name": "expires_at"
+  },
+  {
+    "table_name": "tickets",
+    "column_name": "id"
+  },
+  {
+    "table_name": "tickets",
+    "column_name": "event_id"
+  },
+  {
+    "table_name": "tickets",
+    "column_name": "buyer_email"
+  },
+  {
+    "table_name": "tickets",
+    "column_name": "participant_id"
+  },
+  {
+    "table_name": "tickets",
+    "column_name": "channel"
+  },
+  {
+    "table_name": "tickets",
+    "column_name": "code"
+  },
+  {
+    "table_name": "tickets",
+    "column_name": "status"
+  },
+  {
+    "table_name": "tickets",
+    "column_name": "price_cents"
+  },
+  {
+    "table_name": "tickets",
+    "column_name": "checked_in_at"
+  },
+  {
+    "table_name": "tickets",
+    "column_name": "created_at"
+  },
+  {
+    "table_name": "users",
+    "column_name": "id"
+  },
+  {
+    "table_name": "users",
+    "column_name": "name"
+  },
+  {
+    "table_name": "users",
+    "column_name": "email"
+  },
+  {
+    "table_name": "users",
+    "column_name": "password_hash"
+  },
+  {
+    "table_name": "users",
+    "column_name": "role"
+  },
+  {
+    "table_name": "users",
+    "column_name": "created_at"
+  }
+]

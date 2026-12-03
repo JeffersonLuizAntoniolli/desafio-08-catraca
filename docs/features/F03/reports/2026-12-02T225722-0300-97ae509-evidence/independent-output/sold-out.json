@@ -1,0 +1,8 @@
+{
+  "method": "POST",
+  "path": "/events/73439371-21d9-4da1-9e74-0f27aec22056/purchases",
+  "status": 409,
+  "location": null,
+  "ms": 2.2216669999979786,
+  "body": "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n    <title>Ingressos esgotados — Catraca</title><link rel=\"stylesheet\" href=\"/style.css\"></head>\n    <body><header><a href=\"/\">Catraca</a><nav aria-label=\"Navegação principal\"><a href=\"/account\">Minha conta</a> · <a href=\"/my-tickets\">Meus ingressos</a>\n       <form method=\"post\" action=\"/logout\"><input type=\"hidden\" name=\"_csrf\" value=\"[REDACTED]\"><button type=\"submit\">Sair</button></form></nav></header>\n    <main><h1>Ingressos esgotados</h1><p><a href=\"/\">Voltar aos eventos</a></p></main></body></html>"
+}

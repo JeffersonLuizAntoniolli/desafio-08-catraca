@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/",
+  "status": 200,
+  "location": null,
+  "ms": 7.469740000000002,
+  "body": "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n    <title>Eventos — Catraca</title><link rel=\"stylesheet\" href=\"/style.css\"></head>\n    <body><header><a href=\"/\">Catraca</a><nav aria-label=\"Navegação principal\"><a href=\"/account\">Minha conta</a> · <a href=\"/my-tickets\">Meus ingressos</a>\n       <form method=\"post\" action=\"/logout\"><input type=\"hidden\" name=\"_csrf\" value=\"[REDACTED]\"><button type=\"submit\">Sair</button></form></nav></header>\n    <main><h1>Eventos</h1><article><h2>AC03-01 ownership</h2>\n      <p>13/12/2026, 01:59 UTC · Laboratorio independente</p>\n      <p>Preço: R$ 12,34 · Lotação: 3 · Vagas disponíveis: 2</p>\n      <form method=\"post\" action=\"/events/1fa6a983-be2b-4ec2-9b55-b62b8075b2e6/purchases\"><input type=\"hidden\" name=\"_csrf\" value=\"[REDACTED]\">\n        <label for=\"card-1fa6a983-be2b-4ec2-9b55-b62b8075b2e6\">Cartão simulado (16 dígitos)</label><input id=\"card-1fa6a983-be2b-4ec2-9b55-b62b8075b2e6\" name=\"cardNumber\" inputmode=\"numeric\" pattern=\"[0-9]{16}\" minlength=\"16\" maxlength=\"16\" autocomplete=\"off\" required>\n        <p>Somente simulação: finais 0001/0003 aprovam; 0002/0004 e outros recusam. Não use cartão real.</p>\n        <button type=\"submit\">Comprar ingresso</button></form></article></main></body></html>"
+}

@@ -1,0 +1,175 @@
+[
+  {
+    "label": "AC03-01 CF02",
+    "status": "PASS",
+    "responseMs": 6.683300000000031,
+    "sql": {
+      "capacity": 3,
+      "price_cents": 1234,
+      "occupied": 2,
+      "tickets": 2,
+      "jobs": 2
+    },
+    "sessionIdentity": true,
+    "ownerStatus": 200,
+    "outsiderStatus": 404
+  },
+  {
+    "label": "AC03-02",
+    "status": "PASS",
+    "gateway": [
+      {
+        "ending": "0001",
+        "status": "confirmed",
+        "httpObservedSeconds": 3.08123754,
+        "sqlSeconds": 3.058589
+      },
+      {
+        "ending": "0002",
+        "status": "declined",
+        "httpObservedSeconds": 3.081379258,
+        "sqlSeconds": 3.056271
+      },
+      {
+        "ending": "0003",
+        "status": "confirmed",
+        "httpObservedSeconds": 35.132135726,
+        "sqlSeconds": 35.091836
+      },
+      {
+        "ending": "0004",
+        "status": "declined",
+        "httpObservedSeconds": 35.142184846,
+        "sqlSeconds": 35.090206
+      },
+      {
+        "ending": "8276",
+        "status": "declined",
+        "httpObservedSeconds": 3.0778242959999997,
+        "sqlSeconds": 3.046548
+      }
+    ],
+    "sql": {
+      "capacity": 5,
+      "price_cents": 1234,
+      "occupied": 2,
+      "tickets": 5,
+      "jobs": 5
+    }
+  },
+  {
+    "label": "AC03-03 concurrency",
+    "round": 1,
+    "responseCounts": {
+      "303": 5,
+      "409": 25
+    },
+    "elapsedMs": 71.71774600000208,
+    "sql": {
+      "capacity": 5,
+      "price_cents": 1234,
+      "occupied": 5,
+      "tickets": 5,
+      "jobs": 5
+    }
+  },
+  {
+    "label": "AC03-03 concurrency",
+    "round": 2,
+    "responseCounts": {
+      "303": 5,
+      "409": 25
+    },
+    "elapsedMs": 39.32366699999693,
+    "sql": {
+      "capacity": 5,
+      "price_cents": 1234,
+      "occupied": 5,
+      "tickets": 5,
+      "jobs": 5
+    }
+  },
+  {
+    "label": "AC03-04 CF03 price",
+    "oldPrices": [
+      1234,
+      1234
+    ],
+    "newPrice": 2200,
+    "sql": {
+      "capacity": 3,
+      "price_cents": 2200,
+      "occupied": 3,
+      "tickets": 3,
+      "jobs": 3
+    }
+  },
+  {
+    "label": "AC03-04 CF03 races",
+    "rounds": 20,
+    "outcomes": {
+      "capacity=1 occupied=1": 10,
+      "capacity=2 occupied=2": 10
+    }
+  },
+  {
+    "label": "AC03-05 duplicate",
+    "ending": "0001",
+    "firstProcessors": 1,
+    "status": "confirmed",
+    "sql": {
+      "capacity": 5,
+      "price_cents": 1234,
+      "occupied": 1,
+      "tickets": 1,
+      "jobs": 1
+    }
+  },
+  {
+    "label": "AC03-05 duplicate",
+    "ending": "0002",
+    "firstProcessors": 1,
+    "status": "declined",
+    "sql": {
+      "capacity": 5,
+      "price_cents": 1234,
+      "occupied": 1,
+      "tickets": 2,
+      "jobs": 2
+    }
+  },
+  {
+    "label": "AC03-05 terminal protection",
+    "status": "PASS",
+    "fixtures": [
+      "confirmed",
+      "declined",
+      "cancelled",
+      "refunded"
+    ]
+  },
+  {
+    "label": "PAN persistence",
+    "status": "PASS",
+    "ticketAndJobRowsInspected": true,
+    "cardColumns": [
+      {
+        "table_name": "tickets",
+        "column_name": "participant_id"
+      }
+    ]
+  },
+  {
+    "label": "FINAL",
+    "result": "PASS",
+    "criteria": [
+      "AC03-01",
+      "AC03-02",
+      "AC03-03",
+      "AC03-04",
+      "AC03-05",
+      "CF02",
+      "CF03"
+    ]
+  }
+]
