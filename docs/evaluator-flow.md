@@ -38,3 +38,7 @@ seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w '%{http_code}\n' \
 ```
 
 Testar também precedência combinada de erros, proteção por HTTP direto, outros cartões válidos e inválidos, edição com data passada e tentativa de republicar cancelado conforme contratos. Esses testes cobrem regras obrigatórias além da sequência demonstrativa. Falha em qualquer passo de produto torna a entrega incompleta, mesmo com relatórios isolados verdes.
+
+## Resultado local W6/F07
+
+No commit `277fb2360e3d9c4e41cb6bca04f74c0a8cab833b`, os passos operacionais/funcionais 1–17 foram exercitados em clone limpo da feature, com 46 testes, compras pelos dois canais, prazos reais, duas rodadas de carga e down/up preservando dados/seed. O gate de entrega continua exit 2: auditoria formal do passo 18 e execução na main final ainda dependem dos PRs reais. [Reavaliação independente](features/F07/reports/20261203T143900-0300-277fb23.md). Isso não declara os 18 passos integralmente aprovados na main.

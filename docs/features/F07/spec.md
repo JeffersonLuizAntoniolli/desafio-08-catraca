@@ -1,6 +1,6 @@
 # F07 — Painel e fechamento integrado: especificação
 
-Status: implementado localmente; avaliação pendente. [PRD](../../PRD.md) · [Plano](plan.md) · [Contrato](contract.md).
+Status: implementado e validado localmente. AC07-01–03 e CF13–17 PASS na avaliação independente; AC07-04 BLOCKED por main final/PRs pendentes. Não é aprovação integral da feature. [PRD](../../PRD.md) · [Plano](plan.md) · [Contrato](contract.md).
 
 ## Interfaces e dependências
 Consome: F02, F03, F04, F05, F06.

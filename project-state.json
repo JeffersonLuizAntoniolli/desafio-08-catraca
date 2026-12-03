@@ -281,7 +281,11 @@
       "spec": "docs/features/F07/spec.md",
       "plan": "docs/features/F07/plan.md",
       "contract": "docs/features/F07/contract.md",
-      "latestEvaluation": null,
+      "latestEvaluation": "docs/features/F07/reports/20261203T143900-0300-277fb23.md",
+      "evaluatedCommit": "277fb2360e3d9c4e41cb6bca04f74c0a8cab833b",
+      "evaluationResult": "BLOCKED",
+      "localFunctionalValidation": { "result": "PASS", "tests": 46, "fullFlow": "PASS", "restart": "PASS", "productGateExitCode": 2 },
+      "deliveryBlockers": ["PRs reais mergeados", "Validação da main final conforme AC07-04"],
       "criteria": [
         {
           "id": "AC07-01",

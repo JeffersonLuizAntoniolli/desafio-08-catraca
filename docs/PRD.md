@@ -1,6 +1,6 @@
 # PRD — Catraca
 
-Estado: F01–F06 implementadas e aprovadas por avaliação independente; F07 implementada localmente, aguardando avaliação e fechamento formal. W4 integrada localmente, com PRs ainda pendentes. Estado detalhado em [project-state.json](../project-state.json).
+Estado: F01–F06 implementadas e aprovadas por avaliação independente; F07 com painel e fluxo local validados independentemente; AC07-04 bloqueado pelo fechamento formal de main/PRs. W4 integrada localmente, com PRs ainda pendentes. Estado detalhado em [project-state.json](../project-state.json).
 Fonte: [enunciado Full Cycle](https://plataforma.fullcycle.com.br/courses/a091b0fe-a5c6-4287-a3d3-1ec61defcfd3/420/224/266/conteudos?projeto=70&fase=311), conferido em 02/12/2026 (America/Sao_Paulo).
 
 ## Objetivo e usuários
