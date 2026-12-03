@@ -1,6 +1,6 @@
 # Waves e integração
 
-W0 preparada; F01–F06 aprovadas por avaliação independente. W4 implementada por agentes em paralelo, reunida em `integration/w4`; [coordenação e evidências](w4-coordination.md). W5/F06 concluída localmente em `feature/f06` sobre a integração W4, com [avaliação independente](features/F06/reports/20261203T141504-0300-f02c0c8.md) e regressão; W6/F07 implementada na feature/f07, painel e fluxo local validados independentemente; fechamento formal AC07-04 bloqueado por main/PRs. Main preservada na base W3; publicação e PRs continuam pendentes de autorização.
+W0 preparada; F01–F06 aprovadas por avaliação independente. W4 implementada por agentes em paralelo, reunida em `integration/w4`; [coordenação e evidências](w4-coordination.md). W5/F06 concluída localmente em `feature/f06` sobre a integração W4, com [avaliação independente](features/F06/reports/20261203T141504-0300-f02c0c8.md) e regressão; W6/F07 implementada na feature/f07, painel e fluxo local validados independentemente; fechamento AC07-04 em nova avaliação da main publicada. PRs reais autorizados em 03/12/2026 e integrados preservando as datas originais.
 
 | Wave | Trabalho | Pré-condição | Critério de saída |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Cada branch precisa de **ao menos dois commits reais**: um de progresso inicial 
 
 ## Limite atual de publicação
 
-Não criar remoto, fork, push nem PR nesta etapa. As branches e seus commits serão preservados localmente. Quando a publicação for autorizada, publicar a base W3 e as branches, abrir os PRs contra main e integrá-los via GitHub, depois validar o conjunto. **Não antecipar os commits da wave na main publicada**, pois os PRs precisam conter as mudanças reais.
+Publicação autorizada em 03/12/2026. A base W3 foi publicada primeiro; F04/F05 originaram PRs reais contra main e foram integradas via GitHub. Branches, commits e datas originais preservados; validar o conjunto após as integrações finais. **Não antecipar os commits da wave na main publicada**, pois os PRs precisam conter as mudanças reais.
 
 Se ainda não houver autorização para publicar ao fim da W4, validar a união numa branch local `integration/w4`, preservando a main na base e as duas branches. Dependências posteriores podem aguardar ou usar a integração local, desde que se mantenha o histórico original necessário aos PRs. A entrega só estará completa quando os PRs reais estiverem mergeados e seus links no README.
 

@@ -12,5 +12,4 @@ if [[ "$mode" == --planning ]]; then exit 0; fi
 bash scripts/acceptance.sh all
 bash scripts/final-flow.sh
 if [[ "$mode" == --implemented ]]; then exit 0; fi
-echo 'GATE DE ENTREGA BLOQUEADO: PRs reais mergeados e validação da main final ainda pendentes.' >&2
-exit 2
+bash scripts/delivery-gate.sh

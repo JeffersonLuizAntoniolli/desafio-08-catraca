@@ -12,8 +12,9 @@ assert.equal(ids.size, state.features.length, 'IDs de features duplicados');
 assert.ok(ids.size >= 5, 'Mínimo de cinco features');
 assert.ok(['planning', 'implementation'].includes(state.phase));
 const authorized = new Set(state.authorizedFeatures || []);
-assert.equal(state.publicationAuthorized, false);
-assert.ok(['blocked_not_implemented', 'blocked_remaining_features', 'blocked_delivery'].includes(state.productGate));
+assert.equal(typeof state.publicationAuthorized, 'boolean');
+assert.equal(state.platformSubmissionAuthorized ?? false, false);
+assert.ok(['blocked_not_implemented', 'blocked_remaining_features', 'blocked_delivery', 'pending_final_validation', 'passed'].includes(state.productGate));
 const byId = new Map(state.features.map(f => [f.id, f]));
 const coveredRules = new Set();
 const criteria = new Set();
@@ -58,7 +59,16 @@ for (const id of state.parallelWave.features) {
   assert.equal(byId.get(id).wave, state.parallelWave.wave);
   assert.ok(!byId.get(id).dependsOn.some(d => state.parallelWave.features.includes(d)));
 }
-assert.deepEqual(state.parallelWave.pullRequests, []);
+if (!state.publicationAuthorized) assert.deepEqual(state.parallelWave.pullRequests, []);
+else {
+  assert.equal(state.parallelWave.pullRequests.length, 2);
+  for (const pr of state.parallelWave.pullRequests) {
+    assert.ok(state.parallelWave.features.includes(pr.feature));
+    assert.match(pr.url, /^https:\/\/github\.com\/JeffersonLuizAntoniolli\/desafio-08-catraca\/pull\/\d+$/);
+    assert.equal(pr.merged, true);
+    assert.match(pr.mergeCommit, /^[a-f0-9]{40}$/);
+  }
+}
 
 const files = [];
 function walk(dir) {

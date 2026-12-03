@@ -58,3 +58,7 @@ Comando `bash docs/w4-evidence/run-gates.sh`, que executa o gate padrão e captu
 [Log integral](w4-evidence/gates.log), [código de saída](w4-evidence/gates-exit.txt), [início UTC](w4-evidence/gates-started-utc.txt), [fim UTC](w4-evidence/gates-ended-utc.txt) e [wrapper reproduzível](w4-evidence/run-gates.sh). O gate retorna **2**, intencionalmente, após os testes: F06/F07, fluxo final e PRs reais continuam pendentes. O wrapper retorna 0 apenas quando observa esse bloqueio esperado. A stack descartável `catraca08-acceptance-w4-4800` foi encerrada pelo trap, sem dados de teste no produto.
 
 Main preservada em `08145fa720091b279159dcfee21bd9dcff0e6bfa`, branches de features preservadas e nenhuma publicação/submissão. O próximo escopo é F06, somente após nova instrução do usuário. A futura publicação precisa abrir PRs reais das duas branches contra a main base e preservar o histórico de sobreposição acima.
+
+## Publicação autorizada em 03/12/2026
+
+As restrições anteriores descrevem o histórico da etapa local. Após autorização posterior, a base W3 foi publicada, [PR F04 #1](https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/1) e [PR F05 #2](https://github.com/JeffersonLuizAntoniolli/desafio-08-catraca/pull/2) foram criados e mergeados. Nenhum commit foi reescrito. O conflito no script de aceitação foi resolvido preservando ambos os conjuntos; 38/38 testes F01–F05 passaram antes do merge F04. F06/F07 seguem por seus PRs, e a main completa recebe nova avaliação independente. Nenhum envio à Full Cycle autorizado.

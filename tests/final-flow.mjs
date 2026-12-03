@@ -105,5 +105,5 @@ pass(16, '401 nas três rotas, 422 cartão numérico e 404 ingresso ausente');
 const state = JSON.parse(await readFile('project-state.json', 'utf8'));
 assert.equal(state.features.length, 7);
 for (const feature of state.features) for (const file of [feature.spec, feature.plan, feature.contract]) assert.ok((await readFile(file, 'utf8')).length > 0);
-console.log(JSON.stringify({ step: 18, result: 'BLOCKED', evidence: 'Auditoria local executada; PRs mergeados e validação da main final não autorizados nesta etapa', pullRequests: state.parallelWave.pullRequests.length }));
-console.log('PASS LOCAL: passos funcionais 2–16; ciclo operacional 1/17 no runner; fechamento formal 18 pendente');
+console.log(JSON.stringify({ step: 18, result: 'PENDING_EXTERNAL_CHECK', evidence: 'Documentos locais presentes; scripts/delivery-gate.sh verifica main publicada, PRs e histórico real após o fluxo', pullRequests: state.parallelWave.pullRequests.length }));
+console.log('PASS LOCAL: passos funcionais 2–16; ciclo operacional 1/17 no runner; auditoria GitHub no gate completo');

@@ -1,6 +1,6 @@
 # Fluxo obrigatório do avaliador
 
-Fonte: enunciado Full Cycle, fase 311. Execução local disponível em `bash scripts/final-flow.sh`; resultados devem constar do relatório com hash. Esta lista não é evidência de execução. Main final e PRs do passo 18 permanecem pendentes de publicação autorizada. Não reduzir os atrasos padrão durante este aceite. Cada passo terá log/assertions e, para os fluxos visuais, evidência da interface.
+Fonte: enunciado Full Cycle, fase 311. Execução local disponível em `bash scripts/final-flow.sh`; resultados devem constar do relatório com hash. Esta lista não é evidência de execução. Publicação autorizada: o passo 18 é verificado por scripts/delivery-gate.sh contra o GitHub e o histórico Git; nova avaliação independente executa o roteiro na main. Não reduzir os atrasos padrão durante este aceite. Cada passo terá log/assertions e, para os fluxos visuais, evidência da interface.
 
 Variáveis para execução manual: WEB e API `http://localhost:3188`; KEY conforme README; A/B/participante da seed. Datas no mês seguinte. IDs capturados das respostas, nunca fixos.
 

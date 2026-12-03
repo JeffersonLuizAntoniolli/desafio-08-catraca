@@ -1,6 +1,7 @@
 import express from 'express';
 import { timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
 import { authenticate, createSession, findSession, registerParticipant, validateRegistration } from '../services/identity.mjs';
 import { page, authForm, escape } from './html.mjs';
 import { eventsRouter, publicEventsHandler } from './events.mjs';
@@ -8,6 +9,7 @@ import { registerTicketRoutes } from './tickets.mjs';
 import { partnersRouter } from './partners.mjs';
 
 export function createApp(pool) {
+  const productReady = JSON.parse(readFileSync(new URL('../../project-state.json', import.meta.url), 'utf8')).productGate === 'passed';
   const app = express();
   app.disable('x-powered-by');
   app.use((_req, res, next) => {
@@ -18,7 +20,7 @@ export function createApp(pool) {
   app.get('/health', async (_req, res) => {
     try {
       await pool.query('SELECT 1');
-      res.json({ status: 'ok', database: 'ready', phase: 'F07', productReady: false });
+      res.json({ status: 'ok', database: 'ready', phase: 'F07', productReady });
     } catch { res.status(503).json({ status: 'unavailable', database: 'unavailable', productReady: false }); }
   });
   app.get('/style.css', (_req, res) => res.sendFile(fileURLToPath(new URL('./style.css', import.meta.url))));
