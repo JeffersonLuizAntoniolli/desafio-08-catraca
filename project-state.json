@@ -24,11 +24,12 @@
       "name": "Identidade e acesso",
       "wave": 1,
       "dependsOn": [],
-      "status": "awaiting_evaluation",
+      "status": "completed",
       "spec": "docs/features/F01/spec.md",
       "plan": "docs/features/F01/plan.md",
       "contract": "docs/features/F01/contract.md",
-      "latestEvaluation": null,
+      "latestEvaluation": "docs/features/F01/reports/20261202T222107-5368403.md",
+      "evaluatedCommit": "5368403802178d04b8cc44718a6df30670d00a1b",
       "criteria": [
         {
           "id": "AC01-01",

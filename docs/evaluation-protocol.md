@@ -1,6 +1,6 @@
 # Avaliação independente e evidências
 
-Protocolo planejado, ainda sem avaliações de funcionalidades. O verificador documental não é um avaliador de produto.
+Protocolo em uso; avaliações realizadas constam em project-state.json. O verificador documental não é um avaliador de produto.
 
 1. Implementador entrega um commit e muda estado para `awaiting_evaluation`.
 2. Avaliador é outro agente/sessão com contexto novo, sem histórico do implementador. Recebe apenas localização do repositório, commit, instruções AGENTS, PRD e spec/plano/contrato. Lê os artefatos por conta própria, prepara ambiente e executa verificações; não recebe uma conclusão pronta.

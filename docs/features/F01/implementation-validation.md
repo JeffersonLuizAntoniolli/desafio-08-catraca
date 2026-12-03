@@ -14,6 +14,6 @@ Cobertura: cadastro e formulários HTML, campos inválidos/duplicados, login/log
 
 F02 não foi implementada: não há tabelas, listagem ou criação de eventos. A F01 protege o prefixo /organizer; autorização de propriedade de evento será exercitada com F02.
 
-## Próximo verificador
+## Avaliação independente posterior
 
-Um avaliador em contexto novo verificará o commit da implementação e criará relatório com evidências em reports/. Somente esse relatório pode mudar o estado para completed. Gate completo do desafio continua bloqueado pelas features restantes e pelos PRs futuros.
+Um avaliador em contexto novo verificou o commit 5368403802178d04b8cc44718a6df30670d00a1b em worktree limpo e aprovou AC01-01/02/03 no [relatório](reports/20261202T222107-5368403.md). O estado foi atualizado com base nessa avaliação, não nesta nota do implementador. O gate completo executou os testes atuais e retornou 2 pelo escopo restante, como esperado; continua bloqueado pelas features restantes e pelos PRs futuros.

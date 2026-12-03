@@ -1,6 +1,6 @@
 # Waves e integração
 
-W0 preparada e W1/F01 autorizada nesta etapa. F02–F07 seguem como plano, sem implementação autorizada. Publicação continua pendente de autorização.
+W0 preparada e W1/F01 concluída com os três itens aprovados em avaliação independente. F02–F07 seguem como plano, sem implementação autorizada. Publicação continua pendente de autorização.
 
 | Wave | Trabalho | Pré-condição | Critério de saída |
 |---|---|---|---|

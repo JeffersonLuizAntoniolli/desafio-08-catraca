@@ -1,6 +1,6 @@
 # PRD — Catraca
 
-Estado: W0 preparada; W1/F01 autorizada e em avaliação. F02–F07 não iniciadas. Estado detalhado em [project-state.json](../project-state.json).
+Estado: W0 preparada; W1/F01 implementada e aprovada por avaliador independente. F02–F07 não iniciadas. Estado detalhado em [project-state.json](../project-state.json).
 Fonte: [enunciado Full Cycle](https://plataforma.fullcycle.com.br/courses/a091b0fe-a5c6-4287-a3d3-1ec61defcfd3/420/224/266/conteudos?projeto=70&fase=311), conferido em 02/12/2026 (America/Sao_Paulo).
 
 ## Objetivo e usuários

@@ -2,6 +2,8 @@
 
 Autorização de implementação recebida para W1/F01; dependência W0 preparada. Base local 62bfec5; branch feature/f01. Parar antes da F02.
 
+Fechamento: implementação 5368403 avaliada em contexto novo; AC01-01/02/03 PASS. [Relatório](reports/20261202T222107-5368403.md). Etapas abaixo cumpridas para F01; integração somente local, sem PR/publicação nesta wave sequencial.
+
 1. Confirmar dependências aprovadas no arquivo de estado e ler spec/contrato; abrir branch `feature/f01` a partir da base integrada da wave.
 2. Criar testes para cada item de [contract.md](contract.md), incluindo entrada inválida e integração indicada; confirmar que falham pela ausência da feature.
 3. Implementar apenas as interfaces e regras descritas em [spec.md](spec.md), migrations necessárias e interface funcional. Seguir ordem de locks e contratos compartilhados.
