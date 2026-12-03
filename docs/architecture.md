@@ -1,6 +1,6 @@
 # Decisões técnicas — planejamento
 
-Identidade/acesso (F01), eventos/vitrine (F02), compra/pagamento (F03), API de parceiros (F04) e check-in (F05) implementados; F06/F07 continuam planejamento. As decisões delimitam o mínimo necessário ao brief.
+Identidade/acesso (F01), eventos/vitrine (F02), compra/pagamento (F03), API de parceiros (F04), check-in (F05) e cancelamento (F06) implementados; F07 continua planejamento. As decisões delimitam o mínimo necessário ao brief.
 
 ## Stack e ambiente
 
@@ -8,9 +8,11 @@ Node.js 24 LTS, Express 5, PostgreSQL 17 e Docker Compose. Interface HTML render
 
 PostgreSQL permite reserva transacional por evento. Express mantém UI e API no mesmo processo e reaproveita os serviços. Worker Node separado implementado em F03 para o gateway simulado; jobs ficam no mesmo banco. Não há requisito para Redis, SPA, provedor de IA ou pagamento real.
 
-Base atual: `web` com F01–F05, `/health`, `db` e `worker`; migrations de users/sessions/events/tickets/payment_jobs e seed idempotente de contas. W4 não alterou migrations nem o serviço compartilhado de compra. Bind público apenas em `127.0.0.1:3188`; banco e worker sem porta publicada. `.env` opcional e ignorado; valores locais padrão permitem subir sem copiar arquivo. Docker aguarda banco saudável antes do web; o web aplica migrations/seed antes de escutar; worker aguarda web saudável e expõe healthcheck interno na porta 3001.
+Base atual: `web` com F01–F06, `/health`, `db` e `worker`; migrations de users/sessions/events/tickets/payment_jobs e seed idempotente de contas. W4/F06 não alteraram migrations nem o serviço compartilhado de compra. Bind público apenas em `127.0.0.1:3188`; banco e worker sem porta publicada. `.env` opcional e ignorado; valores locais padrão permitem subir sem copiar arquivo. Docker aguarda banco saudável antes do web; o web aplica migrations/seed antes de escutar; worker aguarda web saudável e expõe healthcheck interno na porta 3001.
 
 F04 monta o adaptador `/api/partner` antes dos parsers e das sessões da UI: chave inválida é rejeitada antes do corpo. A compra reutiliza `purchaseTicket` e não vincula conta por e-mail; consulta lê ambos os canais. F05 acrescenta somente o serviço de check-in e o formulário na gestão: lock evento -> ingresso, dono na consulta do evento, ordem literal R10 e escrita exclusiva de checked_in_at. A integração observa checkedIn na API após a operação real de check-in.
+
+F06 cancela o publicado do dono em uma transação com lock do evento, depois ingressos e jobs. Atualiza confirmed -> refunded e pending -> cancelled; preserva declined, códigos, preços e histórico de check-in. Encerra jobs ainda pendentes como processed. Repetição em cancelled não escreve novamente; worker após o lock observa evento/ingresso/job terminais. Não há fila extra ou estorno financeiro real. A UI cancelada informa zero vagas; vitrine/API excluem o evento, venda/edição/publicação/check-in já revalidam seu estado.
 
 ## Organização prevista
 
@@ -50,7 +52,7 @@ Gateway padrão: final 0001 aprova em 2–5s; 0002 recusa em 2–5s; 0003 aprova
 4. Edição de lotação, compra, resposta de pagamento, cancelamento e check-in seguem a ordem de lock **evento -> ingresso -> job**. Nenhum escritor de ocupação ignora o protocolo.
 5. Worker espera fora de transação, obtém o lock do evento antes de atualizar o ingresso e revalida status. Nunca manter transação aberta durante 35s nem bloquear job primeiro e depois evento.
 
-F02 implementa lock/edição; F03 acrescenta contagem de ingressos e a proteção de redução da lotação. A conclusão de R03 é avaliada com F03. Cancelamento futuro pode atualizar todos os ingressos na própria transação; este MVP não precisa de uma segunda fila para estorno simulado. A prova de reserva inclui carga HTTP em dois eventos novos, além da concorrência entre edição e compra.
+F02 implementa lock/edição; F03 acrescenta contagem de ingressos e a proteção de redução da lotação. A conclusão de R03 é avaliada com F03. F06 atualiza ingressos e jobs na mesma transação; este MVP não precisa de uma segunda fila para estorno simulado. A prova de reserva inclui carga HTTP em dois eventos novos, além da concorrência entre edição e compra; F06 prova também disputa compra/cancelamento e as duas ordens entre pagamento e cancelamento.
 
 ## UI e contratos internos previstos
 

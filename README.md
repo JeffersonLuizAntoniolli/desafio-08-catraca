@@ -1,6 +1,6 @@
 # Desafio 8 — Catraca
 
-**F01–F05 implementadas e aprovadas por avaliação independente. W4 reúne API de parceiros e check-in em `integration/w4`; F06/F07 e PRs reais ainda pendentes. O produto completo não está pronto para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa. Veredito independente e status em [project-state.json](project-state.json).
+**F01–F05 aprovadas; F06 implementada em validação local na branch `feature/f06`, sobre a integração W4. F07 e PRs reais ainda pendentes. O produto completo não está pronto para entrega.** Nenhuma publicação ou submissão autorizada nesta etapa. Veredito independente e status em [project-state.json](project-state.json).
 
 Enunciado: [Catraca: do brief ao produto em modo agente — Full Cycle](https://plataforma.fullcycle.com.br/courses/a091b0fe-a5c6-4287-a3d3-1ec61defcfd3/420/224/266/conteudos?projeto=70&fase=311). Projeto começa do zero, sem repositório-base.
 
@@ -8,7 +8,7 @@ Enunciado: [Catraca: do brief ao produto em modo agente — Full Cycle](https://
 
 Pré-requisitos: Git, Docker com Compose e shell bash em Linux/macOS. No Windows, usar WSL Ubuntu com integração do Docker Desktop. Node 24 e PostgreSQL 17 executam em containers; não é preciso instalar dependências Node no host nem criar `.env`.
 
-Na raiz do projeto, pelo WSL, após selecionar a branch local `integration/w4` no Git do host:
+Na raiz do projeto, pelo WSL, após selecionar a branch local `feature/f06` no Git do host:
 
 ```bash
 bash scripts/up.sh
@@ -16,20 +16,21 @@ bash scripts/gates.sh --implemented
 bash scripts/down.sh
 ```
 
-O comando de subida inicia banco/web/worker, aplica migrations e seed idempotentes antes de aceitar HTTP. F01 oferece identidade/acesso; F02 cria/edita/publica eventos; F03 permite comprar e acompanhar pagamentos; F04 oferece a API de parceiros; F05 permite check-in na gestão do evento. **Cancelamento e painel continuam pendentes**. O volume do banco é preservado no down. Nenhum serviço dos demais desafios é alterado.
+O comando de subida inicia banco/web/worker, aplica migrations e seed idempotentes antes de aceitar HTTP. F01 oferece identidade/acesso; F02 cria/edita/publica eventos; F03 permite comprar e acompanhar pagamentos; F04 oferece a API de parceiros; F05 permite check-in; F06 cancela o evento e os pagamentos de forma integrada. **Painel e validação final continuam pendentes**. O volume do banco é preservado no down. Nenhum serviço dos demais desafios é alterado.
 
-`bash scripts/gates.sh --implemented` valida documentos e roda a aceitação conjunta. `bash scripts/acceptance.sh all` executa 39 testes (11 F01 + 10 F02 + 8 F03 + 6 F04 + 3 F05 + 1 integração W4), reinício de sessões/seed e recuperação dos pagamentos após parada do worker, em stack descartável sem portas publicadas e com banco separado em memória. É possível selecionar `F01`, `F02`, `F03`, `F04`, `F05` ou `W4`. Os testes não modificam contas/eventos do ambiente local. A stack de teste é encerrada ao sair. F03 usa os tempos padrão reais (incluindo espera de 35s), sem chave ou pagamento real.
+`bash scripts/gates.sh --implemented` valida documentos e roda a aceitação conjunta. `bash scripts/acceptance.sh all` executa 43 testes (11 F01 + 10 F02 + 8 F03 + 6 F04 + 3 F05 + 1 integração W4 + 4 F06), reinício de sessões/seed e recuperação dos pagamentos após parada do worker, em stack descartável sem portas publicadas e com banco separado em memória. É possível selecionar `F01` a `F06` ou `W4`. Os testes não modificam contas/eventos do ambiente local. A stack de teste é encerrada ao sair. F03 usa tempos reais de até 35s e F06 observa até depois de 45s da compra lenta, sem chave ou pagamento real.
 
-`bash scripts/gates.sh` executa as verificações atuais e retorna exit 2 intencionalmente: F06/F07, fluxo final e PRs ainda faltam. `--planning` valida somente documentos e sintaxe. Nenhum desses resultados declara o desafio inteiro aprovado.
+`bash scripts/gates.sh` executa as verificações atuais e retorna exit 2 intencionalmente: F07, fluxo final e PRs ainda faltam. `--planning` valida somente documentos e sintaxe. Nenhum desses resultados declara o desafio inteiro aprovado.
 
 ## Endereços
 
 - Produto local: `http://localhost:3188` — vitrine pública de eventos publicados. Cadastro em `/register`, login em `/login`, conta em `/account` e área protegida em `/organizer`.
 - Eventos próprios/criação em `/organizer/events`; gestão/edição em `/organizer/events/:id`; publicação por formulário nessa mesma página. Datas exibidas e digitadas em UTC; preço em reais, armazenado em centavos.
 - Compra por formulário na vitrine (`POST /events/:id/purchases`); retorno imediato 303 para `/my-tickets/:id`, sem esperar gateway. `/my-tickets` lista apenas os ingressos do participante autenticado. Atualizar a página consulta o resultado.
-- `/health`: saúde HTTP + consulta ao PostgreSQL, com `phase: W4` e `productReady: false`. Worker tem healthcheck interno próprio na porta 3001 (não publicada).
+- `/health`: saúde HTTP + consulta ao PostgreSQL, com `phase: F06` e `productReady: false`. Worker tem healthcheck interno próprio na porta 3001 (não publicada).
 - API na mesma origem: `GET /api/partner/events`, `POST /api/partner/events/:eventId/purchases`, `GET /api/partner/tickets/:ticketId`; todas exigem `X-Api-Key`. [Payloads e erros](docs/api-contract.md).
 - Check-in por formulário na gestão ou `POST /organizer/events/:id/check-in` com `_csrf` e `code`. Somente o dono do evento pode operar; sucesso marca uso, preservando confirmed e preço. Guarda de `/organizer` rejeita visitante (401) e participante (403); evento alheio retorna 404. Compra/leitura de ingressos pela UI exigem participante.
+- Cancelamento pelo botão na gestão do evento publicado: `POST /organizer/events/:id/cancel` com `_csrf`. Restrito ao dono e irreversível; repetição é inócua. Rascunho recebe 409. Confirmados passam a refunded, pendentes a cancelled, sem remover ingressos ou histórico de check-in. O evento sai da vitrine/API e deixa de vender, editar, republicar ou aceitar check-in.
 - Banco apenas na rede Docker, sem porta no host. Opcional: `CATRACA_PORT` em `.env` altera a porta local; `.env.example` documenta valores públicos de demonstração. `.env` permanece ignorado.
 
 ## Credenciais
@@ -60,7 +61,7 @@ Chave pública de parceiro ativa no MVP local: `catraca-partner-local-only` em `
 | F03 Compra/pagamento | [Spec](docs/features/F03/spec.md) | [Plano](docs/features/F03/plan.md) | [Contrato](docs/features/F03/contract.md) | [Aprovada — 5 AC + CF02/CF03](docs/features/F03/reports/2026-12-02T225722-0300-97ae509.md) |
 | F04 API de parceiros | [Spec](docs/features/F04/spec.md) | [Plano](docs/features/F04/plan.md) | [Contrato](docs/features/F04/contract.md) | [Aprovada — 4 AC + CF04/CF05](docs/features/F04/reports/20261203T135413-0300-d90bbcb.md) |
 | F05 Check-in | [Spec](docs/features/F05/spec.md) | [Plano](docs/features/F05/plan.md) | [Contrato](docs/features/F05/contract.md) | [Aprovada — 3 AC + CF06/CF07/CF08](docs/features/F05/reports/20261203T135037-0300-04b92b5.md) |
-| F06 Cancelamento | [Spec](docs/features/F06/spec.md) | [Plano](docs/features/F06/plan.md) | [Contrato](docs/features/F06/contract.md) | Pendente |
+| F06 Cancelamento | [Spec](docs/features/F06/spec.md) | [Plano](docs/features/F06/plan.md) | [Contrato](docs/features/F06/contract.md) | Em validação; avaliação independente pendente |
 | F07 Painel/integração | [Spec](docs/features/F07/spec.md) | [Plano](docs/features/F07/plan.md) | [Contrato](docs/features/F07/contract.md) | Pendente |
 
 PRs da wave paralela: **ainda não existem**. Implementação por dois agentes e commits sobrepostos já registrados em [coordenação W4](docs/w4-coordination.md). A entrega ainda exige links de PRs F04/F05 mergeados, a criar somente após autorização para publicação. A main permanece em `08145fa`, com branches `feature/f04` e `feature/f05` preservadas e união local em `integration/w4`. Relatórios mais recentes constam no estado; null significa avaliação ainda não registrada.
@@ -69,7 +70,7 @@ PRs da wave paralela: **ainda não existem**. Implementação por dois agentes e
 
 Node 24 + Express e HTML renderizado no servidor para uma interface funcional simples. PostgreSQL oferece transações e bloqueio por evento para impedir excesso de vendas; Compose reúne os processos. A [arquitetura](docs/architecture.md) detalha e referencia as decisões.
 
-R07 usa o mesmo protocolo de lock em compra, edição de lotação e pagamento; F06 deverá mantê-lo no cancelamento. Pagamento assíncrono é um job persistido junto ao ingresso, processado por worker com atrasos simulados do enunciado. Cada avaliação é feita por um agente novo sem contexto do implementador, com relatórios imutáveis e evidências por item.
+R07 usa o mesmo protocolo de lock em compra, edição de lotação, pagamento, check-in e cancelamento. Pagamento assíncrono é um job persistido junto ao ingresso, processado por worker com atrasos simulados do enunciado. Cada avaliação é feita por um agente novo sem contexto do implementador, com relatórios imutáveis e evidências por item.
 
 F01: senhas scrypt com salt, e-mail normalizado/único, cadastro público restrito a participante, sessão persistida com token aleatório (hash no banco), cookies HttpOnly/SameSite=Lax, rotação no login, revogação no logout, expiração e CSRF. Senha de cadastro: 8–128 caracteres. [Detalhes e limites](docs/features/F01/spec.md).
 
@@ -99,4 +100,6 @@ F04/F05 foram implementadas em paralelo e avaliadas por dois novos contextos ind
 
 Integração local W4: **39/39 testes PASS**, incluindo ingressos de API/UI, pagamentos reais simulados, check-in efetivo e leitura checkedIn=true na API com status/preço/ocupação preservados. Gate completo manteve exit 2 por F06/F07 e PRs pendentes. [Evidências, hashes e horários](docs/w4-coordination.md).
 
-Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. Trabalho parado antes da F06, sem publicar ou enviar. [Coordenação e evidências W4](docs/w4-coordination.md).
+F06: cancelamento em uma transação, na ordem evento -> ingressos -> jobs. Jobs pendentes são encerrados junto dos ingressos; o worker revalida o estado sob o mesmo lock, inclusive se já estava em execução. Preço, código, vínculo e checked_in_at permanecem como histórico. Estorno é apenas o estado da simulação; não há gateway ou chamada financeira real. [Validação local F06](docs/features/F06/implementation-validation.md).
+
+Não incluir deploy, pagamento real, notificações, app mobile, refinamento visual ou atualização em tempo real. Parar antes da F07, sem publicar ou enviar. [Coordenação e evidências W4](docs/w4-coordination.md).
